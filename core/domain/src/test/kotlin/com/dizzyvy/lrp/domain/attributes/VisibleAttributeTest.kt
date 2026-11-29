@@ -36,4 +36,21 @@ class VisibleAttributeTest {
             AttributeValue(101)
         }
     }
+
+    @Test
+    fun characterAttributesRetainEachNamedValue() {
+        val attributes = CharacterAttributes(
+            health = AttributeValue(10),
+            fitness = AttributeValue(20),
+            appearance = AttributeValue(30),
+            intelligence = AttributeValue(40),
+            happiness = AttributeValue(50),
+            charisma = AttributeValue(60),
+            reputation = AttributeValue(70),
+        )
+
+        VisibleAttribute.entries.forEachIndexed { index, attribute ->
+            assertEquals(AttributeValue((index + 1) * 10), attributes[attribute])
+        }
+    }
 }
