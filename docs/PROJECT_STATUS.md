@@ -20,6 +20,12 @@ M0 was explicitly authorized and its hosted acceptance checks have completed suc
 - Hosted debug artifact run [46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943) built and uploaded `lrp-debug-apk` (14-day retention; 11,388,926 bytes). This is a debug artifact, not a production release.
 - No local Android build, test, lint, compilation, SDK, ADB, emulator or APK operation has occurred.
 
+## Hosted validation tiers
+
+- Every push, including development branches and direct `main` pushes, runs quick build, lint and JVM validation. The direct `main` push at commit `82c196efc6bd734d2024d8ae42c586e46dcf4c35` passed in [run 46315720367](https://github.com/dizzyvy/LRP/actions/runs/46315720367); the emulator matrix was explicitly skipped.
+- Full hosted validation adds the existing Compose instrumentation jobs on API 23 and API 36 for main-targeted pull requests, manual dispatches and tag pushes. Manual full validation on that same commit passed all three jobs in [run 46315895663](https://github.com/dizzyvy/LRP/actions/runs/46315895663); both instrumented test steps completed successfully.
+- No open pull requests, tags, or production releases were found. PR-target and tag-push triggers have not been exercised by actual events. No production-release workflow or tag-naming convention exists; production publication remains a manual step after full validation of the exact tagged commit, as documented in the roadmap.
+
 ## M1 implementation status
 
 - M1 is authorized under the project owner's full autonomous development authorization and is in progress.
@@ -30,7 +36,7 @@ M0 was explicitly authorized and its hosted acceptance checks have completed suc
 
 - Repository: `dizzyvy/LRP`
 - Remote: `https://github.com/dizzyvy/LRP`
-- M1 implementation started from `main` at `b5daacd6acfd7b44563e705b9fe372c8199cf3d8`; the current published `main` baseline is `32d37801e2ca8a259c222b190c6f79ce40b3a27f`, synchronized with `origin/main` before the current typed-identity change.
+- M1 implementation started from `main` at `b5daacd6acfd7b44563e705b9fe372c8199cf3d8`; the current branch is `main` and publication follows the established project safeguards.
 - Git history and remote tracking are present; three published M0 commits precede the current M1 work.
 - M0 source/configuration: neutral Compose shell and Kotlin/Gradle foundation; M1 now adds age/life-stage domain code.
 - Android/gameplay content assets: none identified in the inspected project tree.

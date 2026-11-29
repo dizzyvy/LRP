@@ -190,6 +190,8 @@ Production publication remains manual. The required sequence is:
 
 This sequence is a documented release procedure, not a technical block on GitHub release publication. A manual validation run for a different commit does not verify the tagged release commit.
 
+Workflow verification: direct push to `main` at [run 46315720367](https://github.com/dizzyvy/LRP/actions/runs/46315720367) passed quick validation and skipped the emulator matrix. Manual full validation at [run 46315895663](https://github.com/dizzyvy/LRP/actions/runs/46315895663) passed quick validation and executed the API 23 and API 36 instrumentation jobs. No open pull request or repository tags were present during this audit, so those event triggers are configured and source-reviewed but have not been exercised by an actual PR or tag event.
+
 ## Authorization and design-detail gate
 
 The project owner explicitly authorized full autonomous development through production release on 2026-11-29; M0 is complete and M1 is in progress. Follow Technical Architecture Specification v1.0 as the approved technical baseline. Resolve material gameplay details only through approved design decisions, and distinguish that baseline from proposed future changes. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.
