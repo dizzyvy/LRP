@@ -6,9 +6,10 @@ Status labels:
 
 - `Not started`: no implementation exists.
 - `Planned`: assigned to a roadmap milestone.
-- `Implemented`: source behavior exists and has verification.
+- `In progress`: some source behavior exists, but the requirement is not fully integrated or verified.
+- `Implemented`: the required behavior is integrated and its relevant verification has passed.
 
-M0 technical foundation source is present, including the approved module structure, neutral Compose startup shell, startup instrumentation test, centralized Gradle configuration and hosted workflow definitions. No gameplay implementation source exists. Every gameplay requirement remains `Not started` until source behavior is implemented and verified. M0 technical foundation work does not count as implementation of any gameplay decision.
+M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1 gameplay/domain implementation has begun with age-to-life-stage classification, but no complete gameplay system is yet implemented. Only requirements with actual integrated, verified behavior may be marked `Implemented`.
 
 Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
 
@@ -17,12 +18,11 @@ Decision 050 requires the full listed system scope to be functional and integrat
 - M0 technical foundation source: present.
 - Neutral Compose startup shell: present.
 - Technical startup instrumentation test: present.
-- Hosted validation workflow: created; not yet executed successfully.
-- Hosted debug-APK artifact workflow: created; not yet executed successfully and no APK is claimed.
-- Gameplay implementation: not started.
-- Gameplay requirements implementation traceability: not started.
-- All gameplay requirements: pending implementation and verification.
-- M1 and subsequent gameplay implementation: unauthorized.
+- Hosted validation workflow: passed at [run 46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331).
+- Hosted debug-APK artifact workflow: passed at [run 46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943); `lrp-debug-apk` was uploaded.
+- Gameplay/domain implementation: in progress; age-to-life-stage classification is implemented in source, with hosted verification pending.
+- Gameplay requirements implementation traceability: started; all other gameplay requirements remain pending implementation and verification.
+- Full roadmap implementation: explicitly authorized by the project owner on 2026-11-29.
 
 | Decision | Confirmed requirement | Milestone | State |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 028 | Parents primarily support childhood | M2/M4 | Not started |
 | 029 | Complex family structures | M2 | Not started |
 | 030 | Family circumstances influence without predetermining destiny | M2/M7 | Not started |
-| 031 | Five principal life stages | M1 | Not started |
+| 031 | Five principal life stages | M1 | In progress |
 | 032 | Age-appropriate childhood activities | M2 | Not started |
 | 033 | Simplified worldwide education structure | M3 | Not started |
 | 034 | Childhood events throughout childhood | M1/M2 | Not started |
@@ -68,7 +68,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 040 | Languages generated based on birthplace/family background | M2/M6 | Not started |
 | 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | Not started |
 | 042 | Seven named socioeconomic categories with realistic income, assets, housing, parental occupations and family circumstances | M2 | Not started |
-| 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | Not started |
+| 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | In progress |
 | 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | Not started |
 | 045 | Multiple activities per year consume time or opportunities; preserve annual and specialized time scales | M1/M2 | Not started |
 | 046 | Functional basic education, careers and finances in the first playable release | M3 | Not started |
@@ -114,7 +114,7 @@ The primary decision index above contains each Decision ID 001–064 exactly onc
 | Modular, maintainable architecture | M0-M8 | Planned |
 | Save independence, autosave/manual save, backup/export and continuity | M1/M7 | Planned |
 | Cross-system consequence testing | M8 | Planned |
-| GitHub Actions APK builds only | M0/M8 | Planned |
+| GitHub Actions APK builds only | M0/M8 | Implemented |
 | Confirmed dollar-denominated monetary display without selecting underlying currency identity | M3 | Planned |
 | Detailed economy, differentiated businesses and interconnected criminal operations | M3/M5/M7 | Planned |
 | Short and long optional expeditions | M6 | Planned |

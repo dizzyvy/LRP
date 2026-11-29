@@ -4,35 +4,40 @@ Last updated: 2026-11-29
 
 ## Executive summary
 
-LRP has completed its design and technical architecture approval stage. Master specification 0.5.0 retains Decisions 001–055 and adds nine confirmed decisions, 056–064, for a total of 64; it remains the governing gameplay requirements baseline. Every major gameplay system remains required and functional/integrated in the first playable release under Decision 050.
+LRP uses Master Game Design Specification 0.5.0, with all 64 decisions confirmed, as its governing gameplay baseline. Every major system in Decision 050 remains required and must be functional and integrated in the first playable release.
 
-`docs/architecture/LRP_Technical_Architecture_Specification.md` v1.0 was formally approved by the project owner on 2026-11-29 and is the approved technical baseline for subsequent LRP development. M0 has received separate explicit project-owner authorization and is now in progress. This does not authorize M1 or gameplay/application implementation. No gameplay implementation is reported as started.
+`docs/architecture/LRP_Technical_Architecture_Specification.md` v1.0 was formally approved on 2026-11-29 and remains the technical baseline. On 2026-11-29 the project owner explicitly authorized full autonomous development through production release. This later process authorization supersedes earlier permission gates without changing the approved architecture or gameplay decisions. M0 is complete; M1 implementation has begun. Gameplay implementation remains incomplete.
 
-## M0 implementation status
+## M0 outcome
 
-The project owner has separately authorized Milestone M0. M0 is currently implementation/preparation in scope and has not been marked complete until hosted GitHub Actions verification is available.
+M0 was explicitly authorized and its hosted acceptance checks have completed successfully.
 
 - Approved module foundation: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content`, `:platform:backup`.
 - Approved SDK/application configuration: `minSdk 23`, `compileSdk 36`, `targetSdk 36`, namespace and application ID `com.dizzyvy.lrp`.
 - Approved toolchain baseline: JDK 17, AGP 8.13.2, Gradle 8.13, Kotlin/Compose compiler 2.3.20, Compose BOM 2026.06.01, Room 2.8.5 and KSP 2.3.14.
 - Persistence: Room/KSP infrastructure only; no production save database, schema or gameplay entities.
-- CI: hosted validation and manual debug-APK workflows are defined for project use, but no hosted run result has been obtained by this local session.
-- No gameplay implementation is authorized or reported.
-- No local build, test, lint, compilation or APK operation has been performed.
+- Hosted validation run [46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331) passed build/lint/JVM checks and the API 23 and API 36 Compose instrumentation jobs.
+- Hosted debug artifact run [46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943) built and uploaded `lrp-debug-apk` (14-day retention; 11,388,926 bytes). This is a debug artifact, not a production release.
+- No local Android build, test, lint, compilation, SDK, ADB, emulator or APK operation has occurred.
+
+## M1 implementation status
+
+- M1 is authorized under the project owner's full autonomous development authorization and is in progress.
+- The first domain behavior maps non-negative ages to the five confirmed life stages and tests the approved boundaries. Hosted verification of this change is pending.
+- Calendar rules, activity costs, simulation ordering and save formats remain unresolved where the specifications leave them open. No gameplay behavior has been invented for those decisions.
 
 ## Repository discovery
 
 - Repository: `dizzyvy/LRP`
 - Remote: `https://github.com/dizzyvy/LRP`
-- Current branch at audit: `main`
-- Git history at audit: no commits existed in the local repository
-- Origin tracking at audit: configured, but `origin/main` was absent locally
-- M0 source/configuration: neutral Compose shell and Kotlin/Gradle module foundation now exist
-- Android assets: none found
-- Gradle configuration: eight-module Kotlin DSL project and pinned version catalog now exist
-- GitHub Actions workflows: hosted validation and manual debug-APK workflows now exist
+- M1 implementation started from `main` at `b5daacd6acfd7b44563e705b9fe372c8199cf3d8`, synchronized with `origin/main`.
+- Git history and remote tracking are present; three published M0 commits precede the current M1 work.
+- M0 source/configuration: neutral Compose shell and Kotlin/Gradle foundation; M1 now adds age/life-stage domain code.
+- Android/gameplay content assets: none identified in the inspected project tree.
+- Gradle configuration: eight approved modules and centralized pinned version catalog.
+- GitHub Actions workflows: hosted validation and manual debug-APK artifact workflow, both executed successfully at the runs listed above.
 
-The M0 foundation and this status documentation now exist. No gameplay source, assets or Git history changes are reported. No commit, push or branch operation was performed.
+The repository is actively under development. The current age/life-stage implementation is partial domain behavior, not a complete or playable life simulation.
 
 ## Existing design artifacts
 
@@ -50,7 +55,7 @@ The M0 foundation and this status documentation now exist. No gameplay source, a
 
 ## Existing implementation
 
-M0 project foundation exists: the exact eight Gradle modules, neutral Compose application shell, Room/KSP configuration boundary, startup instrumentation test, centralized version catalog and hosted workflow definitions have been added. No gameplay implementation exists. M0 completion is pending hosted CI verification and hosted APK artifact generation.
+The M0 foundation includes the eight approved modules, neutral Compose application shell, Room/KSP boundary without a production database, startup instrumentation test, centralized version catalog and hosted workflows. M0's hosted validation and debug-artifact acceptance checks passed. M1 has started with the age-to-life-stage domain mapping and focused unit tests; those tests have not yet been verified on hosted CI.
 
 ## Preparation documents
 
@@ -62,9 +67,9 @@ M0 project foundation exists: the exact eight Gradle modules, neutral Compose ap
 
 ## Missing capabilities
 
-- M1 domain, save and simulation model
+- Remaining M1 domain, save and simulation model
 - Character, family and world generation
-- Time, life-stage, attribute and activity systems
+- Full time, life-stage progression, attribute and activity systems
 - Relationships, contextual events and life-history systems
 - Education, careers, finance, businesses and economy
 - Criminal/underground systems, gangs and organized crime
@@ -74,20 +79,19 @@ M0 project foundation exists: the exact eight Gradle modules, neutral Compose ap
 - UI/navigation and dashboard/timeline
 - Assets and content data
 - Gameplay unit, integration and UI test suites
-- Hosted CI execution evidence and hosted APK-artifact verification
+- Production release signing/publication and the remaining roadmap acceptance criteria
 - Content and balancing data
 - Save migration policy
 
 ## Technical dependencies and blockers
 
-- M1 and gameplay/application implementation require separate explicit project-owner authorization; M0 implementation is separately authorized and in progress.
-- The technical foundation is present, but the exact Kotlin/KSP/Room toolchain and module graph have not yet been verified through hosted CI.
-- Production gameplay source and broad gameplay test suites do not exist.
-- Hosted validation and debug-APK workflow runs have not produced verification evidence.
+- Full autonomous development is explicitly authorized by the project owner; M1 is in progress.
+- The exact Kotlin/KSP/Room toolchain, module graph, hosted validation and debug-artifact workflow have been exercised through GitHub Actions.
+- No complete integrated gameplay system or broad gameplay test suite exists yet; age-to-life-stage classification is the current partial implementation slice.
 - Content datasets are needed for countries/cities, names, jobs, qualifications, businesses, events and other simulation content.
 - Save schemas, export format, import safeguards and migration policy are unresolved.
 - Detailed mechanics and balancing remain open for several confirmed systems.
-- Workflow files exist, but no APK has been generated or artifact location verified; APK production must occur only on GitHub-hosted runners.
+- Only a hosted debug APK artifact has been generated; production signing and release publication remain future work subject to release acceptance criteria.
 
 ## Important unresolved design details
 
@@ -109,8 +113,8 @@ First-release inclusion and the new system requirements are confirmed. These ope
 ## Readiness decision
 
 - Design and architecture approval stage: complete (Master Game Design Specification 0.5.0 and Technical Architecture Specification v1.0, approved 2026-11-29).
-- M0: foundation implementation authorized and in progress; hosted validation and debug-APK verification remain outstanding.
-- M0 completion: not yet achieved.
-- Gameplay implementation: not authorized; do not begin.
-- M1 and subsequent milestones: not authorized.
-- Hosted APK workflow: created but not executed; no APK generation or success is claimed.
+- Full autonomous development through production release: explicitly authorized by the project owner on 2026-11-29.
+- M0: complete; hosted validation run 46301749331 and debug-APK artifact run 46305241943 passed.
+- M1: in progress; age-to-life-stage behavior is implemented in source and its hosted verification is pending.
+- Remaining gameplay systems and production release: incomplete; see roadmap and traceability.
+- Local Android builds, tests, lint, compilation, SDK, ADB, emulator and APK operations: none performed.

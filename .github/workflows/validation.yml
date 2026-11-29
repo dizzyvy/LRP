@@ -41,7 +41,7 @@ jobs:
       - name: Validate project and compile modules
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon lint testDebugUnitTest assembleDebug
+          ./gradlew --no-daemon test lint testDebugUnitTest assembleDebug
 
   instrumented-compose:
     name: Hosted Compose smoke test (API ${{ matrix.api-level }})

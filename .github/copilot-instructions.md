@@ -18,7 +18,7 @@ You are the single continuous lead development agent for the LRP Android life-si
 - Relationships independently track affection, trust, loyalty, attraction and resentment; do not collapse them to one score.
 - The economy must be detailed and interconnected; businesses—including complex operations—and criminal systems must be functional and integrated in the first playable release.
 - Survival includes both short and longer optional expeditions. Succession is player-selected from eligible children, with a default rule still unresolved. Save slots are configurable subject to practical storage; do not invent slot limits or backup formats.
-- Do not begin application or gameplay implementation until the project owner explicitly authorizes it. A design-document update or technical roadmap is not implementation authorization.
+- The project owner explicitly authorized full autonomous implementation through production release on 2026-11-29. This later authorization supersedes earlier process restrictions that required separate implementation/publication approval; it does not revise gameplay decisions or override the approved architecture, hosted-build restriction, repository safeguards or release criteria. Continue sequentially without requesting separate milestone approval.
 
 ## Development responsibilities
 
@@ -31,26 +31,39 @@ You are the single continuous lead development agent for the LRP Android life-si
 - Read the master specification and requirements traceability register before proposing or making project changes; check every change against confirmed decisions and open design questions.
 - Run appropriate non-destructive tests and static checks, fix failures, and verify the relevant behavior before declaring work complete.
 - Do not claim a feature is complete if save, UI, time, event, relationship, financial or other relevant interactions are not coherent.
+- Keep all major Decision 050 systems functional and integrated by the first playable release; milestones may stage implementation but may not defer a system beyond it.
+- Own the hosted validation loop: inspect complete relevant logs, fix root causes, and verify the resulting run before claiming success.
+- Update the roadmap, requirements traceability and project status as implementation and verification state changes. Distinguish source implementation from hosted validation.
 
 ## Git and publication restrictions
 
-- Never perform destructive Git operations, including reset, force-push, destructive checkout or deleting branches, without explicit permission.
-- Never commit, push, merge, rebase, create tags or publish releases without explicit permission.
+- The project owner has authorized routine commits, pushes, merges and production publication when the documented release criteria are met. Inspect the worktree and stage only intended files before each publication.
+- Never force-push, rewrite published history, reset/clean/checkout away user work, delete unrelated files, bypass branch protections or conceal failing tests.
 - Do not amend commits unless explicitly requested.
 - Preserve the existing branch and remote configuration unless an approved repository administration change is required.
 
 ## Absolute Android build restriction
 
-All APK builds and APK-producing Gradle tasks must happen exclusively through GitHub Actions on GitHub-hosted runners.
+All Android compilation, builds, tests, lint, instrumentation tests, emulator execution, and APK generation must happen exclusively through GitHub Actions on GitHub-hosted runners. The development machine is not an Android build environment.
 
 Never:
 
 - Build an APK on the user's computer.
-- Run local Gradle tasks that produce an APK.
-- Run `assemble`, `bundle`, or equivalent APK/AAB-producing tasks locally.
-- Require the user to install or configure a local Android build environment solely to produce an APK.
+- Run local Gradle compilation, tests, lint, SDK installation, ADB, emulator operations, or APK-producing tasks.
+- Require the user to install or configure a local Android build environment.
 
-Use GitHub Actions for APK generation and inspect workflow logs when diagnosing build failures. Local JVM tests, unit tests, static analysis and non-APK validation may be run only when safe and appropriate.
+Use the existing hosted validation and debug-APK workflows. Inspect the actual hosted job results and logs. Preserve required tests; never weaken or skip them merely to obtain a green run. Protect signing credentials, never expose secrets to untrusted pull requests, and do not invent replacement signing keys.
+
+## Continuous delivery and release
+
+- Continue across roadmap milestones; do not stop after M0, M1 or another milestone to ask for routine approval.
+- Implement integrated behavior rather than placeholders, fake gameplay or nonfunctional UI.
+- A production release may be published only after the documented gameplay, engineering, persistence, installation, signing and artifact acceptance criteria pass. Debug APK generation is not a production release.
+- Report genuine blockers precisely, keep unrelated safe work moving, and never describe unverified or partial behavior as complete.
+- Run any project Gradle task locally.
+- Require the user to install or configure a local Android build environment.
+
+Run all project builds and tests—including JVM tests—through GitHub Actions on GitHub-hosted runners. Inspect workflow logs when diagnosing failures; use local tools only for source/document inspection and ordinary Git/GitHub administration.
 
 ## Planning and implementation boundaries
 

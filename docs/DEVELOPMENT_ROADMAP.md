@@ -1,6 +1,6 @@
 # LRP Development Roadmap
 
-Status: planning baseline aligned with Master Game Design Specification v0.5.0 (64 confirmed decisions) and Technical Architecture Specification v1.0, approved by the project owner on 2026-11-29. M0 has separate explicit project-owner authorization and is in progress.
+Status: execution baseline aligned with Master Game Design Specification v0.5.0 (64 confirmed decisions) and Technical Architecture Specification v1.0, approved on 2026-11-29. M0 is complete; the project owner explicitly authorized autonomous development through production release on 2026-11-29. M1 is in progress.
 
 ## Execution principles
 
@@ -9,12 +9,12 @@ Status: planning baseline aligned with Master Game Design Specification v0.5.0 (
 - Integrate systems before expanding content volume.
 - The first playable release must include every major system in Decision 050; no listed system may be deferred beyond that release.
 - Technical milestones may stage implementation and system depth may vary, but each system must be functional and integrated before the first playable release.
-- Do not begin application or gameplay implementation until the project owner explicitly authorizes it.
+- The project owner has explicitly authorized full autonomous implementation through production release; proceed through the roadmap without seeking separate milestone approval.
 - All APK builds are GitHub Actions-only.
 
 ## Approved technical architecture baseline
 
-The governing technical baseline is [LRP Technical Architecture Specification v1.0](./architecture/LRP_Technical_Architecture_Specification.md), formally approved by the project owner on 2026-11-29. The governing gameplay requirements remain [LRP Master Game Design Specification v0.5.0](./design/LRP_Master_Game_Design_Specification.md), including all 64 confirmed decisions. This roadmap follows both documents; it does not revise gameplay requirements or authorize implementation.
+The governing technical baseline is [LRP Technical Architecture Specification v1.0](./architecture/LRP_Technical_Architecture_Specification.md), formally approved by the project owner on 2026-11-29. The governing gameplay requirements remain [LRP Master Game Design Specification v0.5.0](./design/LRP_Master_Game_Design_Specification.md), including all 64 confirmed decisions. This roadmap follows both documents and does not revise gameplay requirements. The project owner's separate full-development authorization is recorded above.
 
 The approved architecture is a local-first native Android modular monolith using Kotlin, Jetpack Compose, pure Kotlin domain/simulation modules, one simulation coordinator and typed contracts. Its Gradle module boundaries are:
 
@@ -31,13 +31,13 @@ Packages inside `:game:systems` own character, family, life stages, attributes, 
 
 Compose screens initially belong in `:app`. The architecture retains per-life state isolation, deterministic simulation, durable life history and command recovery, and a Room/SQLite persistence boundary. No cloud backend, microservices, game engine or other architectural expansion is implied.
 
-Supported SDK/device targets and concrete dependency/toolchain versions are not selected in v1.0. They require a documented, compatible choice before project setup. Architecture approval is not authorization to execute M0, create project files or begin gameplay implementation. APK builds, including APK-producing test workflows, must run exclusively on GitHub Actions hosted runners.
+Supported SDK/device targets and concrete dependency/toolchain versions were selected under separate project-owner approval and verified in hosted CI. APK builds, including APK-producing test workflows, must run exclusively on GitHub Actions hosted runners.
 
 ## Milestones
 
 ### M0: Project and delivery foundation
 
-Goal: establish the approved Android/tooling and automation foundation under the separate explicit project-owner authorization. M0 is project preparation, not gameplay implementation.
+Goal: establish the approved Android/tooling and automation foundation. M0 was project preparation, not gameplay implementation.
 
 Includes:
 
@@ -46,15 +46,17 @@ Includes:
 - Create only the approved Gradle module skeleton: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content` and `:platform:backup`. Keep gameplay packages inside `:game:systems` and preserve the approved dependency direction.
 - Configure the neutral Compose application shell, pure Kotlin modules, and Room/KSP infrastructure in `:data:local`. Export future schema files to its `schemas` directory, but defer the production database, entities, save model and migrations until M1.
 - Establish JUnit 4.13.2 JVM test dependencies, AndroidX Test 1.3.0/1.7.0, and a Compose startup instrumentation test. The test only verifies that the neutral application root launches.
-- Create GitHub Actions validation and manually triggered debug-APK artifact workflows. Run all Android builds and APK-producing tests on GitHub-hosted runners; release publication remains separately unauthorized.
+- Create GitHub Actions validation and manually triggered debug-APK artifact workflows. Run all Android builds and APK-producing tests on GitHub-hosted runners; production publication must meet the approved release criteria.
 
-Current implementation state: the project skeleton, pinned toolchain, module dependency edges, neutral Compose shell, Room/KSP configuration, startup instrumentation test, and both workflow definitions have been added. Hosted execution has not occurred: the remote repository has no registered workflows and the current branch was already three commits ahead of `origin/main` before this work. No commit or push is authorized, so GitHub cannot yet run these local workflow files.
+Verified M0 outcome: the project skeleton, pinned toolchain, module dependency edges, neutral Compose shell, Room/KSP configuration, startup instrumentation test, and both workflows are present. Hosted validation run [46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331) passed build/lint/JVM checks and Compose instrumentation on API 23 and API 36. Manual hosted debug-APK run [46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943) built and uploaded `lrp-debug-apk` with 14-day retention. All M0 exit criteria are met; no local Android build or APK setup was used.
 
-Exit criteria: all approved modules and build boundaries pass the hosted build, lint and JVM checks; startup instrumentation passes on hosted API 23 and API 36 emulators; the separately triggered hosted debug APK workflow uploads the APK with 14-day retention; toolchain and boundaries are documented; and no gameplay code or placeholder system is introduced. Until hosted runs and the artifact are verified, M0 is not complete. No local Android build or APK setup is required.
+Exit criteria: **complete** as verified by the hosted runs above. The debug artifact is a development APK, not a production release.
 
 ### M1: Domain, time and persistence foundation
 
 Goal: establish shared state and simulation contracts required by all release systems.
+
+Current status: in progress. Initial pure-domain age-to-life-stage classification is being implemented against the confirmed life-stage ranges; hosted verification is pending.
 
 Includes:
 
@@ -178,4 +180,4 @@ Exit criteria: every major Decision 050 system is playable and integrated, the c
 
 ## Authorization and design-detail gate
 
-M0 execution is authorized separately and is in progress; do not proceed beyond M0 or begin gameplay implementation without further explicit project-owner authorization. Follow Technical Architecture Specification v1.0 as the approved technical baseline. Resolve material gameplay details only through approved design decisions, and distinguish that baseline from proposed future changes. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.
+The project owner explicitly authorized full autonomous development through production release on 2026-11-29; M0 is complete and M1 is in progress. Follow Technical Architecture Specification v1.0 as the approved technical baseline. Resolve material gameplay details only through approved design decisions, and distinguish that baseline from proposed future changes. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.
