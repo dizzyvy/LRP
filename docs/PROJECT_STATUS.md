@@ -23,7 +23,7 @@ M0 was explicitly authorized and its hosted acceptance checks have completed suc
 ## M1 implementation status
 
 - M1 is authorized under the project owner's full autonomous development authorization and is in progress.
-- Current M1 domain foundations include non-negative age-to-life-stage classification and a `CharacterAttributes` aggregate containing each confirmed visible attribute with a bounded 0–100 value. Hosted validation runs [46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), [46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256) passed the relevant domain tests and both API 23/36 Compose instrumentation jobs. These foundations are not yet integrated into a playable-character model, simulation or persistence.
+- Current M1 domain foundations include non-negative age-to-life-stage classification and a `CharacterAttributes` aggregate containing each confirmed visible attribute with a bounded 0–100 value. `:core:simulation` now provides independently scoped, versioned SplitMix64 random streams with resumable state. Hosted validation run [46309975120](https://github.com/dizzyvy/LRP/actions/runs/46309975120) passed the RNG tests, build/lint/JVM checks and both API 23/36 Compose instrumentation jobs. These foundations are not yet integrated into a playable-character model, simulation or persistence.
 - Calendar rules, activity costs, simulation ordering and save formats remain unresolved where the specifications leave them open. No gameplay behavior has been invented for those decisions.
 
 ## Repository discovery

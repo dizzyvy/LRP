@@ -66,7 +66,7 @@ Includes:
 - Independence and age-restricted action rules.
 - Context-sensitive event engine contracts, event history and anti-repetition support.
 - Life history records.
-- Deterministic randomization hooks.
+- Deterministic randomization hooks using versioned SplitMix64 streams scoped by life ID, ruleset version, command/event ID and system key; persist the algorithm version and stream state.
 - Versioned save model supporting automatic/manual save and user-controlled backup/export.
 
 Exit criteria: tested domain contracts support deterministic simulation, annual progression, specialized time and full-state persistence.
