@@ -1,5 +1,6 @@
 package com.dizzyvy.lrp.simulation.time
 
+import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.time.GregorianCalendarPolicy
 import com.dizzyvy.lrp.domain.time.GregorianDate
 import org.junit.Assert.assertEquals
@@ -20,6 +21,7 @@ class SimulationClockTest {
     @Test
     fun advancesMonotonicallyAndResetsWithinDateSequence() {
         val clock = SimulationClock(
+            lifeId = LifeId("life-1"),
             instant = SimulationInstant(GregorianDate(2024, 6, 1)).nextSequence(),
             calendarPolicyVersion = GregorianCalendarPolicy.VERSION,
         )
@@ -38,6 +40,7 @@ class SimulationClockTest {
     @Test
     fun advancesByElapsedDaysAndRejectsZeroOrNegativeProgression() {
         val clock = SimulationClock(
+            lifeId = LifeId("life-1"),
             instant = SimulationInstant(GregorianDate(2024, 2, 28)),
             calendarPolicyVersion = GregorianCalendarPolicy.VERSION,
         )
@@ -58,6 +61,7 @@ class SimulationClockTest {
     fun derivesAgeAndNextBirthdayUsingItsCalendarPolicy() {
         val birthDate = GregorianDate(2000, 2, 29)
         val clock = SimulationClock(
+            lifeId = LifeId("life-1"),
             instant = SimulationInstant(GregorianDate(2023, 2, 28)),
             calendarPolicyVersion = GregorianCalendarPolicy.VERSION,
         )
@@ -72,6 +76,7 @@ class SimulationClockTest {
     @Test
     fun rejectsCalendarPolicyVersionMismatches() {
         val clock = SimulationClock(
+            lifeId = LifeId("life-1"),
             instant = SimulationInstant(GregorianDate(2023, 2, 28)),
             calendarPolicyVersion = GregorianCalendarPolicy.VERSION + 1,
         )

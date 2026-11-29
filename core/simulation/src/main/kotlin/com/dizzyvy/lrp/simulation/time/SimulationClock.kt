@@ -1,10 +1,12 @@
 package com.dizzyvy.lrp.simulation.time
 
 import com.dizzyvy.lrp.domain.lifecycle.Age
+import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.time.CalendarPolicy
 import com.dizzyvy.lrp.domain.time.GregorianDate
 
 data class SimulationClock(
+    val lifeId: LifeId,
     val instant: SimulationInstant,
     val calendarPolicyVersion: Int,
 ) {
