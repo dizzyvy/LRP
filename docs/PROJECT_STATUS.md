@@ -8,6 +8,18 @@ LRP has completed its design and technical architecture approval stage. Master s
 
 `docs/architecture/LRP_Technical_Architecture_Specification.md` v1.0 was formally approved by the project owner on 2026-11-29 and is the approved technical baseline for subsequent LRP development. Implementation preparation is the next planned phase. This approval does not authorize M0 or gameplay/application implementation; implementation remains unauthorized until separately authorized by the project owner. No gameplay implementation is reported as started.
 
+## M0 implementation status
+
+The project owner has separately authorized Milestone M0. M0 is currently implementation/preparation in scope and has not been marked complete until hosted GitHub Actions verification is available.
+
+- Approved module foundation: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content`, `:platform:backup`.
+- Approved SDK/application configuration: `minSdk 23`, `compileSdk 36`, `targetSdk 36`, namespace and application ID `com.dizzyvy.lrp`.
+- Approved toolchain baseline: JDK 17, AGP 8.13.2, Gradle 8.13, Kotlin/Compose compiler 2.3.20, Compose BOM 2026.06.01, Room 2.8.5 and KSP 2.3.14.
+- Persistence: Room/KSP infrastructure only; no production save database, schema or gameplay entities.
+- CI: hosted validation and manual debug-APK workflows are defined for project use, but no hosted run result has been obtained by this local session.
+- No gameplay implementation is authorized or reported.
+- No local build, test, lint, compilation or APK operation has been performed.
+
 ## Repository discovery
 
 - Repository: `dizzyvy/LRP`
@@ -15,10 +27,10 @@ LRP has completed its design and technical architecture approval stage. Master s
 - Current branch at audit: `main`
 - Git history at audit: no commits existed in the local repository
 - Origin tracking at audit: configured, but `origin/main` was absent locally
-- Source code: none found
+- M0 source/configuration: neutral Compose shell and Kotlin/Gradle module foundation now exist
 - Android assets: none found
-- Gradle configuration: none found
-- GitHub Actions workflows: none found
+- Gradle configuration: eight-module Kotlin DSL project and pinned version catalog now exist
+- GitHub Actions workflows: hosted validation and manual debug-APK workflows now exist
 
 No source code, assets or Git history have been changed. This update changes design/planning documents only. No commit, push or branch operation was performed.
 
@@ -38,20 +50,19 @@ No source code, assets or Git history have been changed. This update changes des
 
 ## Existing implementation
 
-None. There is no application code or test suite. No APK has been built; the repository cannot currently produce or validate one.
+M0 project foundation exists: the exact eight Gradle modules, neutral Compose application shell, Room/KSP configuration boundary, startup instrumentation test, centralized version catalog and hosted workflow definitions have been added. No gameplay implementation exists. M0 completion is pending hosted CI verification and hosted APK artifact generation.
 
 ## Preparation documents
 
 - `.github/copilot-instructions.md`: permanent development, scope and build restrictions.
-- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements; aligned with Technical Architecture Specification v1.0, approved by the project owner on 2026-11-29.
-- `docs/REQUIREMENTS_TRACEABILITY.md`: established design-requirements traceability for all 64 confirmed decisions, mapped to milestones, with a specification crosswalk for Decisions 056–064. Implementation traceability remains not started.
+- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements. Its separate architecture section remains an older proposal and does not supersede the approved Technical Architecture Specification v1.0.
+- `docs/REQUIREMENTS_TRACEABILITY.md`: Decisions 001–064 mapped to milestones, with a specification crosswalk for Decisions 056–064.
 - `docs/architecture/LRP_Technical_Architecture_Specification.md`: approved technical baseline, version 1.0.
 - `docs/PROJECT_STATUS.md`: current project-state record.
 
 ## Missing capabilities
 
-- Android Gradle project and application module
-- Kotlin/domain and persistence model
+- M1 domain, save and simulation model
 - Character, family and world generation
 - Time, life-stage, attribute and activity systems
 - Relationships, contextual events and life-history systems
@@ -97,7 +108,7 @@ First-release inclusion and the new system requirements are confirmed. These ope
 ## Readiness decision
 
 - Design and architecture approval stage: complete (Master Game Design Specification 0.5.0 and Technical Architecture Specification v1.0, approved 2026-11-29).
-- Next planned phase: M0 implementation preparation; M0 awaits separate explicit project-owner execution authorization.
+- Next planned phase: implementation preparation; this is not implementation authorization.
 - Ready to begin implementation: only after separate explicit project-owner authorization.
 - Gameplay implementation: not authorized; do not begin.
 - Ready for APK builds: no; no source or GitHub Actions workflow exists, and APK production must use GitHub Actions on hosted runners.

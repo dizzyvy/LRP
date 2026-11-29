@@ -1,6 +1,6 @@
 # LRP Development Roadmap
 
-Status: planning baseline aligned with Master Game Design Specification v0.5.0 (64 confirmed decisions) and Technical Architecture Specification v1.0, approved by the project owner on 2026-11-29.
+Status: planning baseline aligned with Master Game Design Specification v0.5.0 (64 confirmed decisions) and Technical Architecture Specification v1.0, approved by the project owner on 2026-11-29. M0 has separate explicit project-owner authorization and is in progress.
 
 ## Execution principles
 
@@ -37,17 +37,20 @@ Supported SDK/device targets and concrete dependency/toolchain versions are not 
 
 ### M0: Project and delivery foundation
 
-Goal: establish the approved Android/tooling and automation foundation only after separate explicit project-owner authorization. M0 is project preparation, not gameplay implementation.
+Goal: establish the approved Android/tooling and automation foundation under the separate explicit project-owner authorization. M0 is project preparation, not gameplay implementation.
 
 Includes:
 
-- Confirm and document the supported Android SDK/device range and compatible Gradle, Android Gradle Plugin, Kotlin, Compose, Room and test-tool versions; these choices are not specified by the approved architecture and require approval before project setup.
-- Create the Gradle/Android project and only the approved module skeleton: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content` and `:platform:backup`. Keep gameplay packages inside `:game:systems`.
-- Configure Kotlin and Compose for the app, pure Kotlin boundaries for domain/simulation, and the Room/SQLite boundary in `:data:local`; defer gameplay rules and full save behavior to their planned milestones.
-- Establish dependency/version management, test conventions and documentation for module boundaries, persistence/migration responsibilities and the selected toolchain without adding unapproved architecture.
-- Plan and, only when separately authorized, create GitHub Actions validation and explicitly gated APK-artifact workflows. Run builds and APK-producing tests on hosted runners only; keep release publication separately gated.
+- Use the owner-approved SDK and application identity: minSdk 23, compileSdk/targetSdk 36, namespace and application ID `com.dizzyvy.lrp`.
+- Pin JDK 17, Android Gradle Plugin 8.13.2, Gradle 8.13, Kotlin/Compose compiler plugin 2.3.20, Compose BOM 2026.06.01, Room 2.8.5 and stable KSP 2.3.14 in the centralized version catalog. The first hosted CI run must verify the combined Kotlin/KSP/Room toolchain.
+- Create only the approved Gradle module skeleton: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content` and `:platform:backup`. Keep gameplay packages inside `:game:systems` and preserve the approved dependency direction.
+- Configure the neutral Compose application shell, pure Kotlin modules, and Room/KSP infrastructure in `:data:local`. Export future schema files to its `schemas` directory, but defer the production database, entities, save model and migrations until M1.
+- Establish JUnit 4.13.2 JVM test dependencies, AndroidX Test 1.3.0/1.7.0, and a Compose startup instrumentation test. The test only verifies that the neutral application root launches.
+- Create GitHub Actions validation and manually triggered debug-APK artifact workflows. Run all Android builds and APK-producing tests on GitHub-hosted runners; release publication remains separately unauthorized.
 
-Exit criteria: approved module skeleton and non-game validation/tests pass in hosted CI; toolchain and module decisions are documented; any authorized APK artifact workflow uses GitHub-hosted runners exclusively. No local APK setup is required, and no gameplay system is implemented as an M0 placeholder.
+Current implementation state: the project skeleton, pinned toolchain, module dependency edges, neutral Compose shell, Room/KSP configuration, startup instrumentation test, and both workflow definitions have been added. Hosted execution has not occurred: the remote repository has no registered workflows and the current branch was already three commits ahead of `origin/main` before this work. No commit or push is authorized, so GitHub cannot yet run these local workflow files.
+
+Exit criteria: all approved modules and build boundaries pass the hosted build, lint and JVM checks; startup instrumentation passes on hosted API 23 and API 36 emulators; the separately triggered hosted debug APK workflow uploads the APK with 14-day retention; toolchain and boundaries are documented; and no gameplay code or placeholder system is introduced. Until hosted runs and the artifact are verified, M0 is not complete. No local Android build or APK setup is required.
 
 ### M1: Domain, time and persistence foundation
 
@@ -175,4 +178,4 @@ Exit criteria: every major Decision 050 system is playable and integrated, the c
 
 ## Authorization and design-detail gate
 
-Do not execute M0 or start application/gameplay implementation until the project owner explicitly authorizes it; architecture approval alone is not authorization. Follow Technical Architecture Specification v1.0 as the approved technical baseline. Resolve material gameplay details only through approved design decisions, and distinguish that baseline from proposed future changes. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.
+M0 execution is authorized separately and is in progress; do not proceed beyond M0 or begin gameplay implementation without further explicit project-owner authorization. Follow Technical Architecture Specification v1.0 as the approved technical baseline. Resolve material gameplay details only through approved design decisions, and distinguish that baseline from proposed future changes. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.
