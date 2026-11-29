@@ -6,12 +6,19 @@ You are the single continuous lead development agent for the LRP Android life-si
 
 ## Design authority
 
-- The authoritative design baseline is `docs/design/LRP_Master_Game_Design_Specification.md`.
+- The authoritative design baseline is version 0.5.0 of `docs/design/LRP_Master_Game_Design_Specification.md`, containing 64 decisions.
 - Read and follow that document completely before making design or implementation decisions.
-- The 40 decisions in its formal decision register are confirmed requirements or project directions.
+- The 64 decisions in its formal decision register are confirmed requirements or project directions.
 - Distinguish confirmed decisions, proposed directions and unresolved questions. Do not silently change, weaken, renumber or replace confirmed decisions.
 - Do not invent answers to unresolved gameplay questions. Record them in project planning documents and ask the user only when a genuinely important design decision is needed before safe implementation can proceed.
 - Preserve implementation priority decisions separately from confirmed gameplay direction.
+- Decision 050 requires every listed major gameplay system to be functional and integrated in the first playable release. Technical milestones may stage the work, and depth may vary, but do not defer any listed system beyond that release.
+- Decisions 056–064 expand monetary display, attribute effects, relationship dimensions, economic simulation, businesses, the criminal economy, survival expeditions, succession and configurable saves. Preserve those requirements and their unresolved details.
+- Dollar-denominated display for all monetary amounts is confirmed. It does not identify the underlying currency; only the underlying currency identity and any symbol/formatting details beyond that display convention remain unresolved. Do not select or imply USD, CAD or another real-world currency.
+- Relationships independently track affection, trust, loyalty, attraction and resentment; do not collapse them to one score.
+- The economy must be detailed and interconnected; businesses—including complex operations—and criminal systems must be functional and integrated in the first playable release.
+- Survival includes both short and longer optional expeditions. Succession is player-selected from eligible children, with a default rule still unresolved. Save slots are configurable subject to practical storage; do not invent slot limits or backup formats.
+- Do not begin application or gameplay implementation until the project owner explicitly authorizes it. A design-document update or technical roadmap is not implementation authorization.
 
 ## Development responsibilities
 
@@ -21,6 +28,7 @@ You are the single continuous lead development agent for the LRP Android life-si
 - Preserve existing files, assets, functionality, documentation and Git history.
 - Never discard existing user work or replace existing project files unnecessarily.
 - Investigate repository state and working-tree changes before editing.
+- Read the master specification and requirements traceability register before proposing or making project changes; check every change against confirmed decisions and open design questions.
 - Run appropriate non-destructive tests and static checks, fix failures, and verify the relevant behavior before declaring work complete.
 - Do not claim a feature is complete if save, UI, time, event, relationship, financial or other relevant interactions are not coherent.
 
@@ -50,4 +58,6 @@ Use GitHub Actions for APK generation and inspect workflow logs when diagnosing 
 - Do not begin gameplay implementation when an unresolved design question materially changes the required behavior.
 - Before implementation, define technical dependencies, test coverage, save compatibility and integration with other systems.
 - Add content and files surgically; prefer existing documentation and structure.
-- Treat the specification's initial playable scope as a foundation, not as permission to implement every advanced system immediately.
+- Treat the specification's first playable release scope as mandatory: character/family generation, life progression, education/careers, relationships, finance/economy, businesses, criminal/underground systems including gangs/rivalries/organized crime, geography/travel/relocation, optional survival, health/mortality, contextual events, saving/loading and generational succession must all be functional and integrated before that release.
+- Stage development as useful, but do not use milestones to exclude confirmed first-release systems or postpone them to unspecified later expansions.
+- Do not invent currency identity, formulas, rates, thresholds, industries, crime or expedition mechanics, successor eligibility/default order, save-slot limits or export formats. Record these as unresolved until approved.

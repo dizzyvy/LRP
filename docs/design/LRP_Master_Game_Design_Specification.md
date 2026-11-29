@@ -1,9 +1,9 @@
 # LRP — MASTER GAME DESIGN SPECIFICATION
-## Corrected Consolidated Edition — Version 0.3.1
+## Corrected Consolidated Edition — Version 0.5.0
 
 **Project:** LRP  
 **Document status:** Consolidated design specification  
-**Revision:** 0.3.1  
+**Revision:** 0.5.0<br>
 **Audience:** Project owner, design planning, future development  
 **Platform:** Android  
 **Target audience:** Adults (18+)  
@@ -23,6 +23,8 @@ It brings together:
 - The original project blueprint, version 0.1.
 - The expanded design decisions established in version 0.2.
 - The 19 additional design answers submitted through Questionnaire 002 and incorporated into version 0.3.
+- The 15 additional confirmed design decisions, numbered 041–055, incorporated into version 0.4.
+- The nine additional confirmed design decisions, numbered 056–064, incorporated into version 0.5.
 - Corrections necessary to preserve the original requirements and distinguish confirmed decisions from proposals and unresolved details.
 
 This revision is intended to preserve the established design, not to reduce its ambition or silently change its requirements.
@@ -37,7 +39,7 @@ The document distinguishes three categories:
 
 **UNRESOLVED** — A subject that still requires a decision, further design work or balancing.
 
-A confirmed overall gameplay system does not automatically mean every part of that system must be implemented in the first playable release.
+A confirmed system's full intended depth does not automatically have to be implemented at once. However, Decision 050 requires every major gameplay system to be functional and integrated in the first playable release; technical milestones may stage implementation, but may not defer a confirmed major system beyond that release.
 
 Where a later confirmed decision develops or changes an earlier proposal, the later decision governs. The earlier proposal remains part of the design history so that the evolution is transparent.
 
@@ -247,9 +249,13 @@ Gameplay will primarily use:
 
 The interface should make a complex simulation understandable and convenient on a mobile device.
 
-## 4.2 Proposed interface organization
+## 4.2 Interface and navigation
 
-The following are proposed organizational areas, not individually finalized screens:
+**CONFIRMED — Decision 054**
+
+LRP uses a hybrid dashboard and chronological timeline, character profiles, accessible navigation menus and contextual activity screens, while preserving the classic text-based life-simulation presentation.
+
+The following are proposed organizational areas; the exact navigation hierarchy and screen layouts remain unresolved:
 
 - Home or life dashboard.
 - Character profile.
@@ -270,7 +276,7 @@ The final navigation structure, screen count and layout remain subject to interf
 
 ## 4.3 Dashboard and chronological timeline
 
-**CONFIRMED — Decision 036**
+**CONFIRMED — Decisions 036 and 054**
 
 The interface should combine a dashboard with a chronological timeline.
 
@@ -305,6 +311,8 @@ The character normally advances through life one year at a time.
 The player should have opportunities to undertake multiple activities before advancing to the next year.
 
 The year-advancement action should not be the only meaningful interaction available during a character's life.
+
+**CONFIRMED — Decision 045**: Activities consume time or opportunities according to their nature. The activity model should support multiple meaningful choices within a year without changing annual aging as the primary life-progression mechanism.
 
 ## 5.2 Specialized time scales
 
@@ -369,9 +377,17 @@ The five principal stages selected in Questionnaire 002 are:
 4. Adulthood.
 5. Old age.
 
-These are the main organizational stages.
+These are the main organizational stages. **CONFIRMED — Decision 043** sets the exact age ranges:
 
-The original blueprint also identified more detailed subdivisions:
+| Life stage | Ages |
+|---|---:|
+| Infancy | 0–2 |
+| Childhood | 3–11 |
+| Adolescence | 12–17 |
+| Adulthood | 18–64 |
+| Old age | 65+ |
+
+The original blueprint also identified more detailed subdivisions that may be used for content organization within the five confirmed stages:
 
 - Birth and infancy.
 - Early childhood.
@@ -385,24 +401,25 @@ The original blueprint also identified more detailed subdivisions:
 
 The detailed subdivisions should be retained as design concepts within the five principal stages.
 
-The exact age boundaries and activity restrictions have not yet been finalized.
+The detailed subdivisions do not change the confirmed age ranges above. Exact activity restrictions within those ranges remain to be designed.
 
 ## 6.3 Character identity
 
 **CONFIRMED — Decision 026**
 
-Character creation should generate a full identity.
+**CONFIRMED — Decision 041** specifies that every character has a detailed identity including full name, date of birth, birthplace, nationality, citizenship, sex, family origins and cultural background.
 
-Identity generation should account for:
+Names, identities and cultural backgrounds should be generated consistently with birthplace and family origins. Identity generation should account for:
 
 - Birthplace.
 - Nationality and citizenship.
-- Name.
+- Full name and date of birth.
+- Sex.
 - Family origins.
 - Cultural background.
 - Other relevant personal characteristics.
 
-The exact identity fields and rules remain to be specified.
+The confirmed identity fields are fixed. Exact generation rules, including citizenship exceptions, remain open where not otherwise decided.
 
 ## 6.4 Name generation
 
@@ -460,6 +477,8 @@ The initial character system includes seven visible attributes:
 
 These are the initial visible attributes and should remain recognizable throughout the initial design.
 
+**CONFIRMED — Decisions 044 and 057** set each of these seven visible attributes on a 0–100 scale. Changes should be gradual and realistic. Attributes have broad effects across relevant gameplay and specific interactions with individual systems; they must meaningfully and consistently influence gameplay outcomes, opportunities, events and character development.
+
 ## 7.2 Attribute philosophy
 
 The original design intentionally favors a straightforward visible attribute system.
@@ -470,7 +489,7 @@ Additional attributes or deeper character systems may be considered later, but s
 
 ## 7.3 Attribute effects
 
-The exact formulas, ranges, progression rates and interactions remain unresolved.
+The scale and broad/specific effect requirements are confirmed; exact formulas, thresholds, modifiers, probability distributions, progression rates and numerical balancing remain unresolved.
 
 The attributes should have meaningful gameplay relevance rather than being decorative statistics.
 
@@ -494,21 +513,19 @@ The player does not manually construct every family member or determine every ho
 
 This preserves player choice while allowing substantial procedural variety.
 
-## 8.2 Proposed socioeconomic categories
+## 8.2 Confirmed socioeconomic categories
 
-The original blueprint proposed seven broad categories:
+**CONFIRMED — Decision 042** retains these seven player-selectable starting categories:
 
-1. Extreme poverty.
+1. Extremely poor.
 2. Poor.
-3. Working class.
-4. Middle class.
-5. Upper-middle class.
+3. Working-class.
+4. Middle-class.
+5. Upper-middle-class.
 6. Wealthy.
 7. Extremely wealthy.
 
-These are the original proposed categories.
-
-The overall decision to let the player choose a broad socioeconomic background is confirmed. The exact category definitions, boundaries, balancing and distribution are not yet finalized.
+Generate realistic and varied income, assets, housing, parental occupations and family circumstances appropriate to the selected category. Exact category boundaries and balancing remain unresolved; the category names and required generation dimensions are confirmed.
 
 ## 8.3 Procedural family generation
 
@@ -705,6 +722,8 @@ City selection should consider meaningful differences in:
 
 The exact city list and depth of city-specific data remain unresolved.
 
+**CONFIRMED — Decision 049** requires the initial geography to include major countries across every continent, represented by a curated selection of real cities, with geographical content expanded over time. Location must influence opportunities, living costs, employment, education, laws, culture and other gameplay systems. This initial coverage is part of the confirmed first-release scope; exhaustive detail for every location is not required.
+
 ## 9.4 Regional influence
 
 Location should influence the character's available opportunities and circumstances.
@@ -748,9 +767,7 @@ The initial language-generation rules and any future language-proficiency mechan
 
 # 10. Major Gameplay Systems
 
-The following systems form the intended overall game direction.
-
-Their inclusion as confirmed gameplay areas does not mean all of them must be implemented in the first playable release.
+The following systems form the intended overall game direction. **CONFIRMED — Decision 050** requires all major systems listed in the first-playable scope in Section 13 to be functional and integrated in the first playable release. The depth of each system may vary; technical milestone sequencing is allowed, but deferring a listed system to an unspecified later release is not.
 
 ## 10.1 Realism
 
@@ -813,6 +830,10 @@ Potential areas include:
 Relationships should develop over time and respond to the character's actions and circumstances.
 
 Family relationships and romantic or social relationships should remain distinguishable within the overall simulation.
+
+**CONFIRMED — Decision 047** requires multiple independently tracked relationship dimensions, not one aggregate relationship score. Dimensions include affection, trust, loyalty, attraction and resentment. They should interact meaningfully with relationship events, decisions, compatibility, conflict and long-term consequences. Exact scales, formulas and interaction rules remain unresolved.
+
+**CONFIRMED — Decision 058** confirms these five dimensions as independently tracked, each with meaningful effects. They interact with compatibility, personal decisions, relationship events, conflict and reconciliation, stability and long-term consequences. Do not collapse them into one generic score. Exact scales, formulas, thresholds and balancing remain unresolved.
 
 ## 10.4 Education
 
@@ -885,6 +906,14 @@ Individual, household, business and location-based financial systems should be i
 
 The exact accounting rules, formulas, financial products and economic balancing remain to be designed.
 
+**CONFIRMED — Decision 048** establishes one universal in-game monetary system rather than separate national currencies. Preserve realistic differences between countries and cities through local prices, wages, purchasing power, living costs, taxation and economic conditions.
+
+**CONFIRMED — Decision 056** requires monetary amounts—including prices, wages, income, expenses, assets and other financial values—to be displayed using dollar-denominated amounts. This display convention does not identify the underlying currency as United States dollars, Canadian dollars or any other real-world currency. The underlying currency identity, currency symbol and exact formatting beyond dollar denomination remain unresolved; do not invent them.
+
+**CONFIRMED — Decision 059** requires a highly detailed, interconnected economic simulation including personal and household income and expenses; savings and banking; credit, debt, loans and interest; taxes and regional taxation differences; inflation and changing economic conditions; property and real estate; investments and other assets; business finances, profitability and financial risk; regional wages and prices; living costs and purchasing power. These systems interact with employment, businesses, geography, family circumstances and personal financial decisions. Do not reduce the economy to a simple balance counter. Exact formulas, rates, market data and balancing remain unresolved.
+
+**CONFIRMED — Decision 046** requires functional basic finances in the first playable release, including income, expenses and savings, with progression integrated with education and employment. Businesses and the wider economy must also be functional in that release under Decision 050.
+
 ## 10.7 Criminal gameplay and underground economy
 
 **CONFIRMED — Decision 014**
@@ -926,6 +955,10 @@ Criminal systems should interact with:
 
 The exact criminal activities, progression systems, economic mechanics, legal rules and implementation priorities remain to be designed.
 
+**CONFIRMED — Decision 061** requires a fully interconnected criminal economy, not isolated crime buttons or unrelated random events. The system includes suppliers and supply networks, customers and customer relationships, transactions, inventory and resource management, criminal businesses and operations, gangs and organizational structures, territory, rivalries and organized crime.
+
+It must integrate with the wider economy, character finances and assets, reputation, relationships, geography and location, law enforcement, investigations, arrests, trials, prison, criminal consequences and long-term progression. These first-release systems must not be omitted or represented only by disconnected placeholders. Specific activities, progression, supplier/customer mechanics, police behavior, investigation algorithms, crime probabilities, legal procedures and balancing remain unresolved. Decision 061 supplements, and does not replace or weaken, Decisions 014 and 050.
+
 ## 10.8 Survival and expeditions
 
 **CONFIRMED — Decision 015**
@@ -951,6 +984,8 @@ Potential elements include:
 - Expedition risks.
 
 The survival system should operate with appropriate time increments and meaningful consequences.
+
+**CONFIRMED — Decision 062** requires both short, contained survival expeditions and longer journeys. Longer journeys involve more extensive preparation, route planning, supplies, resource management, weather, illness, injuries, encounters and cumulative consequences. Expeditions remain optional and must not be mandatory for ordinary life progression. Exact durations, resource quantities, difficulty and encounter probabilities remain unresolved.
 
 ## 10.9 Travel and relocation
 
@@ -1008,6 +1043,8 @@ Natural death should be determined through a combination of:
 
 The exact mortality model and probability distributions remain unresolved.
 
+**CONFIRMED — Decision 051** requires mortality and serious health events to consider age, health, lifestyle, personal circumstances, medical care and unpredictable events. Outcomes should use believable probabilities and meaningful consequences without requiring an excessively complex medical simulator.
+
 ## 10.12 Generational progression
 
 **CONFIRMED — Decision 018**
@@ -1038,6 +1075,10 @@ Inheritance may include:
 The exact inheritance and succession rules remain undecided.
 
 The initial generational system should provide playable succession without requiring an elaborate dynasty-management simulator.
+
+**CONFIRMED — Decision 052** reiterates that, on the playable character's death, the player can continue as one of their children. The successor inherits relevant family circumstances and may inherit money, property, assets and other applicable circumstances under realistic inheritance rules.
+
+**CONFIRMED — Decision 063** requires the player to select an eligible child as successor when the character dies. If the player does not select one, the game applies a default successor-selection rule. Eligibility, the selection interface, default order and inheritance details remain unresolved; do not assume that the oldest child is selected automatically.
 
 ## 10.13 Contextual events
 
@@ -1074,6 +1115,8 @@ The system should provide variety without making every unusual event impossible.
 
 The exact distributions, weighting, balancing and probability formulas remain unresolved.
 
+**CONFIRMED — Decision 053** further requires context-sensitive probability distributions, varied event frequency, long-term event chains and protection against repetitive events. Event context includes age, location, wealth, family, relationships, education, career, criminal activity, previous decisions and other relevant circumstances.
+
 ## 10.15 Mature content
 
 **CONFIRMED — Decision 020**
@@ -1094,6 +1137,23 @@ These may include:
 - Other mature experiences.
 
 The specific presentation and implementation of individual content areas remain subject to detailed design.
+
+## 10.16 Business management
+
+**CONFIRMED — Decision 060**
+
+The first playable release must include a functional business system supporting:
+
+- Business ownership and management.
+- Employees and operating expenses.
+- Revenue, profit and losses.
+- Business growth and failure.
+- Management decisions and competition.
+- Market conditions.
+- Multiple business industries.
+- Complex business operations.
+
+Industries should have meaningful differences in operating requirements, expenses, risks, opportunities and potential returns. Business operations must integrate with the wider economic simulation and relevant character, financial and gameplay systems. The approved industry list and detailed mechanics remain unresolved; do not invent them. The business system must not be deferred beyond the first playable release.
 
 ---
 
@@ -1133,11 +1193,17 @@ Generational history and relevant family circumstances should remain available w
 
 ## 11.4 Backup and export
 
-Manual backup and export functionality has not been selected as a confirmed requirement.
+**CONFIRMED — Decision 055** requires automatic saving, manual saving and user-controlled backup/export, in addition to the multiple independent playable lives already confirmed by Decision 021.
 
-The save architecture should not assume that the user has already approved a particular backup or export mechanism.
+Each saved life must preserve its character, family, relationships, finances, progression, location, events and generational history. The exact save limit, export format, import behavior, compatibility and integrity protections remain unresolved.
 
-This remains an open design question.
+## 11.5 Configurable independent save slots
+
+**CONFIRMED — Decision 064**
+
+Players can configure the number of independent saved lives, subject to practical device-storage limitations. Each saved life independently preserves its character identity and attributes, family, relationships, finances and assets, life progression, location, events and decisions, and generational history.
+
+Automatic saving, manual saving and user-controlled backup/export remain required. Do not invent a minimum or maximum number of slots, storage quota, export format or backup implementation.
 
 ---
 
@@ -1172,40 +1238,34 @@ Their precise scope and implementation priority remain unresolved.
 
 ## 13.1 Purpose
 
-The initial playable version should establish a stable foundation for the broader simulation.
+The first playable release must establish a stable, coherent foundation and include every major system specified in Decision 050. All listed systems must be functional and integrated, though they do not need equal depth. Development may proceed through technical milestones and progressive integration; this is not a requirement to implement every system simultaneously. It is not permission to defer any listed system beyond the first playable release.
 
-It should not attempt to implement every advanced system at full depth immediately.
+## 13.2 Confirmed first-playable scope
 
-The initial scope is a development recommendation from the original blueprint. It must be reconciled with later confirmed design decisions.
+The first playable release must include:
 
-A system can be part of the confirmed long-term design while its advanced mechanics remain deferred.
+1. Character creation and family generation.
+2. Childhood and life progression.
+3. Education and careers.
+4. Family, friendships and romantic relationships.
+5. Personal finances and the economy.
+6. Businesses.
+7. Criminal activities and the underground economy.
+8. Gangs, rivalries and organized crime.
+9. Geography, travel and relocation.
+10. Optional survival expeditions.
+11. Health, aging and mortality.
+12. Random events and long-term consequences.
+13. Saving and loading.
+14. Generational succession.
 
-## 13.2 Original initial-scope recommendation
+This list makes the specified major systems explicit first-release requirements. “Functional” means a system supports meaningful play and interacts with relevant other systems; superficial or disconnected placeholders do not satisfy the requirement. Detailed acceptance criteria and depth may be refined without removing a listed system.
 
-The original blueprint recommended prioritizing:
-
-1. Character creation.
-2. Starting socioeconomic background selection.
-3. Procedural family generation.
-4. Character attributes.
-5. Annual aging.
-6. Basic life progression.
-7. Basic activities.
-8. Basic random events.
-9. Family interactions.
-10. Family relationship values.
-11. Household finances.
-12. Basic education.
-13. Basic career progression.
-14. Saving and loading.
-
-These are the original recommended foundational systems.
-
-They are not a permanent declaration that other confirmed systems are excluded from the game.
+The first-playable versions must also satisfy the new system-depth decisions: the economy is detailed and interconnected; businesses include ownership, employees, expenses, revenue, profit/loss, growth/failure, management, competition, markets, multiple differentiated industries and complex operations; criminal play is a connected economy including networks, customers, inventory, organizations, territory and justice-system consequences; survival includes both short expeditions and longer journeys; succession lets the player choose an eligible child and defines a default selection behavior; and independent save slots are configurable within practical device-storage limits, with automatic/manual saving and backup/export. The exact mechanics left open by Decisions 056–064 remain unresolved.
 
 ## 13.3 Foundational integration requirements
 
-Even when advanced systems are deferred, the initial architecture should avoid unnecessarily preventing their later integration.
+The initial architecture and staged implementation should support coherent integration across the complete confirmed scope.
 
 For example:
 
@@ -1218,38 +1278,18 @@ For example:
 - Save data should support future character and family development.
 - The life history should be capable of recording important events.
 
-These are architectural considerations, not authorization to implement every future system immediately.
+These are integration requirements for the first playable release, not authorization to begin implementation without the project owner's explicit approval.
 
-## 13.4 Later expansion areas
+## 13.4 Scope beyond the first playable release
 
-The original blueprint identified the following as later expansion areas:
+After the first playable release, later expansion may deepen and broaden existing systems, improve content coverage, or add features not required for that release. Examples include:
 
-- Advanced criminal enterprises.
-- Advanced drug economy.
-- Organized crime.
-- Survival expeditions.
-- Advanced business management.
-- International travel.
-- Advanced relationship systems.
-- Advanced legal and prison systems.
-- Generational progression.
 - Hidden personality traits.
 - Advanced procedural world generation.
+- Greater geographic coverage and location-specific content.
+- More detailed business, criminal, legal, survival, travel, health and relationship mechanics.
 
-Later confirmed decisions expanded the overall importance and status of several of these systems.
-
-In particular:
-
-- Criminal gameplay is now a confirmed major gameplay direction.
-- Survival gameplay is confirmed as an optional system.
-- Travel is a confirmed gameplay direction.
-- Playable generational succession is confirmed.
-- Extensive relationships are confirmed.
-- Detailed economy is confirmed.
-
-Their original placement in the later-expansion list should therefore be understood as an initial implementation recommendation, not a cancellation or downgrade of their confirmed design status.
-
-Hidden personality traits remain outside the initial visible attribute design and are not a confirmed requirement.
+Further depth is not a reason to omit the functional first-release versions of confirmed major systems. Hidden personality traits remain outside the initial visible attribute design and are not a confirmed requirement.
 
 ---
 
@@ -1259,7 +1299,7 @@ Hidden personality traits remain outside the initial visible attribute design an
 
 The project should proceed through controlled stages.
 
-The recommended general sequence is:
+The recommended technical sequence is:
 
 1. Complete the core design.
 2. Establish the foundational architecture.
@@ -1268,13 +1308,12 @@ The recommended general sequence is:
 5. Implement foundational attributes, activities and events.
 6. Implement family and relationship foundations.
 7. Implement initial education, employment and finances.
-8. Establish reliable saving and loading.
-9. Expand the world and geographical systems.
-10. Expand advanced gameplay systems.
-11. Integrate and test cross-system consequences.
-12. Optimize and refine the complete experience.
+8. Add functional business, criminal, travel, survival, health and mortality systems.
+9. Establish reliable multiple-life saving, backup/export and generational succession.
+10. Integrate and test cross-system consequences across every first-release system.
+11. Optimize and refine the complete experience.
 
-This is a proposed sequence, not a final technical implementation plan.
+This is a proposed sequence, not a final technical implementation plan. The order may change, but every system in Section 13 must be functional and integrated before the first playable release. Gameplay implementation requires the project owner's explicit authorization.
 
 ## 14.2 Modular systems
 
@@ -1326,9 +1365,9 @@ The project should not treat a feature as complete merely because its interface 
 
 # 15. Formal Design Decision Register
 
-This register is the consolidated record of the 40 confirmed decisions.
+This register is the consolidated record of the 64 confirmed decisions.
 
-The original decisions 001–021 are retained. Questionnaire 002 established decisions 022–040.
+The original decisions 001–021 are retained. Questionnaire 002 established decisions 022–040, Decisions 041–055 were added in version 0.4.0, and Decisions 056–064 are added in version 0.5.0.
 
 ## Original and Questionnaire 001 decisions
 
@@ -1380,7 +1419,41 @@ The original decisions 001–021 are retained. Questionnaire 002 established dec
 | 039 | Use realistic probability distributions with substantial variety | CONFIRMED |
 | 040 | Generate languages based on birthplace and family background | CONFIRMED |
 
-**Register integrity requirement:** These 40 decisions must not be silently deleted, renumbered, weakened or replaced in subsequent specification revisions. Any future change must be explicitly approved and recorded in the decision history.
+## New confirmed decisions
+
+| No. | Decision | Status |
+|---|---|---|
+| 041 | Every character has a detailed identity: full name, date of birth, birthplace, nationality, citizenship, sex, family origins and cultural background; generate names, identities and cultural backgrounds consistently with birthplace and family origins | CONFIRMED |
+| 042 | Retain seven starting socioeconomic categories—Extremely poor, Poor, Working-class, Middle-class, Upper-middle-class, Wealthy and Extremely wealthy—and generate realistic varied income, assets, housing, parental occupations and family circumstances appropriate to the category | CONFIRMED |
+| 043 | Fixed life-stage ranges: Infancy 0–2, Childhood 3–11, Adolescence 12–17, Adulthood 18–64, Old age 65+ | CONFIRMED |
+| 044 | Use 0–100 scales for the seven visible attributes; changes are gradual and realistic, with meaningful gameplay effects | CONFIRMED |
+| 045 | Multiple activities per year; activities consume time or opportunities according to their nature; preserve annual life progression and specialized time scales | CONFIRMED |
+| 046 | Functional basic education, career and finance systems—including realistic qualifications, employment, income, expenses, savings and progression—are required in the first playable release and may deepen later | CONFIRMED |
+| 047 | Relationships use multiple independently tracked dimensions, including affection, trust, loyalty, attraction and resentment, interacting with events, decisions, compatibility, conflict and long-term consequences | CONFIRMED |
+| 048 | Use one universal currency; retain regional economic differences through local prices, wages, purchasing power, living costs, taxation and economic conditions; currency name and detailed balance remain open | CONFIRMED |
+| 049 | Initially include major countries across every continent with curated real cities; expand geography over time; location influences opportunities, costs, employment, education, laws, culture and other systems | CONFIRMED |
+| 050 | First playable release includes functional, integrated character/family, life progression, education/careers, relationships, finances/economy, businesses, criminal/underground economy, gangs/rivalries/organized crime, geography/travel/relocation, optional survival, health/mortality, contextual events, saves and generational succession; implementation may be staged and system depth may vary | CONFIRMED |
+| 051 | Mortality and serious health events consider age, health, lifestyle, personal circumstances, medical care and unpredictable events, with believable probabilities and meaningful consequences | CONFIRMED |
+| 052 | On playable-character death, continue as one of their children; successors inherit relevant family circumstances and may inherit money, property, assets and other applicable circumstances under realistic rules | CONFIRMED |
+| 053 | Random events use context-sensitive probability distributions, varied frequency, long-term chains and anti-repetition protection, reflecting relevant character circumstances and history | CONFIRMED |
+| 054 | Use a hybrid dashboard and chronological timeline, character profiles, accessible navigation and contextual activity screens; preserve classic text-based presentation | CONFIRMED |
+| 055 | Support multiple independent lives, automatic and manual saving, and user-controlled backup/export; preserve character, family, relationships, finances, progression, location, events and generational history | CONFIRMED |
+
+## New confirmed decisions — Version 0.5.0
+
+| No. | Decision | Status |
+|---|---|---|
+| 056 | Use one universal in-game monetary system; dollar-denominated display for all monetary amounts is confirmed and does not imply a real-world currency; underlying currency identity and any symbol/formatting details not established by that display convention remain unresolved | CONFIRMED |
+| 057 | Seven visible attributes retain 0–100 scales and have meaningful broad and system-specific effects on outcomes, opportunities, events and character development; formulas and balancing remain unresolved | CONFIRMED |
+| 058 | Independently track Affection, Trust, Loyalty, Attraction and Resentment, each with meaningful effects; dimensions interact with compatibility, decisions, events, conflict/reconciliation, stability and long-term consequences and are not collapsed to one score | CONFIRMED |
+| 059 | Provide a highly detailed interconnected economic simulation including personal/household finances, banking, credit/debt, loans/interest, taxes, inflation, real estate, investments/assets, business finances/profitability/risk and regional wages/prices/living costs/purchasing power; do not reduce it to a balance counter; exact formulas and rates remain unresolved | CONFIRMED |
+| 060 | First playable release has a functional business system with ownership/management, employees, expenses, revenue, profit/loss, growth/failure, decisions, competition, market conditions, multiple differentiated industries and complex operations; exact industry list/mechanics remain unresolved | CONFIRMED |
+| 061 | Criminal gameplay is a fully interconnected economy with suppliers/networks, customers/relationships, transactions, inventory/resources, criminal businesses/operations, gangs/organizations, territory and rivalries; integrate with the economy, finances/assets, reputation, relationships, geography, law enforcement, investigations, arrests, trials, prison and long-term consequences; supplements Decisions 014 and 050 | CONFIRMED |
+| 062 | Optional survival supports both short contained expeditions and longer journeys involving preparation, route planning, supplies, resource management, weather, illness, injuries, encounters and cumulative consequences; durations and balancing remain unresolved | CONFIRMED |
+| 063 | On death, the player selects an eligible child as successor; if none is selected, apply a default rule; eligibility, interface, default order and inheritance details remain unresolved, and the eldest child is not presumed to be the default | CONFIRMED |
+| 064 | Let players configure the number of independent saved lives within practical device-storage limits; each save preserves its own identity/attributes, family, relationships, finances/assets, progression, location, events/decisions and generational history; retain autosave, manual save and user-controlled backup/export without inventing limits or formats | CONFIRMED |
+
+**Register integrity requirement:** Decisions 001–064 must not be silently deleted, renumbered, weakened or replaced in subsequent specification revisions. Any future change must be explicitly approved and recorded in the decision history.
 
 ---
 
@@ -1390,16 +1463,14 @@ The following matters remain open. A confirmed high-level direction does not aut
 
 ## 16.1 Character creation and identity
 
-- What exact identity fields should every character have?
 - Which nationality and citizenship exceptions should exist?
 - How should dual citizenship be represented?
 - How should family origins and cultural background be generated?
-- Which personal characteristics should be represented initially?
-- Which exact age boundaries define each life stage?
+- How should confirmed identity fields be procedurally generated and how should date of birth be represented?
 
 ## 16.2 Family generation
 
-- What are the exact definitions and financial boundaries of the seven socioeconomic categories?
+- What financial boundaries and distributions distinguish the seven confirmed socioeconomic categories?
 - How should household wealth be generated?
 - How should family structures and sibling age differences be distributed?
 - How should absent parents and deceased parents be represented?
@@ -1427,19 +1498,19 @@ The following matters remain open. A confirmed high-level direction does not aut
 
 ## 16.5 Time and activities
 
-- How many activities should normally be available before advancing a year?
-- Which actions should consume time?
+- How should time and opportunity costs vary by activity and age while respecting annual progression?
 - Which activities should be available at each life stage?
 - How should events occurring between birthdays be scheduled?
 - How should simultaneous or overlapping systems be coordinated?
 
 ## 16.6 Attributes and character development
 
-- What are the attribute ranges?
 - How do attributes change?
 - Which activities affect each attribute?
 - How do attributes influence opportunities and outcomes?
-- Should any additional visible attributes be introduced later?
+- How should broad and system-specific effects be balanced across outcomes and events?
+- What attribute formulas, thresholds and modifiers should be used?
+- Are any additional visible attributes desired in a future approved revision?
 
 ## 16.7 Education
 
@@ -1459,8 +1530,8 @@ The following matters remain open. A confirmed high-level direction does not aut
 
 ## 16.9 Relationships
 
-- What relationship values should be used?
-- How should compatibility be calculated?
+- What scales or formulas should be used for the confirmed relationship dimensions?
+- How should compatibility be calculated across independently tracked dimensions?
 - How should dating, marriage and divorce work?
 - How should friendships develop?
 - How should jealousy, conflict and reconciliation work?
@@ -1469,32 +1540,36 @@ The following matters remain open. A confirmed high-level direction does not aut
 
 ## 16.10 Economy
 
-- What currency model should be used?
+- What is the underlying identity of the universal currency?
+- What currency symbol and exact formatting details beyond the confirmed dollar-denominated display should be used?
 - How should income and expenses be calculated?
 - How should banking, credit and loans work?
 - How should taxes and inflation be represented?
 - How should property values and investments change?
 - How should household finances interact with family members?
 - How should business finances differ from personal finances?
+- What economic formulas, tax/interest rates, regional datasets and balancing values should be used?
 
 ## 16.11 Criminal gameplay
 
 - Which criminal activities should be available?
-- How should drug dealing and supply chains work?
-- How should inventory, suppliers and customers be represented?
+- How should suppliers, networks, customers, transactions and inventory/resource management work?
+- How should criminal businesses, operations and organizational structures develop?
 - How should criminal reputation develop?
 - How should gangs, rivalries and territory work?
 - How should investigations and police detection operate?
 - How should arrests, trials and sentences be determined?
 - How should prison gameplay work?
-- Which criminal systems should be included in the first playable release?
+- What functional depth and content should each connected criminal sub-system have in the first playable release?
+- What investigation algorithms, police behavior, crime probabilities and legal procedures should be used?
 
 ## 16.12 Survival
 
-- How should expeditions begin?
+- How should short expeditions differ from longer journeys in duration, preparation and progression?
+- How should expeditions begin and how should routes be planned?
 - Which resources should be tracked?
-- How should food, water and equipment consumption work?
-- How should weather, illness, injury and encounters be generated?
+- What resource quantities and consumption rules should apply?
+- How should difficulty and weather, illness, injury and encounter probabilities work?
 - How should expedition success and failure be determined?
 - How should survival gameplay interact with ordinary life progression?
 
@@ -1516,8 +1591,8 @@ The following matters remain open. A confirmed high-level direction does not aut
 
 ## 16.15 Generational succession
 
-- Which children should be eligible successors?
-- How should the player choose a successor?
+- What are the eligibility requirements for selecting a child as successor?
+- What selection interface and default successor-selection order should apply if the player does not choose?
 - How should inheritance be calculated?
 - How should property, businesses, debt and other assets transfer?
 - How should reputation and relationships persist?
@@ -1541,21 +1616,27 @@ The following matters remain open. A confirmed high-level direction does not aut
 
 ## 16.18 Saving and continuity
 
-- How many independent saved lives should be supported?
-- Should manual backup and export be provided?
+- What configurable minimum and maximum save-slot counts and storage limits should apply?
+- Which backup/export formats and import safeguards should be used?
 - What should happen when a save becomes incompatible with a future game version?
-- How should generational histories be preserved?
 - What save-integrity protections are required?
 
 ## 16.19 Initial playable release
 
-- Which systems must be playable in the first release?
-- Which systems need only foundational data support initially?
-- Which advanced systems should be deferred?
+- What functional minimum depth and acceptance criteria should each confirmed major system meet in the first release?
+- Which non-mandatory advanced mechanics should be deferred while preserving every confirmed first-release system?
 - What constitutes a complete first playable life?
 - What minimum level of content is necessary for meaningful replayability?
 
 These questions should be resolved through deliberate design work. They must not be silently answered by implementation assumptions.
+
+## 16.20 Business management
+
+- Which industries should be available in the first playable release?
+- How should operating requirements, employee management, costs, revenues, competition, markets, risks and returns differ by industry?
+- What business-management decisions and failure/growth rules should be used?
+
+The system directions, first-release inclusion, dollar-denominated display, attribute scales/effect requirements, five relationship dimensions, economic scope, business and criminal system requirements, short/long expedition types, player-selected succession, configurable saves, automatic/manual saving and backup/export have been confirmed. Open items above concern implementation depth, balancing, content selection and technical details, not whether those approved requirements apply.
 
 ---
 
@@ -1641,7 +1722,45 @@ Corrections include:
 - Consolidating all 40 confirmed decisions.
 - Retaining unresolved design questions rather than silently deciding them.
 
-## 17.5 Future change-control requirements
+## 17.5 Version 0.4.0 — Decisions 041–055
+
+Added the 15 newly confirmed decisions, numbered 041–055, while preserving Decisions 001–040 and all established objectives and gameplay direction.
+
+The new decisions establish:
+
+- Detailed character identity fields and consistent generation.
+- The seven named socioeconomic categories and household-generation dimensions.
+- Exact life-stage age boundaries and 0–100 attribute scales.
+- Activities consuming time or opportunities within annual life progression.
+- Functional basic education, careers and finances in the first playable release.
+- Multi-dimensional relationship tracking.
+- A universal currency with regional economic variation.
+- Curated major-country coverage across all continents.
+- Functional inclusion of all major gameplay systems in the first playable release, including businesses, organized crime, travel and optional survival.
+- Expanded mortality, inheritance and contextual-event requirements.
+- A hybrid dashboard/timeline interface.
+- Automatic and manual saves plus user-controlled backup/export.
+
+**Explicit scope refinement:** Decision 050 supersedes earlier recommendations that treated criminal gameplay, business management, travel, survival or other confirmed major systems as optional first-release deferrals. Every listed system must be functional and integrated in the first playable release, though development may be staged and system depth may vary. This does not require simultaneous implementation.
+
+## 17.6 Version 0.5.0 — Decisions 056–064
+
+Retains confirmed Decisions 001–055 and adds nine confirmed decisions, numbered 056–064.
+
+Version 0.5.0:
+
+- Clarifies dollar-denominated monetary display while leaving the underlying currency identity unresolved.
+- Expands attribute-effect and independent relationship-dimension requirements.
+- Establishes a highly detailed interconnected economic simulation.
+- Expands functional first-release business and criminal-economy requirements.
+- Confirms both short and long optional survival expeditions.
+- Confirms player-selected generational succession with an unresolved default rule.
+- Establishes configurable independent save slots, subject to practical device storage, while retaining automatic/manual saving and backup/export.
+- Updates the roadmap, traceability register, Copilot instructions and project status.
+
+This is a documentation update only. It does not claim or authorize implementation of any gameplay system.
+
+## 17.7 Future change-control requirements
 
 Future revisions should:
 
@@ -1655,6 +1774,8 @@ Future revisions should:
 8. Maintain a traceable version history.
 9. Avoid shortening sections in ways that remove established gameplay requirements.
 10. Never treat an omission from a later document as proof that a previous requirement was cancelled.
+11. Preserve the requirement that every Decision 050 system is functional and integrated in the first playable release.
+12. Preserve Decisions 056–064 and their unresolved details unless the project owner explicitly changes them.
 
 ---
 
@@ -1678,4 +1799,4 @@ The game should offer substantial freedom while maintaining believable systems a
 
 The ultimate objective is a coherent, replayable life simulation in which different starting circumstances, choices, opportunities and random events can produce genuinely different lives.
 
-**This document is the consolidated design baseline. It does not authorize implementation. The remaining open design questions must be addressed before the project moves into detailed technical planning and development.**
+**This document is the consolidated design baseline. It does not itself authorize application implementation. Begin gameplay implementation only when the project owner explicitly authorizes it. Remaining open details must be recorded and resolved without silently changing confirmed decisions.**

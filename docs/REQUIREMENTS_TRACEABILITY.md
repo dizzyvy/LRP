@@ -1,6 +1,6 @@
 # LRP Requirements Traceability
 
-This document maps the master specification's 40 confirmed decisions to development milestones and current implementation state.
+This document maps all 64 confirmed decisions in master specification 0.5.0 to development milestones and current implementation state.
 
 Status labels:
 
@@ -8,62 +8,107 @@ Status labels:
 - `Planned`: assigned to a roadmap milestone.
 - `Implemented`: source behavior exists and has verification.
 
-The repository currently contains no implementation source, so every tracked requirement is `Not started`.
+The repository currently contains no implementation source, so every tracked requirement is `Not started`. Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
 
 | Decision | Confirmed requirement | Milestone | State |
 |---|---|---|---|
-| 001 | Classic text/menu/mobile presentation | M3/M8 | Not started |
-| 002 | Annual aging, activities and specialized time scales | M1/M3 | Not started |
+| 001 | Classic text/menu/mobile presentation | M8 | Not started |
+| 002 | Annual aging, multiple activities and specialized time scales | M1/M2 | Not started |
 | 003 | Every life begins at birth at age zero | M1/M2 | Not started |
-| 004 | Seven visible attributes | M1/M3 | Not started |
+| 004 | Seven visible attributes | M1 | Not started |
 | 005 | Broad socioeconomic choice and procedural family circumstances | M2 | Not started |
-| 006 | Real-world countries and cities | M6 | Not started |
+| 006 | Real-world countries and cities | M2/M6 | Not started |
 | 007 | High realism with accessible gameplay | M1-M8 | Not started |
-| 008 | Detailed childhood experiences and development | M2/M3 | Not started |
-| 009 | Extensive family simulation | M2/M5 | Not started |
-| 010 | Extensive romantic and social relationships | M5 | Not started |
-| 011 | Basic initial education system | M4 | Not started |
-| 012 | Basic career and employment progression | M4 | Not started |
-| 013 | Detailed interconnected economy | M4/M7 | Not started |
-| 014 | Extensive crime and underground economy | M7 | Not started |
-| 015 | Optional survival and expedition gameplay | M7 | Not started |
+| 008 | Detailed childhood experiences and development | M2 | Not started |
+| 009 | Extensive family simulation | M2/M4/M7 | Not started |
+| 010 | Extensive romantic and social relationships | M4 | Not started |
+| 011 | Basic initial education system | M3 | Not started |
+| 012 | Basic career and employment progression | M3 | Not started |
+| 013 | Detailed interconnected economy | M3/M7 | Not started |
+| 014 | Extensive crime and underground economy | M5 | Not started |
+| 015 | Optional survival and expedition gameplay | M6 | Not started |
 | 016 | Travel and relocation | M6 | Not started |
-| 017 | Simple health and mortality foundation | M1/M5/M7 | Not started |
-| 018 | Playable succession through children | M5 | Not started |
-| 019 | Contextual circumstance/history events | M1/M3 | Not started |
+| 017 | Simple health and mortality foundation | M7 | Not started |
+| 018 | Playable succession through children | M7 | Not started |
+| 019 | Contextual circumstance/history events | M1/M7 | Not started |
 | 020 | Mature audience content | M2-M8 | Not started |
-| 021 | Multiple independent saved lives | M1/M3 | Not started |
-| 022 | Major countries across every continent initially | M6 | Not started |
-| 023 | Real cities with regional and living-cost differences | M6 | Not started |
+| 021 | Multiple independent saved lives | M1/M7 | Not started |
+| 022 | Major countries across every continent initially | M2/M6 | Not started |
+| 023 | Real cities with regional and living-cost differences | M2/M6 | Not started |
 | 024 | Birthplace determines initial nationality/citizenship with exceptions | M2/M6 | Not started |
 | 025 | Region-appropriate name generation | M2 | Not started |
 | 026 | Full character identity generation | M1/M2 | Not started |
 | 027 | Procedural birth circumstances | M2 | Not started |
-| 028 | Parents primarily support childhood | M2/M5 | Not started |
-| 029 | Complex family structures | M2/M5 | Not started |
-| 030 | Family circumstances influence without predetermining destiny | M2/M3 | Not started |
-| 031 | Five principal life stages | M1/M3 | Not started |
-| 032 | Age-appropriate childhood activities | M2/M3 | Not started |
-| 033 | Simplified worldwide education structure | M4 | Not started |
-| 034 | Childhood events throughout childhood | M2/M3 | Not started |
-| 035 | Gradual independence with age | M1/M3 | Not started |
-| 036 | Dashboard with chronological timeline | M3 | Not started |
-| 037 | Detailed life-history records | M1/M3 | Not started |
-| 038 | Natural death from age, health, circumstances and randomness | M5/M7 | Not started |
-| 039 | Realistic probability distributions and variety | M1/M3/M7 | Not started |
-| 040 | Languages generated from birthplace/family background | M2/M6 | Not started |
+| 028 | Parents primarily support childhood | M2/M4 | Not started |
+| 029 | Complex family structures | M2 | Not started |
+| 030 | Family circumstances influence without predetermining destiny | M2/M7 | Not started |
+| 031 | Five principal life stages | M1 | Not started |
+| 032 | Age-appropriate childhood activities | M2 | Not started |
+| 033 | Simplified worldwide education structure | M3 | Not started |
+| 034 | Childhood events throughout childhood | M1/M2 | Not started |
+| 035 | Gradual independence with age | M1/M2 | Not started |
+| 036 | Dashboard with chronological timeline | M8 | Not started |
+| 037 | Detailed life-history records | M1/M7 | Not started |
+| 038 | Natural death from age, health, circumstances and randomness | M7 | Not started |
+| 039 | Realistic probability distributions and variety | M1/M7 | Not started |
+| 040 | Languages generated based on birthplace/family background | M2/M6 | Not started |
+| 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | Not started |
+| 042 | Seven named socioeconomic categories with realistic income, assets, housing, parental occupations and family circumstances | M2 | Not started |
+| 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | Not started |
+| 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | Not started |
+| 045 | Multiple activities per year consume time or opportunities; preserve annual and specialized time scales | M1/M2 | Not started |
+| 046 | Functional basic education, careers and finances in the first playable release | M3 | Not started |
+| 047 | Multiple independent relationship dimensions, including affection, trust, loyalty, attraction and resentment | M4 | Not started |
+| 048 | Universal currency with realistic regional economic differences; name and detailed balancing remain open | M3 | Not started |
+| 049 | Major countries across every continent, curated real cities, regional influence and ongoing expansion | M2/M6 | Not started |
+| 050 | All specified major gameplay systems must be functional and integrated in the first playable release; staged development is allowed | M1-M8 | Not started |
+| 051 | Mortality and serious health events consider age, health, lifestyle, circumstances, medical care and unpredictable events | M7 | Not started |
+| 052 | Continue as a child after death with relevant family circumstances and realistic inheritance | M7 | Not started |
+| 053 | Context-sensitive events, varied frequency, long chains and anti-repetition protection | M1/M7 | Not started |
+| 054 | Hybrid dashboard/timeline, character profiles, accessible navigation and contextual activity screens | M8 | Not started |
+| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | Not started |
+| 056 | Universal monetary system; dollar-denominated display for all monetary amounts is confirmed, while underlying currency identity and symbol/formatting details beyond that convention remain open | M3 | Not started |
+| 057 | Broad and system-specific effects for all seven 0–100 attributes | M1/M7 | Not started |
+| 058 | Five independent relationship dimensions with separate gameplay effects; no single-score collapse | M4 | Not started |
+| 059 | Highly detailed interconnected economic simulation; not a simple balance counter | M3/M7 | Not started |
+| 060 | Functional first-release business system with employees, expenses, revenue, profitability, growth/failure, competition, markets, differentiated industries and complex operations | M3 | Not started |
+| 061 | Interconnected criminal economy including suppliers, customers, inventory, operations, organizations and justice-system consequences | M5 | Not started |
+| 062 | Optional short expeditions and longer journeys with preparation, routes, resource management and cumulative consequences | M6 | Not started |
+| 063 | Player selects eligible child successor; default selection rule remains unresolved | M7 | Not started |
+| 064 | Configurable independent save slots within storage constraints, with autosave, manual save and user-controlled backup/export | M1/M7 | Not started |
+
+## New-decision specification crosswalk
+
+The primary decision index above contains each Decision ID 001–064 exactly once. This supplementary crosswalk maps new decisions to their detailed master-specification section and roadmap milestone.
+
+| Decision | Master specification section | Roadmap milestone | Open details retained |
+|---|---|---|---|
+| 056 | §10.6 Economy and personal finance | M3 | Underlying currency identity; symbol/formatting details beyond the confirmed dollar-denominated display |
+| 057 | §7.3 Attribute effects | M1/M7 | Formulas, thresholds, modifiers, probabilities and balancing |
+| 058 | §10.3 Romantic and social relationships | M4 | Scales, formulas, thresholds and relationship-specific balance |
+| 059 | §10.6 Economy and personal finance | M3/M7 | Economic formulas, tax/interest rates, market data and financial balancing |
+| 060 | §10.16 Business management | M3 | Industry list, per-industry mechanics and detailed management rules |
+| 061 | §10.7 Criminal gameplay and underground economy | M5 | Activity list, progression, police/investigation behavior, legal procedures and balance |
+| 062 | §10.8 Survival and expeditions | M6 | Durations, resource quantities, difficulty and encounter probabilities |
+| 063 | §10.12 Generational progression | M7 | Eligibility, selection interface, default order and inheritance details |
+| 064 | §11.5 Configurable independent save slots | M1/M7 | Slot limits, storage quotas, export format and backup implementation |
 
 ## Cross-cutting non-decision requirements
 
 | Requirement | Roadmap coverage | State |
 |---|---|---|
 | Modular, maintainable architecture | M0-M8 | Planned |
-| Save independence and continuity | M1/M3/M5 | Planned |
+| Save independence, autosave/manual save, backup/export and continuity | M1/M7 | Planned |
 | Cross-system consequence testing | M8 | Planned |
 | GitHub Actions APK builds only | M0/M8 | Planned |
-| Character/family/time/finance/event save integrity | M1-M8 | Planned |
-| Mobile-readable text and menus | M3/M8 | Planned |
+| Confirmed dollar-denominated monetary display without selecting underlying currency identity | M3 | Planned |
+| Detailed economy, differentiated businesses and interconnected criminal operations | M3/M5/M7 | Planned |
+| Short and long optional expeditions | M6 | Planned |
+| Player-selected succession and configurable independent saves | M1/M7 | Planned |
+| Character/family/time/finance/event/generational save integrity | M1-M8 | Planned |
+| Mobile-readable text and menus | M8 | Planned |
+| Functional integration of every Decision 050 system before first playable release | M1-M8 | Planned |
 
 ## Traceability maintenance
 
-Update this table for every implementation milestone and every approved change to the master specification. Do not mark `Implemented` until source behavior is covered by appropriate tests and integrated with the relevant systems.
+Update this table for every implementation milestone and every approved change to the master specification. Do not mark `Implemented` until source behavior is covered by appropriate tests and integrated with the relevant systems. Do not treat milestone sequencing as permission to defer any Decision 050 system beyond the first playable release. Keep unresolved details distinguishable from the confirmed requirement as shown in the new-decision crosswalk.
