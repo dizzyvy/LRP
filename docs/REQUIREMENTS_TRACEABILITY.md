@@ -6,10 +6,10 @@ Status labels:
 
 - `Not started`: no implementation exists.
 - `Planned`: assigned to a roadmap milestone.
-- `In progress`: some source behavior exists, but the requirement is not fully integrated or verified.
+- `In progress`: some source behavior exists, but the requirement is not fully integrated; relevant hosted verification may be pending or passed.
 - `Implemented`: the required behavior is integrated and its relevant verification has passed.
 
-M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1 gameplay/domain implementation has begun with age-to-life-stage classification, but no complete gameplay system is yet implemented. Only requirements with actual integrated, verified behavior may be marked `Implemented`.
+M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1 gameplay/domain implementation has begun with age-to-life-stage classification and initial attribute value types, but no complete gameplay system is yet implemented. Only requirements with actual integrated, verified behavior may be marked `Implemented`.
 
 Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
 
@@ -20,8 +20,8 @@ Decision 050 requires the full listed system scope to be functional and integrat
 - Technical startup instrumentation test: present.
 - Hosted validation workflow: passed at [run 46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331).
 - Hosted debug-APK artifact workflow: passed at [run 46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943); `lrp-debug-apk` was uploaded.
-- Gameplay/domain implementation: in progress; age-to-life-stage classification and boundary tests passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), including `:core:domain:test`.
-- Gameplay requirements implementation traceability: started; all other gameplay requirements remain pending implementation and verification.
+- Gameplay/domain implementation: in progress; age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), and the seven visible attribute identifiers and bounded 0–100 value type passed hosted validation in [run 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), including `:core:domain:test`.
+- Gameplay requirements implementation traceability: started; Decisions 004, 031, 043 and 044 have partial domain foundations in progress, while all other gameplay requirements remain pending implementation and verification.
 - Full roadmap implementation: explicitly authorized by the project owner on 2026-11-29.
 
 | Decision | Confirmed requirement | Milestone | State |
@@ -29,7 +29,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 001 | Classic text/menu/mobile presentation | M8 | Not started |
 | 002 | Annual aging, multiple activities and specialized time scales | M1/M2 | Not started |
 | 003 | Every life begins at birth at age zero | M1/M2 | Not started |
-| 004 | Seven visible attributes | M1 | Not started |
+| 004 | Seven visible attributes | M1 | In progress |
 | 005 | Broad socioeconomic choice and procedural family circumstances | M2 | Not started |
 | 006 | Real-world countries and cities | M2/M6 | Not started |
 | 007 | High realism with accessible gameplay | M1-M8 | Not started |
@@ -69,7 +69,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | Not started |
 | 042 | Seven named socioeconomic categories with realistic income, assets, housing, parental occupations and family circumstances | M2 | Not started |
 | 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | In progress |
-| 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | Not started |
+| 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | In progress |
 | 045 | Multiple activities per year consume time or opportunities; preserve annual and specialized time scales | M1/M2 | Not started |
 | 046 | Functional basic education, careers and finances in the first playable release | M3 | Not started |
 | 047 | Multiple independent relationship dimensions, including affection, trust, loyalty, attraction and resentment | M4 | Not started |
