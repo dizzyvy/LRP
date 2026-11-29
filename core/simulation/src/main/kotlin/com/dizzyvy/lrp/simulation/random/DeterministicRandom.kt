@@ -82,6 +82,12 @@ object DeterministicRandom {
         }
     }
 
+    fun nextDouble(state: RandomStreamState): RandomDraw<Double> {
+        val draw = nextLong(state)
+        val fraction = (draw.value ushr 11).toDouble() * DOUBLE_UNIT
+        return RandomDraw(fraction, draw.nextState)
+    }
+
     private fun requireSupportedVersion(state: RandomStreamState) {
         require(state.algorithmVersion == ALGORITHM_VERSION) {
             "Unsupported random algorithm version: ${state.algorithmVersion}."
@@ -98,4 +104,5 @@ object DeterministicRandom {
     private const val GOLDEN_GAMMA = -7046029254386353131L
     private const val MIX_MULTIPLIER_1 = -4658895280553007687L
     private const val MIX_MULTIPLIER_2 = -7723592293110705685L
+    private const val DOUBLE_UNIT = 1.0 / 9007199254740992.0
 }

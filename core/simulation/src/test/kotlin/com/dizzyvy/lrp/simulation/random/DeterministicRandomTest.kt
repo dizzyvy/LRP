@@ -101,6 +101,17 @@ class DeterministicRandomTest {
     }
 
     @Test
+    fun doubleDrawsStayInTheHalfOpenUnitInterval() {
+        var state = DeterministicRandom.initialState(19L, scope())
+        repeat(100) {
+            val draw = DeterministicRandom.nextDouble(state)
+            assertTrue(draw.value >= 0.0)
+            assertTrue(draw.value < 1.0)
+            state = draw.nextState
+        }
+    }
+
+    @Test
     fun unsupportedAlgorithmVersionsAreRejected() {
         assertThrows(IllegalArgumentException::class.java) {
             DeterministicRandom.nextLong(RandomStreamState(2, 0L))
