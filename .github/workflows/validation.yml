@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
-      group: ${{ github.workflow }}-quick-${{ github.event_name == 'push' && github.ref_type == 'branch' && github.ref || github.run_id }}
-      cancel-in-progress: true
+      group: ${{ github.workflow }}-quick-${{ github.event_name == 'push' && github.ref_type == 'branch' && github.ref || github.sha }}
+      cancel-in-progress: ${{ github.event_name == 'push' && github.ref_type == 'branch' }}
 
     steps:
       - name: Check out repository
