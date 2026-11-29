@@ -1,12 +1,12 @@
 # LRP Project Status
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 ## Executive summary
 
-LRP is in the design and documentation phase. Master specification 0.5.0 retains Decisions 001–055 and adds nine confirmed decisions, 056–064, for a total of 64. Every major gameplay system remains required and functional/integrated in the first playable release under Decision 050.
+LRP has completed its design and technical architecture approval stage. Master specification 0.5.0 retains Decisions 001–055 and adds nine confirmed decisions, 056–064, for a total of 64; it remains the governing gameplay requirements baseline. Every major gameplay system remains required and functional/integrated in the first playable release under Decision 050.
 
-Technical architecture planning has begun: `docs/DEVELOPMENT_ROADMAP.md` contains a proposed modular Android architecture and staged delivery roadmap. It is a proposal, not an approved implementation architecture. Gameplay/application implementation has **not been authorized** and must not begin until the project owner explicitly authorizes it. No gameplay implementation is reported as started.
+`docs/architecture/LRP_Technical_Architecture_Specification.md` v1.0 was formally approved by the project owner on 2026-11-29 and is the approved technical baseline for subsequent LRP development. Implementation preparation is the next planned phase. This approval does not authorize M0 or gameplay/application implementation; implementation remains unauthorized until separately authorized by the project owner. No gameplay implementation is reported as started.
 
 ## Repository discovery
 
@@ -26,6 +26,7 @@ No source code, assets or Git history have been changed. This update changes des
 
 - Master specification: `docs/design/LRP_Master_Game_Design_Specification.md`
 - Specification revision: 0.5.0
+- Technical architecture: `docs/architecture/LRP_Technical_Architecture_Specification.md`, version 1.0, approved by the project owner on 2026-11-29 as the technical baseline
 - Confirmed decisions: 64
 - Platform: Android
 - Presentation: classic text-based, menu-driven, with dashboard and chronological timeline
@@ -42,8 +43,9 @@ None. There is no application code or test suite. No APK has been built; the rep
 ## Preparation documents
 
 - `.github/copilot-instructions.md`: permanent development, scope and build restrictions.
-- `docs/DEVELOPMENT_ROADMAP.md`: proposed architecture and staged milestones covering every first-release system and new depth requirements.
+- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements. Its separate architecture section remains an older proposal and does not supersede the approved Technical Architecture Specification v1.0.
 - `docs/REQUIREMENTS_TRACEABILITY.md`: Decisions 001–064 mapped to milestones, with a specification crosswalk for Decisions 056–064.
+- `docs/architecture/LRP_Technical_Architecture_Specification.md`: approved technical baseline, version 1.0.
 - `docs/PROJECT_STATUS.md`: current project-state record.
 
 ## Missing capabilities
@@ -67,7 +69,7 @@ None. There is no application code or test suite. No APK has been built; the rep
 
 ## Technical dependencies and blockers
 
-- Gameplay/application implementation requires explicit project-owner authorization.
+- Gameplay/application implementation requires separate explicit project-owner authorization; architecture approval does not authorize M0 or implementation.
 - Android SDK/Gradle/toolchain versions and project conventions are not yet selected.
 - No source project, test suite or CI workflow exists.
 - Content datasets are needed for countries/cities, names, jobs, qualifications, businesses, events and other simulation content.
@@ -94,7 +96,8 @@ First-release inclusion and the new system requirements are confirmed. These ope
 
 ## Readiness decision
 
-- Design baseline and first-release system scope: established in specification 0.5.0.
-- Ready to begin implementation: only after explicit project-owner authorization.
+- Design and architecture approval stage: complete (Master Game Design Specification 0.5.0 and Technical Architecture Specification v1.0, approved 2026-11-29).
+- Next planned phase: implementation preparation; this is not implementation authorization.
+- Ready to begin implementation: only after separate explicit project-owner authorization.
 - Gameplay implementation: not authorized; do not begin.
 - Ready for APK builds: no; no source or GitHub Actions workflow exists, and APK production must use GitHub Actions on hosted runners.
