@@ -176,7 +176,19 @@ Includes:
 - Hosted APK generation only through GitHub Actions.
 - Functional acceptance checks for every Decision 050 system.
 
-Exit criteria: every major Decision 050 system is playable and integrated, the complete life/succession loop and multiple saves pass regression coverage, and the hosted release workflow succeeds.
+Exit criteria: every major Decision 050 system is playable and integrated, the complete life/succession loop and multiple saves pass regression coverage, and full hosted validation succeeds for the intended release-tag commit before manual production publication.
+
+#### Validation tiers and manual release sequence
+
+The hosted validation workflow runs quick build, lint and JVM validation for every push, including development branches and direct pushes to `main`. Full validation adds both hosted Compose instrumentation tests (API 23 and API 36) for pull requests targeting `main`, manual workflow dispatches and tag pushes. No production-release workflow, existing version tags or tag-naming convention were found during the workflow audit; all tags therefore trigger full validation until a convention is established.
+
+Production publication remains manual. The required sequence is:
+
+1. Create and push the intended version tag.
+2. Wait for the full validation run associated with the exact tagged commit to pass quick validation and both API instrumentation jobs.
+3. Manually publish the production release for that same commit only after validation succeeds.
+
+This sequence is a documented release procedure, not a technical block on GitHub release publication. A manual validation run for a different commit does not verify the tagged release commit.
 
 ## Authorization and design-detail gate
 

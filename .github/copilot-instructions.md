@@ -59,6 +59,7 @@ Use the existing hosted validation and debug-APK workflows. Inspect the actual h
 - Continue across roadmap milestones; do not stop after M0, M1 or another milestone to ask for routine approval.
 - Implement integrated behavior rather than placeholders, fake gameplay or nonfunctional UI.
 - A production release may be published only after the documented gameplay, engineering, persistence, installation, signing and artifact acceptance criteria pass. Debug APK generation is not a production release.
+- Run full hosted validation before production publication: push the intended version tag, verify the full validation result for that exact commit (quick validation plus API 23 and API 36 instrumentation), then publish the release manually. The repository currently has no production-release automation or established tag-naming convention; any tag push triggers full validation, and this sequence is a documented process rather than an enforced publication block.
 - Report genuine blockers precisely, keep unrelated safe work moving, and never describe unverified or partial behavior as complete.
 - Run any project Gradle task locally.
 - Require the user to install or configure a local Android build environment.

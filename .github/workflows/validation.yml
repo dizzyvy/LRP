@@ -2,19 +2,22 @@ name: LRP Hosted Validation
 
 on:
   pull_request:
-  push:
     branches:
       - main
+  push:
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  compile-and-test:
+  quick-validation:
     name: Build, lint and JVM tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: ${{ github.workflow }}-quick-${{ github.event_name == 'push' && github.ref_type == 'branch' && github.ref || github.run_id }}
+      cancel-in-progress: true
 
     steps:
       - name: Check out repository
@@ -45,8 +48,17 @@ jobs:
 
   instrumented-compose:
     name: Hosted Compose smoke test (API ${{ matrix.api-level }})
+    needs: quick-validation
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.base.ref == 'main') ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref_type == 'tag')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    concurrency:
+      group: ${{ github.workflow }}-full-${{ github.sha }}-api-${{ matrix.api-level }}
+      cancel-in-progress: false
     strategy:
       fail-fast: false
       matrix:
