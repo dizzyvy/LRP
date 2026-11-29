@@ -8,7 +8,21 @@ Status labels:
 - `Planned`: assigned to a roadmap milestone.
 - `Implemented`: source behavior exists and has verification.
 
-The repository currently contains no implementation source, so every tracked requirement is `Not started`. Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
+M0 technical foundation source is present, including the approved module structure, neutral Compose startup shell, startup instrumentation test, centralized Gradle configuration and hosted workflow definitions. No gameplay implementation source exists. Every gameplay requirement remains `Not started` until source behavior is implemented and verified. M0 technical foundation work does not count as implementation of any gameplay decision.
+
+Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
+
+## Current implementation status
+
+- M0 technical foundation source: present.
+- Neutral Compose startup shell: present.
+- Technical startup instrumentation test: present.
+- Hosted validation workflow: created; not yet executed successfully.
+- Hosted debug-APK artifact workflow: created; not yet executed successfully and no APK is claimed.
+- Gameplay implementation: not started.
+- Gameplay requirements implementation traceability: not started.
+- All gameplay requirements: pending implementation and verification.
+- M1 and subsequent gameplay implementation: unauthorized.
 
 | Decision | Confirmed requirement | Milestone | State |
 |---|---|---|---|

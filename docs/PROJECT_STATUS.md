@@ -6,7 +6,7 @@ Last updated: 2026-11-29
 
 LRP has completed its design and technical architecture approval stage. Master specification 0.5.0 retains Decisions 001–055 and adds nine confirmed decisions, 056–064, for a total of 64; it remains the governing gameplay requirements baseline. Every major gameplay system remains required and functional/integrated in the first playable release under Decision 050.
 
-`docs/architecture/LRP_Technical_Architecture_Specification.md` v1.0 was formally approved by the project owner on 2026-11-29 and is the approved technical baseline for subsequent LRP development. Implementation preparation is the next planned phase. This approval does not authorize M0 or gameplay/application implementation; implementation remains unauthorized until separately authorized by the project owner. No gameplay implementation is reported as started.
+`docs/architecture/LRP_Technical_Architecture_Specification.md` v1.0 was formally approved by the project owner on 2026-11-29 and is the approved technical baseline for subsequent LRP development. M0 has received separate explicit project-owner authorization and is now in progress. This does not authorize M1 or gameplay/application implementation. No gameplay implementation is reported as started.
 
 ## M0 implementation status
 
@@ -32,7 +32,7 @@ The project owner has separately authorized Milestone M0. M0 is currently implem
 - Gradle configuration: eight-module Kotlin DSL project and pinned version catalog now exist
 - GitHub Actions workflows: hosted validation and manual debug-APK workflows now exist
 
-No source code, assets or Git history have been changed. This update changes design/planning documents only. No commit, push or branch operation was performed.
+The M0 foundation and this status documentation now exist. No gameplay source, assets or Git history changes are reported. No commit, push or branch operation was performed.
 
 ## Existing design artifacts
 
@@ -55,7 +55,7 @@ M0 project foundation exists: the exact eight Gradle modules, neutral Compose ap
 ## Preparation documents
 
 - `.github/copilot-instructions.md`: permanent development, scope and build restrictions.
-- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements. Its separate architecture section remains an older proposal and does not supersede the approved Technical Architecture Specification v1.0.
+- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements, aligned with the approved Technical Architecture Specification v1.0.
 - `docs/REQUIREMENTS_TRACEABILITY.md`: Decisions 001–064 mapped to milestones, with a specification crosswalk for Decisions 056–064.
 - `docs/architecture/LRP_Technical_Architecture_Specification.md`: approved technical baseline, version 1.0.
 - `docs/PROJECT_STATUS.md`: current project-state record.
@@ -73,20 +73,21 @@ M0 project foundation exists: the exact eight Gradle modules, neutral Compose ap
 - Multiple-life saving, automatic/manual saves and backup/export
 - UI/navigation and dashboard/timeline
 - Assets and content data
-- Unit, integration and UI tests
-- GitHub Actions CI and hosted APK workflow
+- Gameplay unit, integration and UI test suites
+- Hosted CI execution evidence and hosted APK-artifact verification
 - Content and balancing data
 - Save migration policy
 
 ## Technical dependencies and blockers
 
-- Gameplay/application implementation requires separate explicit project-owner authorization; architecture approval does not authorize M0 or implementation.
-- Android SDK/Gradle/toolchain versions and project conventions are not yet selected.
-- No source project, test suite or CI workflow exists.
+- M1 and gameplay/application implementation require separate explicit project-owner authorization; M0 implementation is separately authorized and in progress.
+- The technical foundation is present, but the exact Kotlin/KSP/Room toolchain and module graph have not yet been verified through hosted CI.
+- Production gameplay source and broad gameplay test suites do not exist.
+- Hosted validation and debug-APK workflow runs have not produced verification evidence.
 - Content datasets are needed for countries/cities, names, jobs, qualifications, businesses, events and other simulation content.
 - Save schemas, export format, import safeguards and migration policy are unresolved.
 - Detailed mechanics and balancing remain open for several confirmed systems.
-- APK production cannot begin until a project and GitHub Actions workflow exist; APKs must be built only on GitHub-hosted runners.
+- Workflow files exist, but no APK has been generated or artifact location verified; APK production must occur only on GitHub-hosted runners.
 
 ## Important unresolved design details
 
@@ -108,7 +109,8 @@ First-release inclusion and the new system requirements are confirmed. These ope
 ## Readiness decision
 
 - Design and architecture approval stage: complete (Master Game Design Specification 0.5.0 and Technical Architecture Specification v1.0, approved 2026-11-29).
-- Next planned phase: implementation preparation; this is not implementation authorization.
-- Ready to begin implementation: only after separate explicit project-owner authorization.
+- M0: foundation implementation authorized and in progress; hosted validation and debug-APK verification remain outstanding.
+- M0 completion: not yet achieved.
 - Gameplay implementation: not authorized; do not begin.
-- Ready for APK builds: no; no source or GitHub Actions workflow exists, and APK production must use GitHub Actions on hosted runners.
+- M1 and subsequent milestones: not authorized.
+- Hosted APK workflow: created but not executed; no APK generation or success is claimed.
