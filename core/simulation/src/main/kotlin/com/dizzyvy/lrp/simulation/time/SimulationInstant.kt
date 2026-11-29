@@ -11,7 +11,7 @@ data class SimulationInstant(
     }
 
     fun nextSequence(): SimulationInstant =
-        copy(sequence = Math.addExact(sequence, 1))
+        copy(sequence = Math.addExact(sequence, 1L))
 
     override fun compareTo(other: SimulationInstant): Int {
         val dateOrder = date.compareTo(other.date)
