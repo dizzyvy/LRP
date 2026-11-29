@@ -8,6 +8,14 @@ import org.junit.Test
 
 class DeterministicRandomTest {
     @Test
+    fun scopedSeedDerivationMatchesItsStableTestVector() {
+        val state = DeterministicRandom.initialState(42L, scope())
+
+        assertEquals(DeterministicRandom.ALGORITHM_VERSION, state.algorithmVersion)
+        assertEquals(-1559082821609074345L, state.state)
+    }
+
+    @Test
     fun splitMix64VersionOneMatchesItsStableTestVector() {
         val draw = DeterministicRandom.nextLong(
             RandomStreamState(
@@ -43,6 +51,21 @@ class DeterministicRandomTest {
             DeterministicRandom.nextLong(first).value,
             DeterministicRandom.nextLong(second).value,
         )
+    }
+
+    @Test
+    fun scopedSeedDependsOnEveryIdentityComponent() {
+        val baseline = DeterministicRandom.initialState(42L, scope())
+        val alternatives = listOf(
+            scope(lifeId = "life-2"),
+            scope(rulesetVersion = "rules-2"),
+            scope(commandOrEventId = "command-2"),
+            scope(systemKey = "events"),
+        )
+
+        alternatives.forEach { alternative ->
+            assertNotEquals(baseline, DeterministicRandom.initialState(42L, alternative))
+        }
     }
 
     @Test
@@ -84,10 +107,15 @@ class DeterministicRandomTest {
         }
     }
 
-    private fun scope(systemKey: String = "life") = RandomStreamScope(
-        lifeId = "life-1",
-        rulesetVersion = "rules-1",
-        commandOrEventId = "command-1",
+    private fun scope(
+        lifeId: String = "life-1",
+        rulesetVersion: String = "rules-1",
+        commandOrEventId: String = "command-1",
+        systemKey: String = "life",
+    ) = RandomStreamScope(
+        lifeId = lifeId,
+        rulesetVersion = rulesetVersion,
+        commandOrEventId = commandOrEventId,
         systemKey = systemKey,
     )
 }
