@@ -56,12 +56,13 @@ Exit criteria: **complete** as verified by the hosted runs above. The debug arti
 
 Goal: establish shared state and simulation contracts required by all release systems.
 
-Current status: in progress. Pure-domain age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306). The seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`. Versioned SplitMix64 streams and the consumer-facing `RandomSource` contract passed hosted validation in [run 46311432704](https://github.com/dizzyvy/LRP/actions/runs/46311432704). Opaque typed `LifeId` and its use in RNG scoping passed the domain/simulation JVM and API 23/36 instrumentation jobs in [run 46312133835](https://github.com/dizzyvy/LRP/actions/runs/46312133835). Playable-character integration, annual time progression, durable RNG persistence and the remaining M1 requirements are still outstanding.
+Current status: in progress. Pure-domain age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306). The seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`. Versioned SplitMix64 streams and the consumer-facing `RandomSource` contract passed hosted validation in [run 46311432704](https://github.com/dizzyvy/LRP/actions/runs/46311432704). Opaque typed `LifeId` and its use in RNG scoping passed the domain/simulation JVM and API 23/36 instrumentation jobs in [run 46312133835](https://github.com/dizzyvy/LRP/actions/runs/46312133835). A versioned calendar-policy contract, Gregorian date arithmetic, date-derived age/birthday rules and a monotonic simulation clock are now implemented as a provisional technical candidate; hosted verification is pending. Playable-character integration, owner-approved calendar behavior, scheduled birthday events, durable RNG persistence and the remaining M1 requirements are still outstanding.
 
 Includes:
 
 - Complete character identity fields and the seven 0–100 visible attributes.
 - Confirmed life stages and annual aging.
+- A provisional, versioned Gregorian calendar-policy candidate uses civil dates, advances age at the start of the birthday date, and observes February 29 birthdays on March 1 in non-leap years. This candidate is not an amendment to the master specification and must not govern playable-life behavior until the project owner confirms it.
 - Multiple activities with time/opportunity costs and specialized time scales.
 - Independence and age-restricted action rules.
 - Context-sensitive event engine contracts, event history and anti-repetition support.
@@ -69,7 +70,7 @@ Includes:
 - Deterministic randomization hooks using versioned SplitMix64 streams scoped by life ID, ruleset version, command/event ID and system key; persist the algorithm version and stream state.
 - Versioned save model supporting automatic/manual save and user-controlled backup/export.
 
-Exit criteria: tested domain contracts support deterministic simulation, annual progression, specialized time and full-state persistence.
+Exit criteria: tested domain contracts support deterministic simulation, annual progression, specialized time and full-state persistence. Calendar/date and birthday behavior remain an owner decision; the current Gregorian policy is provisional.
 
 ### M2: Character creation and family generation
 

@@ -9,7 +9,7 @@ Status labels:
 - `In progress`: some source behavior exists, but the requirement is not fully integrated; relevant hosted verification may be pending or passed.
 - `Implemented`: the required behavior is integrated and its relevant verification has passed.
 
-M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1 gameplay/domain implementation has begun with age-to-life-stage classification and initial attribute value types, but no complete gameplay system is yet implemented. Only requirements with actual integrated, verified behavior may be marked `Implemented`.
+M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1 gameplay/domain implementation has begun with age-to-life-stage classification, initial attribute value types and typed life identity. A versioned calendar-policy contract and date-based simulation-clock foundation have also been added as a provisional technical candidate; they are not yet owner-approved or integrated into playable-life behavior. No complete gameplay system is yet implemented. Only requirements with actual integrated, verified behavior may be marked `Implemented`.
 
 Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
 
@@ -20,7 +20,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 - Technical startup instrumentation test: present.
 - Hosted validation workflow: passed at [run 46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331).
 - Hosted debug-APK artifact workflow: passed at [run 46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943); `lrp-debug-apk` was uploaded.
-- Gameplay/domain implementation: in progress; age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), and the seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`.
+- Gameplay/domain implementation: in progress; age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), and the seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`. A Gregorian date type, versioned birthday/age policy and monotonic clock foundation are implemented but awaiting hosted verification and owner confirmation before gameplay use.
 - Deterministic randomness foundation: versioned SplitMix64 streams scoped by typed `LifeId`, ruleset, command/event and system key, exposed to system consumers through `RandomSource`, passed hosted validation in [runs 46311432704](https://github.com/dizzyvy/LRP/actions/runs/46311432704) and [46312133835](https://github.com/dizzyvy/LRP/actions/runs/46312133835); event-coordinator integration and durable save persistence remain outstanding.
 - Gameplay requirements implementation traceability: started; Decisions 004, 031, 043 and 044 have partial domain foundations in progress, while all other gameplay requirements remain pending implementation and verification.
 - Full roadmap implementation: explicitly authorized by the project owner on 2026-11-29.
@@ -28,7 +28,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | Decision | Confirmed requirement | Milestone | State |
 |---|---|---|---|
 | 001 | Classic text/menu/mobile presentation | M8 | Not started |
-| 002 | Annual aging, multiple activities and specialized time scales | M1/M2 | Not started |
+| 002 | Annual aging, multiple activities and specialized time scales | M1/M2 | In progress |
 | 003 | Every life begins at birth at age zero | M1/M2 | Not started |
 | 004 | Seven visible attributes | M1 | In progress |
 | 005 | Broad socioeconomic choice and procedural family circumstances | M2 | Not started |
@@ -116,6 +116,7 @@ The primary decision index above contains each Decision ID 001–064 exactly onc
 | Save independence, autosave/manual save, backup/export and continuity | M1/M7 | Planned |
 | Cross-system consequence testing | M8 | Planned |
 | Deterministic, independently scoped random streams with resumable versioned state | M1/M8 | In progress |
+| Versioned calendar policy, date-derived age and ordered simulation instants | M1 | In progress; Gregorian candidate is provisional and not integrated into playable-life behavior |
 | GitHub Actions APK builds only | M0/M8 | Implemented |
 | Confirmed dollar-denominated monetary display without selecting underlying currency identity | M3 | Planned |
 | Detailed economy, differentiated businesses and interconnected criminal operations | M3/M5/M7 | Planned |
