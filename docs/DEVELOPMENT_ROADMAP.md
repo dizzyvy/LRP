@@ -56,7 +56,7 @@ Exit criteria: **complete** as verified by the hosted runs above. The debug arti
 
 Goal: establish shared state and simulation contracts required by all release systems.
 
-Current status: in progress. Pure-domain age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306). The seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015) and [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247), including `:core:domain:test`. Playable-character integration, annual time progression and the remaining M1 requirements are still outstanding.
+Current status: in progress. Pure-domain age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306). The seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`. Playable-character integration, annual time progression and the remaining M1 requirements are still outstanding.
 
 Includes:
 
