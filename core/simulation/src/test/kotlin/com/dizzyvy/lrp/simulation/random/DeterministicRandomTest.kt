@@ -1,6 +1,7 @@
 package com.dizzyvy.lrp.simulation.random
 
 import com.dizzyvy.lrp.contracts.random.RandomSource
+import com.dizzyvy.lrp.domain.identity.LifeId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
@@ -58,7 +59,7 @@ class DeterministicRandomTest {
     fun scopedSeedDependsOnEveryIdentityComponent() {
         val baseline = DeterministicRandom.initialState(42L, scope())
         val alternatives = listOf(
-            scope(lifeId = "life-2"),
+            scope(lifeId = LifeId("life-2")),
             scope(rulesetVersion = "rules-2"),
             scope(commandOrEventId = "command-2"),
             scope(systemKey = "events"),
@@ -130,7 +131,7 @@ class DeterministicRandomTest {
     }
 
     private fun scope(
-        lifeId: String = "life-1",
+        lifeId: LifeId = LifeId("life-1"),
         rulesetVersion: String = "rules-1",
         commandOrEventId: String = "command-1",
         systemKey: String = "life",

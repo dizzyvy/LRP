@@ -1,15 +1,15 @@
 package com.dizzyvy.lrp.simulation.random
 
 import com.dizzyvy.lrp.contracts.random.RandomSource
+import com.dizzyvy.lrp.domain.identity.LifeId
 
 data class RandomStreamScope(
-    val lifeId: String,
+    val lifeId: LifeId,
     val rulesetVersion: String,
     val commandOrEventId: String,
     val systemKey: String,
 ) {
     init {
-        require(lifeId.isNotBlank()) { "Life ID cannot be blank." }
         require(rulesetVersion.isNotBlank()) { "Ruleset version cannot be blank." }
         require(commandOrEventId.isNotBlank()) { "Command or event ID cannot be blank." }
         require(systemKey.isNotBlank()) { "System key cannot be blank." }
@@ -40,7 +40,7 @@ object DeterministicRandom {
     fun initialState(rootSeed: Long, scope: RandomStreamScope): RandomStreamState {
         var derivedSeed = rootSeed
         val scopeParts = listOf(
-            scope.lifeId,
+            scope.lifeId.value,
             scope.rulesetVersion,
             scope.commandOrEventId,
             scope.systemKey,
