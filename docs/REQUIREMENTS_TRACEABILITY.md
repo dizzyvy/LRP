@@ -20,7 +20,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 - Technical startup instrumentation test: present.
 - Hosted validation workflow: passed at [run 46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331).
 - Hosted debug-APK artifact workflow: passed at [run 46305241943](https://github.com/dizzyvy/LRP/actions/runs/46305241943); `lrp-debug-apk` was uploaded.
-- Gameplay/domain implementation: in progress; age-to-life-stage classification is implemented in source, with hosted verification pending.
+- Gameplay/domain implementation: in progress; age-to-life-stage classification and boundary tests passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), including `:core:domain:test`.
 - Gameplay requirements implementation traceability: started; all other gameplay requirements remain pending implementation and verification.
 - Full roadmap implementation: explicitly authorized by the project owner on 2026-11-29.
 

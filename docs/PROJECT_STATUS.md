@@ -23,7 +23,7 @@ M0 was explicitly authorized and its hosted acceptance checks have completed suc
 ## M1 implementation status
 
 - M1 is authorized under the project owner's full autonomous development authorization and is in progress.
-- The first domain behavior maps non-negative ages to the five confirmed life stages and tests the approved boundaries. Hosted verification of this change is pending.
+- The first domain behavior maps non-negative ages to the five confirmed life stages and tests the approved boundaries. Hosted validation run [46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306) passed, including `:core:domain:test` and one Compose instrumentation test each on API 23 and API 36.
 - Calendar rules, activity costs, simulation ordering and save formats remain unresolved where the specifications leave them open. No gameplay behavior has been invented for those decisions.
 
 ## Repository discovery
@@ -55,7 +55,7 @@ The repository is actively under development. The current age/life-stage impleme
 
 ## Existing implementation
 
-The M0 foundation includes the eight approved modules, neutral Compose application shell, Room/KSP boundary without a production database, startup instrumentation test, centralized version catalog and hosted workflows. M0's hosted validation and debug-artifact acceptance checks passed. M1 has started with the age-to-life-stage domain mapping and focused unit tests; those tests have not yet been verified on hosted CI.
+The M0 foundation includes the eight approved modules, neutral Compose application shell, Room/KSP boundary without a production database, startup instrumentation test, centralized version catalog and hosted workflows. M0's hosted validation and debug-artifact acceptance checks passed. M1 has started with the age-to-life-stage domain mapping and focused unit tests; hosted validation run [46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306) passed the domain tests and both API-level Compose instrumentation jobs.
 
 ## Preparation documents
 
@@ -115,6 +115,6 @@ First-release inclusion and the new system requirements are confirmed. These ope
 - Design and architecture approval stage: complete (Master Game Design Specification 0.5.0 and Technical Architecture Specification v1.0, approved 2026-11-29).
 - Full autonomous development through production release: explicitly authorized by the project owner on 2026-11-29.
 - M0: complete; hosted validation run 46301749331 and debug-APK artifact run 46305241943 passed.
-- M1: in progress; age-to-life-stage behavior is implemented in source and its hosted verification is pending.
+- M1: in progress; age-to-life-stage behavior and boundary tests passed hosted validation in run [46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306). This partial domain behavior does not complete the integrated life-stage requirement.
 - Remaining gameplay systems and production release: incomplete; see roadmap and traceability.
 - Local Android builds, tests, lint, compilation, SDK, ADB, emulator and APK operations: none performed.

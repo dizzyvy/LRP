@@ -42,7 +42,7 @@ Goal: establish the approved Android/tooling and automation foundation. M0 was p
 Includes:
 
 - Use the owner-approved SDK and application identity: minSdk 23, compileSdk/targetSdk 36, namespace and application ID `com.dizzyvy.lrp`.
-- Pin JDK 17, Android Gradle Plugin 8.13.2, Gradle 8.13, Kotlin/Compose compiler plugin 2.3.20, Compose BOM 2026.06.01, Room 2.8.5 and stable KSP 2.3.14 in the centralized version catalog. The first hosted CI run must verify the combined Kotlin/KSP/Room toolchain.
+- Pin JDK 17, Android Gradle Plugin 8.13.2, Gradle 8.13, Kotlin/Compose compiler plugin 2.3.20, Compose BOM 2026.06.01, Room 2.8.5 and stable KSP 2.3.14 in the centralized version catalog. Hosted CI run [46301749331](https://github.com/dizzyvy/LRP/actions/runs/46301749331) verified the combined Kotlin/KSP/Room toolchain.
 - Create only the approved Gradle module skeleton: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content` and `:platform:backup`. Keep gameplay packages inside `:game:systems` and preserve the approved dependency direction.
 - Configure the neutral Compose application shell, pure Kotlin modules, and Room/KSP infrastructure in `:data:local`. Export future schema files to its `schemas` directory, but defer the production database, entities, save model and migrations until M1.
 - Establish JUnit 4.13.2 JVM test dependencies, AndroidX Test 1.3.0/1.7.0, and a Compose startup instrumentation test. The test only verifies that the neutral application root launches.
@@ -56,7 +56,7 @@ Exit criteria: **complete** as verified by the hosted runs above. The debug arti
 
 Goal: establish shared state and simulation contracts required by all release systems.
 
-Current status: in progress. Initial pure-domain age-to-life-stage classification is being implemented against the confirmed life-stage ranges; hosted verification is pending.
+Current status: in progress. Initial pure-domain age-to-life-stage classification and boundary tests passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306), including `:core:domain:test`. Integration and the remaining M1 requirements are still outstanding.
 
 Includes:
 
