@@ -1,5 +1,6 @@
 package com.dizzyvy.lrp.simulation.random
 
+import com.dizzyvy.lrp.contracts.random.RandomSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
@@ -84,6 +85,16 @@ class DeterministicRandomTest {
             uninterrupted = uninterruptedDraw.nextState
             resumedState = resumedDraw.nextState
         }
+    }
+
+    @Test
+    fun randomSourceImplementsContractAndExposesResumableState() {
+        val source = DeterministicRandom.createSource(42L, scope())
+        val contract: RandomSource = source
+        val expected = DeterministicRandom.nextLong(source.snapshot())
+
+        assertEquals(expected.value, contract.nextLong())
+        assertEquals(expected.nextState, source.snapshot())
     }
 
     @Test

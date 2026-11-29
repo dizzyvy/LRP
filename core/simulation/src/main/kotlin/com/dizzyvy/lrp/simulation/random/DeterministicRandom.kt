@@ -1,5 +1,7 @@
 package com.dizzyvy.lrp.simulation.random
 
+import com.dizzyvy.lrp.contracts.random.RandomSource
+
 data class RandomStreamScope(
     val lifeId: String,
     val rulesetVersion: String,
@@ -31,6 +33,9 @@ data class RandomDraw<T>(
 object DeterministicRandom {
     // Version 1 uses SplitMix64 so a persisted state keeps an explicit replay algorithm.
     const val ALGORITHM_VERSION = 1
+
+    fun createSource(rootSeed: Long, scope: RandomStreamScope): SplitMix64RandomSource =
+        SplitMix64RandomSource(initialState(rootSeed, scope))
 
     fun initialState(rootSeed: Long, scope: RandomStreamScope): RandomStreamState {
         var derivedSeed = rootSeed
@@ -105,4 +110,28 @@ object DeterministicRandom {
     private const val MIX_MULTIPLIER_1 = -4658895280553007687L
     private const val MIX_MULTIPLIER_2 = -7723592293110705685L
     private const val DOUBLE_UNIT = 1.0 / 9007199254740992.0
+}
+
+class SplitMix64RandomSource(initialState: RandomStreamState) : RandomSource {
+    private var state = initialState
+
+    override fun nextLong(): Long {
+        val draw = DeterministicRandom.nextLong(state)
+        state = draw.nextState
+        return draw.value
+    }
+
+    override fun nextInt(bound: Int): Int {
+        val draw = DeterministicRandom.nextInt(state, bound)
+        state = draw.nextState
+        return draw.value
+    }
+
+    override fun nextDouble(): Double {
+        val draw = DeterministicRandom.nextDouble(state)
+        state = draw.nextState
+        return draw.value
+    }
+
+    fun snapshot(): RandomStreamState = state
 }
