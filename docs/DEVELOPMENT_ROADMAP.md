@@ -1,6 +1,6 @@
 # LRP Development Roadmap
 
-Status: planning baseline aligned with master specification 0.5.0 (64 confirmed decisions)
+Status: planning baseline aligned with Master Game Design Specification v0.5.0 (64 confirmed decisions) and Technical Architecture Specification v1.0, approved by the project owner on 2026-11-29.
 
 ## Execution principles
 
@@ -12,50 +12,42 @@ Status: planning baseline aligned with master specification 0.5.0 (64 confirmed 
 - Do not begin application or gameplay implementation until the project owner explicitly authorizes it.
 - All APK builds are GitHub Actions-only.
 
-## Proposed technical architecture
+## Approved technical architecture baseline
 
-Use a native Android application with Kotlin and Jetpack Compose. Organize code around feature modules and a simulation core that is independent of UI concerns.
+The governing technical baseline is [LRP Technical Architecture Specification v1.0](./architecture/LRP_Technical_Architecture_Specification.md), formally approved by the project owner on 2026-11-29. The governing gameplay requirements remain [LRP Master Game Design Specification v0.5.0](./design/LRP_Master_Game_Design_Specification.md), including all 64 confirmed decisions. This roadmap follows both documents; it does not revise gameplay requirements or authorize implementation.
 
-Recommended top-level responsibilities:
+The approved architecture is a local-first native Android modular monolith using Kotlin, Jetpack Compose, pure Kotlin domain/simulation modules, one simulation coordinator and typed contracts. Its Gradle module boundaries are:
 
-- `app`: Android composition root, navigation, lifecycle and platform services.
-- `core/model`: immutable domain entities, identifiers and enums.
-- `core/simulation`: deterministic time progression, life stages, activities, events and cross-system consequences.
-- `core/generation`: character, identity, family, household and world generation.
-- `core/relationships`: family and social relationship state and interactions.
-- `core/finance`: detailed universal-currency personal, household, asset and business accounting, including banking, credit/debt, loans/interest, taxation, inflation and regional economic variation. Dollar-denominated display is confirmed; underlying currency identity and any symbol/formatting details beyond that convention remain unresolved.
-- `core/business`: business ownership, management, employees, expenses, revenue, profit/loss, growth/failure, market competition, differentiated industries and complex operations integrated with personal and regional finance.
-- `core/education`: simplified academic progression and qualifications.
-- `core/career`: employment, jobs, promotions and unemployment.
-- `core/world`: geography, cities, cost of living and local context.
-- `core/travel`: travel, relocation and relevant world-state changes.
-- `core/crime`: interconnected suppliers/networks, customers, transactions, inventory, criminal operations, gangs, territory, rivalries, organized crime and justice-system consequences.
-- `core/survival`: optional short expeditions and longer journeys, preparation, route planning, resources, encounters and specialized time.
-- `core/health`: health, lifestyle, medical care and mortality.
-- `core/events`: contextual event selection, chains and repetition controls.
-- `core/succession`: player-selected eligible child, unresolved default selection rule, inheritance and generational continuity.
-- `core/save`: versioned schemas, automatic/manual saving, validation, configurable independent lives subject to practical storage, and user-controlled backup/export.
-- `feature/*`: dashboard, timeline, profile, family, relationships, education, work, finances, activities and settings.
-- `test-fixtures`: deterministic seeds and shared scenario builders.
+- `:app`: Android entry point, dependency composition, lifecycle and Compose navigation/screens.
+- `:core:domain`: pure Kotlin entities, identifiers, value objects and invariants.
+- `:core:contracts`: commands, queries/repository ports, system-handler contracts and domain facts.
+- `:core:simulation`: authoritative clock, scheduler, deterministic RNG and simulation coordinator.
+- `:game:systems`: pure Kotlin gameplay-system implementations, organized as packages rather than separate Gradle modules.
+- `:data:local`: Room/SQLite persistence, repositories, transactions and migrations.
+- `:data:content`: validated, versioned content catalogs and lookup adapters.
+- `:platform:backup`: Android Storage Access Framework adapters for user-controlled backup/restore.
 
-Relationship state should preserve independent dimensions such as affection, trust, loyalty, attraction and resentment. Simulation engines should expose phase-based operations against a single world state. Persistence should use versioned application and save schemas. UI state should observe domain state through ViewModels and remain replaceable.
+Packages inside `:game:systems` own character, family, life stages, attributes, education, careers, relationships, economy, business, crime, justice, world, travel, survival, health, contextual events and succession. Economy owns financial accounts, balances, ledger entries and monetary postings; business owns its operations and reports financial facts to the economy. Crime owns criminal activity and organizations, while justice separately owns investigations, cases, arrests, courts, trials, sentences, legal outcomes and prison. Systems integrate through the coordinator and contracts; they do not directly mutate each other's storage.
 
-This architecture is a technical proposal, not an approval to alter the master design.
+Compose screens initially belong in `:app`. The architecture retains per-life state isolation, deterministic simulation, durable life history and command recovery, and a Room/SQLite persistence boundary. No cloud backend, microservices, game engine or other architectural expansion is implied.
+
+Supported SDK/device targets and concrete dependency/toolchain versions are not selected in v1.0. They require a documented, compatible choice before project setup. Architecture approval is not authorization to execute M0, create project files or begin gameplay implementation. APK builds, including APK-producing test workflows, must run exclusively on GitHub Actions hosted runners.
 
 ## Milestones
 
-### M0: Repository and delivery readiness
+### M0: Project and delivery foundation
 
-Goal: establish the project and delivery baseline after explicit authorization to begin implementation.
+Goal: establish the approved Android/tooling and automation foundation only after separate explicit project-owner authorization. M0 is project preparation, not gameplay implementation.
 
 Includes:
 
-- Confirm the Android build toolchain and repository conventions.
-- Create the initial Gradle/Android project only after explicit project-owner authorization.
-- Add GitHub Actions for static checks, tests and hosted APK builds.
-- Add test conventions and save-schema documentation.
+- Confirm and document the supported Android SDK/device range and compatible Gradle, Android Gradle Plugin, Kotlin, Compose, Room and test-tool versions; these choices are not specified by the approved architecture and require approval before project setup.
+- Create the Gradle/Android project and only the approved module skeleton: `:app`, `:core:domain`, `:core:contracts`, `:core:simulation`, `:game:systems`, `:data:local`, `:data:content` and `:platform:backup`. Keep gameplay packages inside `:game:systems`.
+- Configure Kotlin and Compose for the app, pure Kotlin boundaries for domain/simulation, and the Room/SQLite boundary in `:data:local`; defer gameplay rules and full save behavior to their planned milestones.
+- Establish dependency/version management, test conventions and documentation for module boundaries, persistence/migration responsibilities and the selected toolchain without adding unapproved architecture.
+- Plan and, only when separately authorized, create GitHub Actions validation and explicitly gated APK-artifact workflows. Run builds and APK-producing tests on hosted runners only; keep release publication separately gated.
 
-Exit criteria: source project builds through hosted CI, tests execute, and no local APK setup is required.
+Exit criteria: approved module skeleton and non-game validation/tests pass in hosted CI; toolchain and module decisions are documented; any authorized APK artifact workflow uses GitHub-hosted runners exclusively. No local APK setup is required, and no gameplay system is implemented as an M0 placeholder.
 
 ### M1: Domain, time and persistence foundation
 
@@ -128,9 +120,9 @@ Goal: deliver functional first-release criminal gameplay integrated with the wor
 Includes:
 
 - Criminal activities and underground economy.
-- Interconnected suppliers/networks, customers/relationships, transactions, inventory/resources, criminal businesses/operations and organizational structures.
+- Interconnected suppliers/networks, customers/relationships, transactions, inventory/resources, criminal businesses/operations and organizational structures owned by the crime system.
 - Functional gangs, territory, rivalries and organized crime at first-release depth.
-- Functional law enforcement, investigations, arrests, trials, prison and lasting consequences; preserve these justice systems.
+- Separate justice-system ownership of law-enforcement cases, investigations, arrests, courts/trials, sentences, legal outcomes and prison, integrated with crime through explicit contracts.
 - Integration with the wider economy, finances/assets, relationships, reputation, geography and long-term progression.
 
 Exit criteria: criminal systems support meaningful choices, consequences and cross-system outcomes; they are not disconnected menu placeholders.
@@ -183,4 +175,4 @@ Exit criteria: every major Decision 050 system is playable and integrated, the c
 
 ## Authorization and design-detail gate
 
-Do not start application or gameplay implementation until the project owner explicitly authorizes it. After authorization, resolve material gameplay details as needed, document open questions, and distinguish technical proposals from approved design decisions. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.
+Do not execute M0 or start application/gameplay implementation until the project owner explicitly authorizes it; architecture approval alone is not authorization. Follow Technical Architecture Specification v1.0 as the approved technical baseline. Resolve material gameplay details only through approved design decisions, and distinguish that baseline from proposed future changes. The underlying currency identity, formulas/rates/thresholds, business industries, detailed criminal and expedition mechanics, successor eligibility/default order, configurable slot limits and backup formats remain unresolved; do not invent them. Unresolved balance values need not block architecture work when they can safely remain configurable without changing confirmed behavior.

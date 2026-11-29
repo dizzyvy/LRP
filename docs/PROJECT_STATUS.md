@@ -43,8 +43,8 @@ None. There is no application code or test suite. No APK has been built; the rep
 ## Preparation documents
 
 - `.github/copilot-instructions.md`: permanent development, scope and build restrictions.
-- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements. Its separate architecture section remains an older proposal and does not supersede the approved Technical Architecture Specification v1.0.
-- `docs/REQUIREMENTS_TRACEABILITY.md`: Decisions 001–064 mapped to milestones, with a specification crosswalk for Decisions 056–064.
+- `docs/DEVELOPMENT_ROADMAP.md`: staged milestones covering every first-release system and new depth requirements; aligned with Technical Architecture Specification v1.0, approved by the project owner on 2026-11-29.
+- `docs/REQUIREMENTS_TRACEABILITY.md`: established design-requirements traceability for all 64 confirmed decisions, mapped to milestones, with a specification crosswalk for Decisions 056–064. Implementation traceability remains not started.
 - `docs/architecture/LRP_Technical_Architecture_Specification.md`: approved technical baseline, version 1.0.
 - `docs/PROJECT_STATUS.md`: current project-state record.
 
@@ -97,7 +97,7 @@ First-release inclusion and the new system requirements are confirmed. These ope
 ## Readiness decision
 
 - Design and architecture approval stage: complete (Master Game Design Specification 0.5.0 and Technical Architecture Specification v1.0, approved 2026-11-29).
-- Next planned phase: implementation preparation; this is not implementation authorization.
+- Next planned phase: M0 implementation preparation; M0 awaits separate explicit project-owner execution authorization.
 - Ready to begin implementation: only after separate explicit project-owner authorization.
 - Gameplay implementation: not authorized; do not begin.
 - Ready for APK builds: no; no source or GitHub Actions workflow exists, and APK production must use GitHub Actions on hosted runners.
