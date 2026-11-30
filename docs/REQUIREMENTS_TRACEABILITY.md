@@ -39,7 +39,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 010 | Extensive romantic and social relationships | M4 | Not started |
 | 011 | Basic initial education system | M3 | In progress |
 | 012 | Basic career and employment progression | M3 | In progress |
-| 013 | Detailed interconnected economy | M3/M7 | Not started |
+| 013 | Detailed interconnected economy | M3/M7 | In progress |
 | 014 | Extensive crime and underground economy | M5 | Not started |
 | 015 | Optional survival and expedition gameplay | M6 | In progress |
 | 016 | Travel and relocation | M6 | In progress |
