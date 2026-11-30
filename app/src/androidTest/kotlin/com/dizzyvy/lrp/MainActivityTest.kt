@@ -25,13 +25,13 @@ class MainActivityTest {
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Advance One Year").performClick()
         composeRule.onNodeWithText("Save Life").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000, atLeastOneRootRequired = true) {
             composeRule.onNodeWithText("Save: completed").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Advance One Year").performClick()
         composeRule.onNodeWithText("Revision: 3").assertIsDisplayed()
         composeRule.onNodeWithText("Load Life").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 5_000, atLeastOneRootRequired = true) {
             composeRule.onNodeWithText("Load: completed").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("Revision: 2").assertIsDisplayed()
