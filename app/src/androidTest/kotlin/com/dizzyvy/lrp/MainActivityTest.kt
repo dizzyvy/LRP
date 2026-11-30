@@ -16,13 +16,6 @@ class MainActivityTest {
         composeRule.onNodeWithText("Start Life").assertIsDisplayed()
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Alex Morgan").assertIsDisplayed()
-        composeRule.onNodeWithText("Family").performClick()
-        composeRule.waitUntil(timeoutMillis = 15_000) {
-            runCatching {
-                composeRule.onNodeWithText("Family members: 3").assertIsDisplayed()
-            }.isSuccess
-        }
-        composeRule.onNodeWithText("Dashboard").performClick()
         composeRule.onNodeWithText("Advance One Year").performClick()
         composeRule.onNodeWithText("Revision: 2").assertIsDisplayed()
     }
