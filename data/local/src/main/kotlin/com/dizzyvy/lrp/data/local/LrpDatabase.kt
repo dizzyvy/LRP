@@ -7,6 +7,8 @@ import androidx.room.RoomDatabase
     entities = [
         LifeSnapshotEntity::class,
         LifeHistoryEntryEntity::class,
+        CommandJournalEntity::class,
+        RecoveryCheckpointEntity::class,
     ],
     version = 1,
     exportSchema = true,
@@ -15,4 +17,6 @@ abstract class LrpDatabase : RoomDatabase() {
     abstract fun lifeSnapshotDao(): LifeSnapshotDao
 
     abstract fun lifeHistoryDao(): LifeHistoryDao
+
+    abstract fun commandJournalDao(): CommandJournalDao
 }
