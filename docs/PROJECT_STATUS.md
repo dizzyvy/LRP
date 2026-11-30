@@ -34,6 +34,7 @@ M0 was explicitly authorized and its hosted acceptance checks have completed suc
 - A pure family graph foundation is present with stable member IDs and directed parent, spouse, sibling, half-sibling, step-sibling, twin, extended-family and guardian edges. The seven socioeconomic choices, five relationship identifiers and typed country/city references are also present. A life-state root composes the playable character, family, location, socioeconomic choice and revision with life-ID invariants. Concrete household distribution, childhood behavior and real world-content catalogs remain outstanding M2 work.
 - Directional relationship state, education and career identifiers, universal monetary ledger identities, business lifecycle states, crime/justice organization IDs, health/mortality IDs and succession statuses now exist as non-numeric foundation types. Their formulas, catalogs, rates and gameplay balancing remain outstanding.
 - Travel/relocation, short/long expedition, contextual event and asset identifiers/status types are present for M6/M8 foundations. Planning rules, supply catalogs, encounter tables, weather and balancing remain outstanding.
+- Family and relationship collections are now life-owned and preserved by the versioned active-life snapshot codec. Hosted full run [46370584749](https://github.com/dizzyvy/LRP/actions/runs/46370584749) passed build/lint/JVM and executed 2 instrumentation tests on both API 23 and API 36.
 
 ## Repository discovery
 
