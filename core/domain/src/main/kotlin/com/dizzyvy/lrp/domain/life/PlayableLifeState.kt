@@ -1,0 +1,22 @@
+package com.dizzyvy.lrp.domain.life
+
+import com.dizzyvy.lrp.domain.character.PlayableCharacter
+import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.family.FamilyGraph
+import com.dizzyvy.lrp.domain.identity.LifeId
+import com.dizzyvy.lrp.domain.simulation.SimulationRevision
+import com.dizzyvy.lrp.domain.world.LocationReference
+
+data class PlayableLifeState(
+    val lifeId: LifeId,
+    val character: PlayableCharacter,
+    val family: FamilyGraph,
+    val location: LocationReference,
+    val socioeconomicBackground: SocioeconomicBackground,
+    val revision: SimulationRevision,
+) {
+    init {
+        require(character.lifeId == lifeId) { "Playable character belongs to a different life." }
+        require(family.lifeId == lifeId) { "Family graph belongs to a different life." }
+    }
+}
