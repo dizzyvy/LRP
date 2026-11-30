@@ -22,6 +22,16 @@ class MainActivityTest {
     }
 
     @Test
+    fun familyViewDisplaysDerivedMemberAgesAfterAdvancement() {
+        composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Advance One Year").performClick()
+        composeRule.onNodeWithText("Family").performScrollTo()
+        composeRule.onNodeWithText("Family").performClick()
+        composeRule.onNodeWithText("Playable Character - Age 1").assertIsDisplayed()
+        composeRule.onNodeWithText("Parent 1 - Age 26").assertIsDisplayed()
+    }
+
+    @Test
     fun lifeDashboardCanSaveAndLoadTheActiveLife() {
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Advance One Year").performClick()

@@ -47,6 +47,37 @@ class LifeApplicationServiceTest {
     }
 
     @Test
+    fun advancesPlayableAndParentFamilyAgesWithTheLifeDate() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-family-age"),
+            GregorianDate(2025, 1, 1),
+        )
+        val advanced = service.advanceOneYear(initial)
+        val playable = advanced.state.family.members.single {
+            it.memberId == FamilyMemberId("playable")
+        }
+        val parent = advanced.state.family.members.single {
+            it.memberId == FamilyMemberId("parent-1")
+        }
+
+        assertEquals(
+            1,
+            GregorianCalendarPolicy.ageOn(
+                playable.identity.dateOfBirth,
+                advanced.currentDate,
+            ).years,
+        )
+        assertEquals(
+            26,
+            GregorianCalendarPolicy.ageOn(
+                parent.identity.dateOfBirth,
+                advanced.currentDate,
+            ).years,
+        )
+    }
+
+    @Test
     fun derivesTheConfirmedLifeStageAfterAdvancement() {
         val service = LifeApplicationService()
         var session = service.createSeedLife(

@@ -53,6 +53,7 @@ Latest full validation [46491848079](https://github.com/dizzyvy/LRP/actions/runs
 - Socioeconomic category choices: source implemented and selectable in the seed-life UI.
 - Deterministic 1-2-parent/zero-plus-sibling household generator: source implemented, unit and instrumentation verified.
 - Family graph and complex edge kinds: source implemented, unit verified.
+- Family members derive their displayed ages from the authoritative life date after annual advancement: source implemented, unit and instrumentation verified.
 - Procedural names, identities, birth circumstances, socioeconomic distributions and independent family aging: partial or not implemented.
 
 ### Annual progression and life state

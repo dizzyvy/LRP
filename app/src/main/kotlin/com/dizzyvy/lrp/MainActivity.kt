@@ -325,7 +325,11 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                             Text("Family edges: ${state.family.edges.size}")
                             Text("Relationships: ${state.relationships.size}")
                             state.family.members.forEach { member ->
-                                Text(member.identity.fullName)
+                                val memberAge = GregorianCalendarPolicy.ageOn(
+                                    member.identity.dateOfBirth,
+                                    currentDate,
+                                )
+                                Text("${member.identity.fullName} - Age ${memberAge.years}")
                             }
                             if (state.relationships.isNotEmpty()) {
                                 HorizontalDivider()

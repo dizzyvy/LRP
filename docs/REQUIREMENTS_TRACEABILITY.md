@@ -50,7 +50,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 006 | Real-world countries and cities | M2/M6 | Not started |
 | 007 | High realism with accessible gameplay | M1-M8 | Not started |
 | 008 | Detailed childhood experiences and development | M2 | Not started |
-| 009 | Extensive family simulation | M2/M4/M7 | In progress |
+| 009 | Extensive family simulation | M2/M4/M7 | Source implemented for family graphs and derived member ages; independent family aging, interactions and life events remain incomplete |
 | 010 | Extensive romantic and social relationships | M4 | In progress |
 | 011 | Basic initial education system | M3 | In progress |
 | 012 | Basic career and employment progression | M3 | In progress |

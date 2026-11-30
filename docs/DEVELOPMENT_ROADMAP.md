@@ -99,7 +99,7 @@ This milestone is complete only after persistence integration passes hosted unit
 
 Goal: implement identity, socioeconomic background, family, childhood and initial world context.
 
-Current status: partial. Confirmed identity fields, the life-state aggregate, family graph, typed socioeconomic choices and deterministic one/two-parent plus sibling composition exist. Seed-life creation and Room save/load are instrumented. Realistic identity, names, birth circumstances, socioeconomic distributions, childhood, family aging and world catalogs remain outstanding.
+Current status: partial. Confirmed identity fields, the life-state aggregate, family graph, typed socioeconomic choices and deterministic one/two-parent plus sibling composition exist. Seed-life creation and Room save/load are instrumented. Family members now derive displayed ages from the authoritative life date after annual advancement. Realistic identity, names, birth circumstances, socioeconomic distributions, childhood, independent family simulation and world catalogs remain outstanding.
 
 Includes:
 
