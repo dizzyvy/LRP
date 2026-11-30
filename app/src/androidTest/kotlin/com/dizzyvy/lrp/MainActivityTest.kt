@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
 import org.junit.Test
 
@@ -44,6 +45,7 @@ class MainActivityTest {
     @Test
     fun crimeSectionCanStartAndCommitAnOperation() {
         composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Crime").performScrollTo()
         composeRule.onNodeWithText("Crime").performClick()
         composeRule.onNodeWithText("Start Criminal Operation").performClick()
         composeRule.onNodeWithText("Neighborhood network: PLANNING  -  heat 0").assertIsDisplayed()
@@ -54,6 +56,7 @@ class MainActivityTest {
     @Test
     fun worldSectionCanPlanTravelExpeditionAndSuccessor() {
         composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("World").performScrollTo()
         composeRule.onNodeWithText("World").performClick()
         composeRule.onNodeWithText("Plan Travel").performClick()
         composeRule.onNodeWithText("Travel plans: 1").assertIsDisplayed()
@@ -66,6 +69,7 @@ class MainActivityTest {
     @Test
     fun financesSectionCanStartAndOperateABusiness() {
         composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Finances").performScrollTo()
         composeRule.onNodeWithText("Finances").performClick()
         composeRule.onNodeWithText("Start Business").performClick()
         composeRule.onNodeWithText("Morgan Workshop: PLANNING").assertIsDisplayed()
