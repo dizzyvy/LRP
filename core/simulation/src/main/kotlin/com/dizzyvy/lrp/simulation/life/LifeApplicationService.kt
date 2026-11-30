@@ -57,7 +57,24 @@ class LifeApplicationService {
     }
 
     fun advanceOneYear(session: LifeApplicationSession): LifeApplicationSession {
-        val nextDate = session.currentDate.plusDays(365)
+        require(session.currentDate.year < Int.MAX_VALUE) {
+            "Advancing one year exceeds the supported calendar range."
+        }
+        val nextYear = session.currentDate.year + 1
+        val nextDate =
+            if (
+                session.currentDate.month == 2 &&
+                session.currentDate.day == 29 &&
+                !GregorianDate.isLeapYear(nextYear)
+            ) {
+                GregorianDate(nextYear, 3, 1)
+            } else {
+                GregorianDate(
+                    nextYear,
+                    session.currentDate.month,
+                    session.currentDate.day,
+                )
+            }
         require(nextDate >= session.state.character.identity.dateOfBirth)
         val nextAge = GregorianCalendarPolicy.ageOn(
             session.state.character.identity.dateOfBirth,
