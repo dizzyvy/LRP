@@ -77,7 +77,7 @@ Exit criteria: tested domain contracts support deterministic simulation, annual 
 
 Goal: implement identity, socioeconomic background, family, childhood and initial world context.
 
-Current status: started. Confirmed identity fields and a life-scoped playable-character aggregate are present. A family graph foundation with stable member IDs and complex directed family-edge types passed quick hosted validation; procedural household generation and childhood behavior remain outstanding.
+Current status: started. Confirmed identity fields and a life-scoped playable-character aggregate are present. A family graph foundation with stable member IDs and complex directed family-edge types passed quick hosted validation. The seven socioeconomic choices, five independent relationship identifiers and typed country/city references are present. The composed life-state aggregate is life-ID isolated and passed hosted validation; procedural household, childhood, socioeconomic and world-content generation remain outstanding.
 
 Includes:
 
