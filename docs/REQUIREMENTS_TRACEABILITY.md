@@ -52,7 +52,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 023 | Real cities with regional and living-cost differences | M2/M6 | Not started |
 | 024 | Birthplace determines initial nationality/citizenship with exceptions | M2/M6 | Not started |
 | 025 | Region-appropriate name generation | M2 | Not started |
-| 026 | Full character identity generation | M1/M2 | Not started |
+| 026 | Full character identity generation | M1/M2 | In progress |
 | 027 | Procedural birth circumstances | M2 | Not started |
 | 028 | Parents primarily support childhood | M2/M4 | Not started |
 | 029 | Complex family structures | M2 | Not started |
@@ -67,7 +67,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 038 | Natural death from age, health, circumstances and randomness | M7 | Not started |
 | 039 | Realistic probability distributions and variety | M1/M7 | Not started |
 | 040 | Languages generated based on birthplace/family background | M2/M6 | Not started |
-| 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | Not started |
+| 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | In progress |
 | 042 | Seven named socioeconomic categories with realistic income, assets, housing, parental occupations and family circumstances | M2 | Not started |
 | 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | In progress |
 | 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | In progress |
