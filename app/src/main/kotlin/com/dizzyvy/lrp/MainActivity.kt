@@ -42,6 +42,7 @@ import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -78,7 +79,7 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
     var saveStatus by remember { mutableStateOf("") }
     var activeLifeId by remember { mutableStateOf(LifeId("life-1")) }
     var savedLifeIds by remember { mutableStateOf<List<LifeId>>(emptyList()) }
-    val service = remember { LifeApplicationService() }
+    val service = remember { LifeApplicationService(AnnualLifeHandler()) }
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(snapshotStore) {

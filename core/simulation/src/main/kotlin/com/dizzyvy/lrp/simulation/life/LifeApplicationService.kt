@@ -54,6 +54,12 @@ import com.dizzyvy.lrp.domain.business.Business
 import com.dizzyvy.lrp.domain.business.BusinessId
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.business.BusinessStatus
+import com.dizzyvy.lrp.contracts.commands.CommandRequest
+import com.dizzyvy.lrp.contracts.life.AdvanceLifeOutcome
+import com.dizzyvy.lrp.contracts.life.AdvanceLifePayload
+import com.dizzyvy.lrp.contracts.simulation.CommandDisposition
+import com.dizzyvy.lrp.contracts.simulation.SystemCommandHandler
+import com.dizzyvy.lrp.domain.identity.CommandId
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -61,7 +67,10 @@ data class LifeApplicationSession(
     val timeline: List<String>,
 )
 
-class LifeApplicationService {
+class LifeApplicationService(
+    private val annualLifeHandler:
+        SystemCommandHandler<PlayableLifeState, AdvanceLifePayload, AdvanceLifeOutcome>? = null,
+) {
     fun createSeedLife(lifeId: LifeId, birthDate: GregorianDate): LifeApplicationSession {
         val attributes = CharacterAttributes(
             health = AttributeValue(70),
@@ -144,6 +153,28 @@ class LifeApplicationService {
             session.state.character.identity.dateOfBirth,
             nextDate,
         )
+        if (annualLifeHandler != null) {
+            val request = CommandRequest(
+                lifeId = session.state.lifeId,
+                commandId = CommandId("advance-${session.state.revision.value}-${nextDate.year}"),
+                baseRevision = session.state.revision,
+                payload = AdvanceLifePayload(nextDate),
+            )
+            val result = annualLifeHandler.handle(
+                session.state,
+                session.state.revision,
+                request,
+            )
+            if (result.disposition != CommandDisposition.COMPLETED) {
+                throw IllegalStateException("Annual life advancement was rejected.")
+            }
+            return session.copy(
+                state = result.nextState,
+                currentDate = result.outcome?.nextDate ?: nextDate,
+                timeline = session.timeline +
+                    "Age ${nextAge.years}: A new year of life began.",
+            )
+        }
         return session.copy(
             state = session.state.copy(revision = session.state.revision.next()),
             currentDate = nextDate,

@@ -11,6 +11,7 @@ import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -118,5 +119,19 @@ class PlayableLifeSnapshotCodecTest {
         )
 
         assertEquals(withWorld, restored)
+    }
+
+    @Test
+    fun annualApplicationServiceUsesTheSystemHandler() {
+        val service = LifeApplicationService(AnnualLifeHandler())
+        val initial = service.createSeedLife(
+            LifeId("life-handler"),
+            GregorianDate(2025, 1, 1),
+        )
+
+        val advanced = service.advanceOneYear(initial)
+
+        assertEquals(GregorianDate(2026, 1, 1), advanced.currentDate)
+        assertEquals(2, advanced.state.revision.value)
     }
 }

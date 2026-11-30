@@ -9,4 +9,6 @@ kotlin {
 dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:contracts"))
+
+    testImplementation(libs.junit)
 }
