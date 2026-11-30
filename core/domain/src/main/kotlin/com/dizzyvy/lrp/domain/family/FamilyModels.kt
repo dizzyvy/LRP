@@ -61,4 +61,10 @@ data class FamilyGraph(
             "Duplicate family edges are not allowed."
         }
     }
+
+    fun withMember(member: FamilyMember): FamilyGraph =
+        FamilyGraph(lifeId, members + member, edges)
+
+    fun withEdge(edge: FamilyEdge): FamilyGraph =
+        FamilyGraph(lifeId, members, edges + edge)
 }

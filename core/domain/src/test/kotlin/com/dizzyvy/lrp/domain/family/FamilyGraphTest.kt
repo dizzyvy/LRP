@@ -68,6 +68,22 @@ class FamilyGraphTest {
         }
     }
 
+    @Test
+    fun addsMembersAndEdgesThroughCopySafeGraphOperations() {
+        val parent = member("parent")
+        val child = member("child")
+        val graph = FamilyGraph(LifeId("life-1"), emptyList(), emptyList())
+            .withMember(parent)
+            .withMember(child)
+            .withEdge(FamilyEdge(parent.memberId, child.memberId, FamilyEdgeKind.PARENT_OF))
+
+        assertEquals(2, graph.members.size)
+        assertEquals(1, graph.edges.size)
+        assertThrows(IllegalArgumentException::class.java) {
+            graph.withMember(child)
+        }
+    }
+
     private fun member(id: String) = FamilyMember(
         memberId = FamilyMemberId(id),
         identity = CharacterIdentity(
