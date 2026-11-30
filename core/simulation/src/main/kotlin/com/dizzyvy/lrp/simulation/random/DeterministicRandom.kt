@@ -1,6 +1,7 @@
 package com.dizzyvy.lrp.simulation.random
 
 import com.dizzyvy.lrp.contracts.random.RandomSource
+import com.dizzyvy.lrp.contracts.random.RandomSourceState
 import com.dizzyvy.lrp.domain.identity.LifeId
 
 data class RandomStreamScope(
@@ -16,18 +17,9 @@ data class RandomStreamScope(
     }
 }
 
-data class RandomStreamState(
-    val algorithmVersion: Int,
-    val state: Long,
-) {
-    init {
-        require(algorithmVersion > 0) { "Random algorithm version must be positive." }
-    }
-}
-
 data class RandomDraw<T>(
     val value: T,
-    val nextState: RandomStreamState,
+    val nextState: RandomSourceState,
 )
 
 object DeterministicRandom {
@@ -35,9 +27,14 @@ object DeterministicRandom {
     const val ALGORITHM_VERSION = 1
 
     fun createSource(rootSeed: Long, scope: RandomStreamScope): SplitMix64RandomSource =
-        SplitMix64RandomSource(initialState(rootSeed, scope))
+        resumeSource(initialState(rootSeed, scope))
 
-    fun initialState(rootSeed: Long, scope: RandomStreamScope): RandomStreamState {
+    fun resumeSource(state: RandomSourceState): SplitMix64RandomSource {
+        requireSupportedVersion(state)
+        return SplitMix64RandomSource(state)
+    }
+
+    fun initialState(rootSeed: Long, scope: RandomStreamScope): RandomSourceState {
         var derivedSeed = rootSeed
         val scopeParts = listOf(
             scope.lifeId.value,
@@ -54,19 +51,19 @@ object DeterministicRandom {
             }
         }
 
-        return RandomStreamState(ALGORITHM_VERSION, derivedSeed)
+        return RandomSourceState(ALGORITHM_VERSION, derivedSeed)
     }
 
-    fun nextLong(state: RandomStreamState): RandomDraw<Long> {
+    fun nextLong(state: RandomSourceState): RandomDraw<Long> {
         requireSupportedVersion(state)
         val nextValue = state.state + GOLDEN_GAMMA
         return RandomDraw(
             value = mix64(nextValue),
-            nextState = RandomStreamState(ALGORITHM_VERSION, nextValue),
+            nextState = RandomSourceState(ALGORITHM_VERSION, nextValue),
         )
     }
 
-    fun nextInt(state: RandomStreamState, bound: Int): RandomDraw<Int> {
+    fun nextInt(state: RandomSourceState, bound: Int): RandomDraw<Int> {
         require(bound > 0) { "Random bound must be positive." }
         requireSupportedVersion(state)
 
@@ -87,13 +84,13 @@ object DeterministicRandom {
         }
     }
 
-    fun nextDouble(state: RandomStreamState): RandomDraw<Double> {
+    fun nextDouble(state: RandomSourceState): RandomDraw<Double> {
         val draw = nextLong(state)
         val fraction = (draw.value ushr 11).toDouble() * DOUBLE_UNIT
         return RandomDraw(fraction, draw.nextState)
     }
 
-    private fun requireSupportedVersion(state: RandomStreamState) {
+    private fun requireSupportedVersion(state: RandomSourceState) {
         require(state.algorithmVersion == ALGORITHM_VERSION) {
             "Unsupported random algorithm version: ${state.algorithmVersion}."
         }
@@ -112,7 +109,7 @@ object DeterministicRandom {
     private const val DOUBLE_UNIT = 1.0 / 9007199254740992.0
 }
 
-class SplitMix64RandomSource(initialState: RandomStreamState) : RandomSource {
+class SplitMix64RandomSource(initialState: RandomSourceState) : RandomSource {
     private var state = initialState
 
     override fun nextLong(): Long {
@@ -133,5 +130,5 @@ class SplitMix64RandomSource(initialState: RandomStreamState) : RandomSource {
         return draw.value
     }
 
-    fun snapshot(): RandomStreamState = state
+    override fun snapshot(): RandomSourceState = state
 }

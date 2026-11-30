@@ -1,6 +1,7 @@
 package com.dizzyvy.lrp.simulation.random
 
 import com.dizzyvy.lrp.contracts.random.RandomSource
+import com.dizzyvy.lrp.contracts.random.RandomSourceState
 import com.dizzyvy.lrp.domain.identity.LifeId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -20,7 +21,7 @@ class DeterministicRandomTest {
     @Test
     fun splitMix64VersionOneMatchesItsStableTestVector() {
         val draw = DeterministicRandom.nextLong(
-            RandomStreamState(
+            RandomSourceState(
                 algorithmVersion = DeterministicRandom.ALGORITHM_VERSION,
                 state = 0L,
             ),
@@ -99,6 +100,18 @@ class DeterministicRandomTest {
     }
 
     @Test
+    fun consumerContractSnapshotCanResumeTheSameRandomStream() {
+        val source: RandomSource = DeterministicRandom.createSource(42L, scope())
+        source.nextLong()
+        val snapshot = source.snapshot()
+
+        assertEquals(
+            source.nextLong(),
+            DeterministicRandom.resumeSource(snapshot).nextLong(),
+        )
+    }
+
+    @Test
     fun boundedDrawsStayInRangeAndRejectInvalidBounds() {
         var state = DeterministicRandom.initialState(11L, scope())
         repeat(100) {
@@ -126,7 +139,10 @@ class DeterministicRandomTest {
     @Test
     fun unsupportedAlgorithmVersionsAreRejected() {
         assertThrows(IllegalArgumentException::class.java) {
-            DeterministicRandom.nextLong(RandomStreamState(2, 0L))
+            DeterministicRandom.nextLong(RandomSourceState(2, 0L))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            DeterministicRandom.resumeSource(RandomSourceState(2, 0L))
         }
     }
 
