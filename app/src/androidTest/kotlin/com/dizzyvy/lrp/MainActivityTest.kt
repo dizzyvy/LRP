@@ -16,7 +16,7 @@ class MainActivityTest {
         composeRule.onNodeWithText("Start Life").assertIsDisplayed()
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Alex Morgan").assertIsDisplayed()
-        composeRule.onNodeWithText("Family").performClick()
+        composeRule.onNodeWithText("Family").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             runCatching {
                 composeRule.onNodeWithText("Family members: 0").assertIsDisplayed()
