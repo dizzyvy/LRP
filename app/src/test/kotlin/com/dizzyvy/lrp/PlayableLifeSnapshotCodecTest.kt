@@ -8,6 +8,8 @@ import com.dizzyvy.lrp.domain.family.FamilyMember
 import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.simulation.life.LifeApplicationService
+import com.dizzyvy.lrp.domain.crime.CriminalActivityType
+import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -68,5 +70,31 @@ class PlayableLifeSnapshotCodecTest {
         )
 
         assertEquals(5, restored.state.family.members.size)
+    }
+
+    @Test
+    fun roundTripsCriminalOperationsAndJusticeCases() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-crime"),
+            GregorianDate(2025, 1, 1),
+        )
+        val started = service.startCriminalOperation(
+            initial,
+            "Robbery network",
+            CriminalActivityType.ROBBERY,
+            CriminalRisk.SEVERE,
+        )
+        val committed = service.commitCriminalOperation(
+            started,
+            started.state.criminalOperations.single().operationId,
+            10000,
+        )
+
+        val restored = PlayableLifeSnapshotCodec.decode(
+            PlayableLifeSnapshotCodec.encode(committed),
+        )
+
+        assertEquals(committed, restored)
     }
 }

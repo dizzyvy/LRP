@@ -38,6 +38,8 @@ import com.dizzyvy.lrp.data.local.LrpDatabase
 import com.dizzyvy.lrp.data.local.RoomLifeSnapshotStore
 import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
+import com.dizzyvy.lrp.domain.crime.CriminalActivityType
+import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -62,6 +64,7 @@ private enum class AppSection {
     TIMELINE,
     FAMILY,
     FINANCES,
+    CRIME,
 }
 
 @Composable
@@ -147,6 +150,7 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                 Button(onClick = { section = AppSection.TIMELINE }) { Text("Timeline") }
                 Button(onClick = { section = AppSection.FAMILY }) { Text("Family") }
                 Button(onClick = { section = AppSection.FINANCES }) { Text("Finances") }
+                Button(onClick = { section = AppSection.CRIME }) { Text("Crime") }
             }
 
             when (section) {
@@ -260,6 +264,44 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                 val sign = if (balance.balanceMinorUnits < 0) "-" else ""
                                 val display = "$sign\$${dollars}.${cents.toString().padStart(2, '0')}"
                                 Text("${balance.accountId.value}: $display")
+                            }
+                        }
+                    }
+                }
+                AppSection.CRIME -> {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text("Crime", style = MaterialTheme.typography.titleLarge)
+                            Text("Operations: ${state.criminalOperations.size}")
+                            Text("Justice cases: ${state.justiceCases.size}")
+                            Button(onClick = {
+                                session = service.startCriminalOperation(
+                                    currentSession,
+                                    "Neighborhood network",
+                                    CriminalActivityType.PETTY_THEFT,
+                                    CriminalRisk.MODERATE,
+                                )
+                            }) {
+                                Text("Start Criminal Operation")
+                            }
+                            state.criminalOperations.forEach { operation ->
+                                Text(
+                                    "${operation.name}: ${operation.status}  -  heat ${operation.heat}",
+                                )
+                                if (operation.status.name == "PLANNING") {
+                                    Button(onClick = {
+                                        session = service.commitCriminalOperation(
+                                            session!!,
+                                            operation.operationId,
+                                            2500,
+                                        )
+                                    }) {
+                                        Text("Commit Operation")
+                                    }
+                                }
                             }
                         }
                     }

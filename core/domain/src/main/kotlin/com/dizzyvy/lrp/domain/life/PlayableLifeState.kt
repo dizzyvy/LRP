@@ -6,6 +6,8 @@ import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.relationships.RelationshipState
 import com.dizzyvy.lrp.domain.economy.LedgerState
+import com.dizzyvy.lrp.domain.crime.CriminalOperation
+import com.dizzyvy.lrp.domain.crime.JusticeCase
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -22,6 +24,8 @@ data class PlayableLifeState(
     val employment: EmploymentState,
     val relationships: List<RelationshipState>,
     val ledger: LedgerState,
+    val criminalOperations: List<CriminalOperation> = emptyList(),
+    val justiceCases: List<JusticeCase> = emptyList(),
 ) {
     init {
         require(character.lifeId == lifeId) { "Playable character belongs to a different life." }
@@ -36,6 +40,12 @@ data class PlayableLifeState(
             ) {
                 "Relationship must reference family members in this life."
             }
+        }
+        criminalOperations.forEach { operation ->
+            require(operation.lifeId == lifeId) { "Criminal operation belongs to a different life." }
+        }
+        justiceCases.forEach { case ->
+            require(case.lifeId == lifeId) { "Justice case belongs to a different life." }
         }
     }
 }

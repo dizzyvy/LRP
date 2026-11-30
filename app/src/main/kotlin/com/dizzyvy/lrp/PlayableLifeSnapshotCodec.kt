@@ -30,6 +30,15 @@ import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.domain.world.CityId
 import com.dizzyvy.lrp.domain.world.CountryId
 import com.dizzyvy.lrp.domain.world.LocationReference
+import com.dizzyvy.lrp.domain.crime.CriminalActivityType
+import com.dizzyvy.lrp.domain.crime.CriminalOperation
+import com.dizzyvy.lrp.domain.crime.CriminalOperationId
+import com.dizzyvy.lrp.domain.crime.CriminalOperationStatus
+import com.dizzyvy.lrp.domain.crime.CriminalRisk
+import com.dizzyvy.lrp.domain.crime.CriminalOrganizationId
+import com.dizzyvy.lrp.domain.crime.JusticeCase
+import com.dizzyvy.lrp.domain.crime.JusticeCaseId
+import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -37,7 +46,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 
 object PlayableLifeSnapshotCodec {
-    const val SNAPSHOT_SCHEMA_VERSION = 1
+    const val SNAPSHOT_SCHEMA_VERSION = 2
     const val RULESET_VERSION = "lrp-rules-v1"
     const val CONTENT_SET_VERSION = "lrp-content-v0"
     private const val MAGIC = 0x4C525048
@@ -116,6 +125,25 @@ object PlayableLifeSnapshotCodec {
             data.writeUTF(session.state.location.countryId.value)
             data.writeBoolean(session.state.location.cityId != null)
             session.state.location.cityId?.let { data.writeUTF(it.value) }
+            data.writeInt(session.state.criminalOperations.size)
+            session.state.criminalOperations.forEach { operation ->
+                data.writeUTF(operation.operationId.value)
+                data.writeBoolean(operation.organizationId != null)
+                operation.organizationId?.let { data.writeUTF(it.value) }
+                data.writeUTF(operation.name)
+                data.writeUTF(operation.activity.name)
+                data.writeUTF(operation.risk.name)
+                data.writeUTF(operation.status.name)
+                data.writeInt(operation.heat)
+            }
+            data.writeInt(session.state.justiceCases.size)
+            session.state.justiceCases.forEach { case ->
+                data.writeUTF(case.caseId.value)
+                data.writeBoolean(case.operationId != null)
+                case.operationId?.let { data.writeUTF(it.value) }
+                data.writeUTF(case.status.name)
+                data.writeInt(case.evidence)
+            }
             data.writeInt(session.timeline.size)
             session.timeline.forEach(data::writeUTF)
         }
@@ -130,15 +158,19 @@ object PlayableLifeSnapshotCodec {
     }
 
     fun decode(snapshot: LifeSnapshot): LifeApplicationSession {
-        require(snapshot.snapshotSchemaVersion == SNAPSHOT_SCHEMA_VERSION) {
+        require(snapshot.snapshotSchemaVersion in 1..SNAPSHOT_SCHEMA_VERSION) {
             "Unsupported life snapshot schema: ${snapshot.snapshotSchemaVersion}"
         }
         val input = ByteArrayInputStream(snapshot.payload)
         val data = DataInputStream(input)
         data.use {
             require(it.readInt() == MAGIC) { "Invalid life snapshot payload." }
-            require(it.readInt() == SNAPSHOT_SCHEMA_VERSION) {
+            val payloadSchemaVersion = it.readInt()
+            require(payloadSchemaVersion in 1..SNAPSHOT_SCHEMA_VERSION) {
                 "Unsupported life snapshot payload version."
+            }
+            require(payloadSchemaVersion == snapshot.snapshotSchemaVersion) {
+                "Snapshot schema metadata does not match payload."
             }
             val lifeId = LifeId(it.readUTF())
             require(lifeId == snapshot.lifeId) { "Snapshot life ID does not match payload." }
@@ -240,6 +272,51 @@ object PlayableLifeSnapshotCodec {
             val ledger = LedgerState(balances)
             val countryId = CountryId(it.readUTF())
             val cityId = if (it.readBoolean()) CityId(it.readUTF()) else null
+            val criminalOperations = if (payloadSchemaVersion >= 2) {
+                val operationCount = it.readInt()
+                require(operationCount >= 0) { "Snapshot criminal operation count cannot be negative." }
+                (0 until operationCount).map { _ ->
+                    val operationId = CriminalOperationId(it.readUTF())
+                    val organizationId = if (it.readBoolean()) {
+                        CriminalOrganizationId(it.readUTF())
+                    } else {
+                        null
+                    }
+                    CriminalOperation(
+                        lifeId = lifeId,
+                        operationId = operationId,
+                        organizationId = organizationId,
+                        name = it.readUTF(),
+                        activity = CriminalActivityType.valueOf(it.readUTF()),
+                        risk = CriminalRisk.valueOf(it.readUTF()),
+                        status = CriminalOperationStatus.valueOf(it.readUTF()),
+                        heat = it.readInt(),
+                    )
+                }
+            } else {
+                emptyList()
+            }
+            val justiceCases = if (payloadSchemaVersion >= 2) {
+                val caseCount = it.readInt()
+                require(caseCount >= 0) { "Snapshot justice case count cannot be negative." }
+                (0 until caseCount).map { _ ->
+                    val caseId = JusticeCaseId(it.readUTF())
+                    val operationId = if (it.readBoolean()) {
+                        CriminalOperationId(it.readUTF())
+                    } else {
+                        null
+                    }
+                    JusticeCase(
+                        lifeId = lifeId,
+                        caseId = caseId,
+                        operationId = operationId,
+                        status = JusticeCaseStatus.valueOf(it.readUTF()),
+                        evidence = it.readInt(),
+                    )
+                }
+            } else {
+                emptyList()
+            }
             val timelineSize = it.readInt()
             require(timelineSize >= 0) { "Snapshot timeline size cannot be negative." }
             val timeline = (0 until timelineSize).map { _ -> it.readUTF() }
@@ -254,6 +331,8 @@ object PlayableLifeSnapshotCodec {
                 employment = employment,
                 relationships = relationships,
                 ledger = ledger,
+                criminalOperations = criminalOperations,
+                justiceCases = justiceCases,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
             return LifeApplicationSession(state, currentDate, timeline)

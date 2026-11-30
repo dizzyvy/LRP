@@ -13,6 +13,10 @@ import com.dizzyvy.lrp.domain.career.JobId
 import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.domain.education.QualificationId
+import com.dizzyvy.lrp.domain.crime.CriminalActivityType
+import com.dizzyvy.lrp.domain.crime.CriminalRisk
+import com.dizzyvy.lrp.domain.crime.CriminalOperationStatus
+import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -107,5 +111,58 @@ class LifeApplicationServiceTest {
         assertEquals(QualificationId("qualification-1"), employed.state.education.qualificationId)
         assertEquals(JobId("job-1"), employed.state.employment.jobId)
         assertEquals(3, employed.state.revision.value)
+    }
+
+    @Test
+    fun criminalOperationCreatesIntegratedProceedsAndJusticeCase() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-1"),
+            GregorianDate(2025, 1, 1),
+        )
+        val started = service.startCriminalOperation(
+            initial,
+            "Neighborhood network",
+            CriminalActivityType.PETTY_THEFT,
+            CriminalRisk.MODERATE,
+        )
+        val operation = started.state.criminalOperations.single()
+        val committed = service.commitCriminalOperation(
+            started,
+            operation.operationId,
+            2500,
+        )
+
+        assertEquals(CriminalOperationStatus.ACTIVE, committed.state.criminalOperations.single().status)
+        assertEquals(25, committed.state.criminalOperations.single().heat)
+        assertEquals(102500, committed.state.ledger.balances.getValue(
+            com.dizzyvy.lrp.domain.economy.AccountId("cash"),
+        ).balanceMinorUnits)
+        assertEquals(0, committed.state.justiceCases.size)
+        assertEquals(3, committed.state.revision.value)
+    }
+
+    @Test
+    fun severeOperationCreatesAnInvestigativeJusticeCase() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-1"),
+            GregorianDate(2025, 1, 1),
+        )
+        val started = service.startCriminalOperation(
+            initial,
+            "High-risk network",
+            CriminalActivityType.ROBBERY,
+            CriminalRisk.SEVERE,
+        )
+        val committed = service.commitCriminalOperation(
+            started,
+            started.state.criminalOperations.single().operationId,
+            10000,
+        )
+
+        assertEquals(65, committed.state.criminalOperations.single().heat)
+        assertEquals(JusticeCaseStatus.UNDER_INVESTIGATION, committed.state.justiceCases.single().status)
+        assertEquals(65, committed.state.justiceCases.single().evidence)
     }
 }

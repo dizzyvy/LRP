@@ -40,4 +40,14 @@ class MainActivityTest {
         }
         composeRule.onNodeWithText("Revision: 2").assertIsDisplayed()
     }
+
+    @Test
+    fun crimeSectionCanStartAndCommitAnOperation() {
+        composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Crime").performClick()
+        composeRule.onNodeWithText("Start Criminal Operation").performClick()
+        composeRule.onNodeWithText("Neighborhood network: PLANNING  -  heat 0").assertIsDisplayed()
+        composeRule.onNodeWithText("Commit Operation").performClick()
+        composeRule.onNodeWithText("Neighborhood network: ACTIVE  -  heat 25").assertIsDisplayed()
+    }
 }

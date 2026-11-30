@@ -27,6 +27,18 @@ import com.dizzyvy.lrp.domain.relationships.RelationshipState
 import com.dizzyvy.lrp.domain.relationships.RelationshipValue
 import com.dizzyvy.lrp.domain.education.QualificationId
 import com.dizzyvy.lrp.domain.career.JobId
+import com.dizzyvy.lrp.domain.crime.CriminalActivityType
+import com.dizzyvy.lrp.domain.crime.CriminalOperation
+import com.dizzyvy.lrp.domain.crime.CriminalOperationId
+import com.dizzyvy.lrp.domain.crime.CriminalOperationStatus
+import com.dizzyvy.lrp.domain.crime.CriminalRisk
+import com.dizzyvy.lrp.domain.crime.JusticeCase
+import com.dizzyvy.lrp.domain.crime.JusticeCaseId
+import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
+import com.dizzyvy.lrp.domain.economy.LedgerEntryId
+import com.dizzyvy.lrp.domain.economy.LedgerPosting
+import com.dizzyvy.lrp.domain.economy.LedgerTransaction
+import com.dizzyvy.lrp.domain.economy.MonetaryAmount
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -75,6 +87,7 @@ class LifeApplicationService {
             ledger = LedgerState(
                 mapOf(
                     AccountId("cash") to AccountBalance(AccountId("cash"), 100000),
+                    AccountId("crime-funds") to AccountBalance(AccountId("crime-funds"), 0),
                 ),
             ),
         )
@@ -167,6 +180,99 @@ class LifeApplicationService {
                 relationships = relationships,
                 revision = session.state.revision.next(),
             ),
+        )
+    }
+
+    fun startCriminalOperation(
+        session: LifeApplicationSession,
+        name: String,
+        activity: CriminalActivityType,
+        risk: CriminalRisk,
+    ): LifeApplicationSession {
+        require(name.isNotBlank()) { "Criminal operation name cannot be blank." }
+        val operationId = CriminalOperationId(
+            "${session.state.lifeId.value}-crime-${session.state.criminalOperations.size + 1}",
+        )
+        val operation = CriminalOperation(
+            lifeId = session.state.lifeId,
+            operationId = operationId,
+            organizationId = null,
+            name = name,
+            activity = activity,
+            risk = risk,
+            status = CriminalOperationStatus.PLANNING,
+            heat = 0,
+        )
+        val updated = session.state.copy(
+            criminalOperations = session.state.criminalOperations + operation,
+            revision = session.state.revision.next(),
+        )
+        return session.copy(
+            state = updated,
+            timeline = session.timeline +
+                "Crime: $name began planning ${activity.name.lowercase().replace('_', ' ')}.",
+        )
+    }
+
+    fun commitCriminalOperation(
+        session: LifeApplicationSession,
+        operationId: CriminalOperationId,
+        proceedsMinorUnits: Long,
+    ): LifeApplicationSession {
+        require(proceedsMinorUnits >= 0) { "Criminal proceeds cannot be negative." }
+        val operation = session.state.criminalOperations.singleOrNull {
+            it.operationId == operationId
+        } ?: throw IllegalArgumentException("Criminal operation not found.")
+        val heatGain = when (operation.risk) {
+            CriminalRisk.LOW -> 12
+            CriminalRisk.MODERATE -> 25
+            CriminalRisk.HIGH -> 40
+            CriminalRisk.SEVERE -> 65
+        }
+        val updatedOperation = operation.copy(
+            status = CriminalOperationStatus.ACTIVE,
+            heat = (operation.heat + heatGain).coerceAtMost(100),
+        )
+        val operations = session.state.criminalOperations
+            .filterNot { it.operationId == operationId } + updatedOperation
+        val ledger = if (proceedsMinorUnits == 0L) {
+            session.state.ledger
+        } else {
+            session.state.ledger.post(
+                LedgerTransaction(
+                    entryId = LedgerEntryId("crime-${operationId.value}-proceeds"),
+                    postings = listOf(
+                        LedgerPosting(AccountId("cash"), MonetaryAmount(proceedsMinorUnits)),
+                        LedgerPosting(AccountId("crime-funds"), MonetaryAmount(-proceedsMinorUnits)),
+                    ),
+                ),
+            )
+        }
+        val justiceCases = if (updatedOperation.heat >= 50) {
+            val existing = session.state.justiceCases.any { it.operationId == operationId }
+            if (existing) {
+                session.state.justiceCases
+            } else {
+                session.state.justiceCases + JusticeCase(
+                    lifeId = session.state.lifeId,
+                    caseId = JusticeCaseId("${session.state.lifeId.value}-case-${session.state.justiceCases.size + 1}"),
+                    operationId = operationId,
+                    status = JusticeCaseStatus.UNDER_INVESTIGATION,
+                    evidence = updatedOperation.heat,
+                )
+            }
+        } else {
+            session.state.justiceCases
+        }
+        return session.copy(
+            state = session.state.copy(
+                criminalOperations = operations,
+                justiceCases = justiceCases,
+                ledger = ledger,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline +
+                "Crime: ${operation.name} became active with heat ${updatedOperation.heat}.",
         )
     }
 }
