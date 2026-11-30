@@ -136,6 +136,7 @@ Routine commits, pushes, merges and production publication are authorized only w
 - Never reset, clean or checkout away unrelated work.
 - Never delete branches, tags or unrelated directories.
 - Never change repository security or branch protections without separate authorization.
+- Never bypass configured Git hooks. Diagnose and resolve a hook failure normally rather than disabling hook execution.
 - Never conceal failing tests or manufacture green validation.
 - Production publication requires a full validation pass for the exact release commit and documented release acceptance.
 - A debug APK is not a production release.

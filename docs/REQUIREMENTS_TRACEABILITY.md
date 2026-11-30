@@ -90,7 +90,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 046 | Functional basic education, careers and finances in the first playable release | M3 | In progress |
 | 047 | Multiple independent relationship dimensions, including affection, trust, loyalty, attraction and resentment | M4 | Source, unit and integration verified for state and explicit mutation; gameplay effects remain incomplete |
 | 048 | Universal currency with realistic regional economic differences; name and detailed balancing remain open | M3 | Not started |
-| 049 | Major countries across every continent, curated real cities, regional influence and ongoing expansion | M2/M6 | In progress |
+| 049 | Major countries across every continent, curated real cities, regional influence and ongoing expansion | M2/M6 | Not started |
 | 050 | All specified major gameplay systems must be functional and integrated in the first playable release; staged development is allowed | M1-M8 | In progress; no major system is complete at full first-release depth |
 | 051 | Mortality and serious health events consider age, health, lifestyle, circumstances, medical care and unpredictable events | M7 | Source implemented for basic health/mortality state; probability and serious-event behavior remain incomplete |
 | 052 | Continue as a child after death with relevant family circumstances and realistic inheritance | M7 | Source implemented for successor-candidate state; death transition and inheritance remain incomplete |

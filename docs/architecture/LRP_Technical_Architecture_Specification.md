@@ -445,7 +445,7 @@ Tier frequencies, supported population size, storage budget and minimum device p
 
 Use one continuous primary GitHub Copilot Agent as the sequential development orchestrator; do not assume paid multi-agent or parallel-agent functionality. Before a substantial implementation task, it reads the Copilot instructions, master specification, relevant traceability rows, roadmap and project status. It works in coherent vertical slices and maintains milestone checkpoints, tests and documentation.
 
-The project owner's explicit authorization is required before application/gameplay implementation. Existing Copilot instructions require explicit permission before commits, pushes, merges, tags or releases; this architecture does not relax that rule. The master specification's ChatGPT advisory/design-review role remains distinct from the Copilot implementation role.
+The project owner has authorized continuous autonomous implementation and production publication under the safeguards in `.github/copilot-instructions.md`. Routine implementation, commits, pushes, merges, hosted validation, debugging, refactoring and documentation synchronization proceed autonomously. The master specification's ChatGPT advisory/design-review role remains distinct from the Copilot implementation role.
 
 For each authorized work slice, the primary agent should:
 
@@ -454,11 +454,11 @@ For each authorized work slice, the primary agent should:
 3. Implement owned domain behavior, coordinator integration, persistence and UI where relevant.
 4. Run relevant tests and static checks; investigate failures and preserve existing user work.
 5. Review save compatibility and update roadmap, traceability and status at milestone/checkpoint boundaries.
-6. Request human approval for gameplay-changing choices, destructive operations, Git publication and releases.
+6. Request human approval only for gameplay-changing choices, approved-architecture changes, destructive operations, repository-security changes, major infrastructure changes or production publication when release acceptance is not met.
 
 ### 13.2 GitHub Actions proposal
 
-No workflow currently exists. Once separately authorized, create two appropriately permissioned workflow classes:
+Historical workflow proposal: this document originally described workflows that did not yet exist. The repository now contains hosted validation and debug-APK workflows. Preserve their quick/full behavior and hosted-only build policy; do not replace or redesign them for ordinary documentation or architecture cleanup.
 
 | Workflow | Trigger and purpose | Required controls |
 |---|---|---|
