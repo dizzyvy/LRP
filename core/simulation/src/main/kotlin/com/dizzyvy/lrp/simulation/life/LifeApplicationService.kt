@@ -25,8 +25,6 @@ import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
 import com.dizzyvy.lrp.domain.relationships.RelationshipState
 import com.dizzyvy.lrp.domain.relationships.RelationshipValue
-import com.dizzyvy.lrp.domain.education.EducationState
-import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.education.QualificationId
 import com.dizzyvy.lrp.domain.career.JobId
 
