@@ -23,4 +23,35 @@ class EconomyModelsTest {
             LedgerPosting(AccountId("account-1"), MonetaryAmount(0))
         }
     }
+
+    @Test
+    fun ledgerTransactionRequiresDistinctAccountsAndBalancedPostings() {
+        val transaction = LedgerTransaction(
+            LedgerEntryId("ledger-1"),
+            listOf(
+                LedgerPosting(AccountId("debit"), MonetaryAmount(-100)),
+                LedgerPosting(AccountId("credit"), MonetaryAmount(100)),
+            ),
+        )
+
+        assertEquals(2, transaction.postings.size)
+        assertThrows(IllegalArgumentException::class.java) {
+            LedgerTransaction(
+                LedgerEntryId("ledger-2"),
+                listOf(
+                    LedgerPosting(AccountId("debit"), MonetaryAmount(-100)),
+                    LedgerPosting(AccountId("credit"), MonetaryAmount(50)),
+                ),
+            )
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            LedgerTransaction(
+                LedgerEntryId("ledger-3"),
+                listOf(
+                    LedgerPosting(AccountId("same"), MonetaryAmount(-100)),
+                    LedgerPosting(AccountId("same"), MonetaryAmount(100)),
+                ),
+            )
+        }
+    }
 }

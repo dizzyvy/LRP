@@ -25,3 +25,23 @@ data class LedgerPosting(
         require(amount.minorUnits != 0L) { "Ledger posting cannot have zero amount." }
     }
 }
+
+data class AccountBalance(
+    val accountId: AccountId,
+    val balanceMinorUnits: Long,
+)
+
+data class LedgerTransaction(
+    val entryId: LedgerEntryId,
+    val postings: List<LedgerPosting>,
+) {
+    init {
+        require(postings.size >= 2) { "A ledger transaction requires at least two postings." }
+        require(postings.map { it.accountId }.distinct().size >= 2) {
+            "A ledger transaction requires at least two distinct accounts."
+        }
+        require(postings.sumOf { it.amount.minorUnits } == 0L) {
+            "Ledger postings must balance to zero."
+        }
+    }
+}
