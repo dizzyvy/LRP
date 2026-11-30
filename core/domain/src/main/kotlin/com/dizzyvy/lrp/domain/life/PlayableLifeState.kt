@@ -8,6 +8,11 @@ import com.dizzyvy.lrp.domain.relationships.RelationshipState
 import com.dizzyvy.lrp.domain.economy.LedgerState
 import com.dizzyvy.lrp.domain.crime.CriminalOperation
 import com.dizzyvy.lrp.domain.crime.JusticeCase
+import com.dizzyvy.lrp.domain.health.HealthState
+import com.dizzyvy.lrp.domain.succession.SuccessionCandidate
+import com.dizzyvy.lrp.domain.survival.SurvivalExpedition
+import com.dizzyvy.lrp.domain.travel.RelocationPlan
+import com.dizzyvy.lrp.domain.travel.TravelPlan
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -26,6 +31,11 @@ data class PlayableLifeState(
     val ledger: LedgerState,
     val criminalOperations: List<CriminalOperation> = emptyList(),
     val justiceCases: List<JusticeCase> = emptyList(),
+    val health: HealthState? = null,
+    val travelPlans: List<TravelPlan> = emptyList(),
+    val relocations: List<RelocationPlan> = emptyList(),
+    val expeditions: List<SurvivalExpedition> = emptyList(),
+    val successionCandidates: List<SuccessionCandidate> = emptyList(),
 ) {
     init {
         require(character.lifeId == lifeId) { "Playable character belongs to a different life." }
@@ -46,6 +56,21 @@ data class PlayableLifeState(
         }
         justiceCases.forEach { case ->
             require(case.lifeId == lifeId) { "Justice case belongs to a different life." }
+        }
+        health?.let {
+            require(it.lifeId == lifeId) { "Health state belongs to a different life." }
+        }
+        travelPlans.forEach { plan ->
+            require(plan.lifeId == lifeId) { "Travel plan belongs to a different life." }
+        }
+        relocations.forEach { plan ->
+            require(plan.lifeId == lifeId) { "Relocation plan belongs to a different life." }
+        }
+        expeditions.forEach { expedition ->
+            require(expedition.lifeId == lifeId) { "Expedition belongs to a different life." }
+        }
+        successionCandidates.forEach { candidate ->
+            require(candidate.lifeId == lifeId) { "Succession candidate belongs to a different life." }
         }
     }
 }

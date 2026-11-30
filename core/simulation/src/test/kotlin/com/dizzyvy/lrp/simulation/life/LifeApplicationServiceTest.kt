@@ -17,6 +17,8 @@ import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.crime.CriminalOperationStatus
 import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
+import com.dizzyvy.lrp.domain.survival.ExpeditionType
+import com.dizzyvy.lrp.domain.succession.SuccessionStatus
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -164,5 +166,30 @@ class LifeApplicationServiceTest {
         assertEquals(65, committed.state.criminalOperations.single().heat)
         assertEquals(JusticeCaseStatus.UNDER_INVESTIGATION, committed.state.justiceCases.single().status)
         assertEquals(65, committed.state.justiceCases.single().evidence)
+    }
+
+    @Test
+    fun worldAndSuccessionActionsCreateIntegratedLifeState() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-world"),
+            GregorianDate(2025, 1, 1),
+        )
+        val travelled = service.planTravel(initial, "Sample destination")
+        val expedition = service.startExpedition(
+            travelled,
+            "Mountain route",
+            ExpeditionType.SHORT_CONTAINED,
+        )
+        val successor = service.selectSuccessor(
+            expedition,
+            FamilyMemberId("playable"),
+        )
+
+        assertEquals("Sample destination", successor.state.travelPlans.single().destination)
+        assertEquals(ExpeditionType.SHORT_CONTAINED, successor.state.expeditions.single().type)
+        assertEquals(SuccessionStatus.SELECTED, successor.state.successionCandidates.single().status)
+        assertEquals(70, successor.state.health?.health)
+        assertEquals(4, successor.state.revision.value)
     }
 }

@@ -40,6 +40,7 @@ import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
+import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -65,6 +66,7 @@ private enum class AppSection {
     FAMILY,
     FINANCES,
     CRIME,
+    WORLD,
 }
 
 @Composable
@@ -151,6 +153,7 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                 Button(onClick = { section = AppSection.FAMILY }) { Text("Family") }
                 Button(onClick = { section = AppSection.FINANCES }) { Text("Finances") }
                 Button(onClick = { section = AppSection.CRIME }) { Text("Crime") }
+                Button(onClick = { section = AppSection.WORLD }) { Text("World") }
             }
 
             when (section) {
@@ -302,6 +305,43 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                         Text("Commit Operation")
                                     }
                                 }
+                            }
+                        }
+                    }
+                }
+                AppSection.WORLD -> {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text("World and Life Continuity", style = MaterialTheme.typography.titleLarge)
+                            Text("Health: ${state.health?.health ?: 0}/100")
+                            Text("Mortality: ${state.health?.mortalityStatus ?: "UNKNOWN"}")
+                            Text("Travel plans: ${state.travelPlans.size}")
+                            Text("Expeditions: ${state.expeditions.size}")
+                            Text("Succession selections: ${state.successionCandidates.size}")
+                            Button(onClick = {
+                                session = service.planTravel(currentSession, "Sample destination")
+                            }) {
+                                Text("Plan Travel")
+                            }
+                            Button(onClick = {
+                                session = service.startExpedition(
+                                    currentSession,
+                                    "Mountain route",
+                                    ExpeditionType.SHORT_CONTAINED,
+                                )
+                            }) {
+                                Text("Plan Expedition")
+                            }
+                            Button(onClick = {
+                                val successor = state.family.members.firstOrNull()
+                                if (successor != null) {
+                                    session = service.selectSuccessor(currentSession, successor.memberId)
+                                }
+                            }) {
+                                Text("Select Successor")
                             }
                         }
                     }

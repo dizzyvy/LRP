@@ -21,3 +21,25 @@ enum class RelocationStatus {
     ESTABLISHED,
     CANCELLED,
 }
+
+data class TravelPlan(
+    val lifeId: com.dizzyvy.lrp.domain.identity.LifeId,
+    val travelId: TravelId,
+    val destination: String,
+    val status: TravelStatus,
+) {
+    init {
+        require(destination.isNotBlank()) { "Travel destination cannot be blank." }
+    }
+}
+
+data class RelocationPlan(
+    val lifeId: com.dizzyvy.lrp.domain.identity.LifeId,
+    val travelId: TravelId,
+    val destination: String,
+    val status: RelocationStatus,
+) {
+    init {
+        require(destination.isNotBlank()) { "Relocation destination cannot be blank." }
+    }
+}

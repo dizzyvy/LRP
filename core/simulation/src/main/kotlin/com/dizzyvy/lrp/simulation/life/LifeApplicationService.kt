@@ -39,6 +39,17 @@ import com.dizzyvy.lrp.domain.economy.LedgerEntryId
 import com.dizzyvy.lrp.domain.economy.LedgerPosting
 import com.dizzyvy.lrp.domain.economy.LedgerTransaction
 import com.dizzyvy.lrp.domain.economy.MonetaryAmount
+import com.dizzyvy.lrp.domain.health.HealthState
+import com.dizzyvy.lrp.domain.health.MortalityStatus
+import com.dizzyvy.lrp.domain.travel.TravelPlan
+import com.dizzyvy.lrp.domain.travel.TravelId
+import com.dizzyvy.lrp.domain.travel.TravelStatus
+import com.dizzyvy.lrp.domain.survival.SurvivalExpedition
+import com.dizzyvy.lrp.domain.survival.ExpeditionId
+import com.dizzyvy.lrp.domain.survival.ExpeditionType
+import com.dizzyvy.lrp.domain.survival.ExpeditionStatus
+import com.dizzyvy.lrp.domain.succession.SuccessionCandidate
+import com.dizzyvy.lrp.domain.succession.SuccessionStatus
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -89,6 +100,12 @@ class LifeApplicationService {
                     AccountId("cash") to AccountBalance(AccountId("cash"), 100000),
                     AccountId("crime-funds") to AccountBalance(AccountId("crime-funds"), 0),
                 ),
+            ),
+            health = HealthState(
+                lifeId = lifeId,
+                health = 70,
+                mortalityStatus = MortalityStatus.ALIVE,
+                conditions = emptyList(),
             ),
         )
         return LifeApplicationSession(
@@ -273,6 +290,72 @@ class LifeApplicationService {
             ),
             timeline = session.timeline +
                 "Crime: ${operation.name} became active with heat ${updatedOperation.heat}.",
+        )
+    }
+
+    fun planTravel(
+        session: LifeApplicationSession,
+        destination: String,
+    ): LifeApplicationSession {
+        require(destination.isNotBlank()) { "Travel destination cannot be blank." }
+        val plan = TravelPlan(
+            lifeId = session.state.lifeId,
+            travelId = TravelId("${session.state.lifeId.value}-travel-${session.state.travelPlans.size + 1}"),
+            destination = destination,
+            status = TravelStatus.PLANNED,
+        )
+        return session.copy(
+            state = session.state.copy(
+                travelPlans = session.state.travelPlans + plan,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline + "Travel: planned a trip to $destination.",
+        )
+    }
+
+    fun startExpedition(
+        session: LifeApplicationSession,
+        name: String,
+        type: ExpeditionType,
+    ): LifeApplicationSession {
+        require(name.isNotBlank()) { "Expedition name cannot be blank." }
+        val expedition = SurvivalExpedition(
+            lifeId = session.state.lifeId,
+            expeditionId = ExpeditionId("${session.state.lifeId.value}-expedition-${session.state.expeditions.size + 1}"),
+            name = name,
+            type = type,
+            status = ExpeditionStatus.PLANNING,
+            supplies = 100,
+        )
+        return session.copy(
+            state = session.state.copy(
+                expeditions = session.state.expeditions + expedition,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline + "Survival: $name expedition entered planning.",
+        )
+    }
+
+    fun selectSuccessor(
+        session: LifeApplicationSession,
+        memberId: FamilyMemberId,
+    ): LifeApplicationSession {
+        require(session.state.family.members.any { it.memberId == memberId }) {
+            "Successor must be a member of this life."
+        }
+        val candidate = SuccessionCandidate(
+            lifeId = session.state.lifeId,
+            memberId = memberId,
+            status = SuccessionStatus.SELECTED,
+        )
+        val candidates = session.state.successionCandidates
+            .filterNot { it.memberId == memberId } + candidate
+        return session.copy(
+            state = session.state.copy(
+                successionCandidates = candidates,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline + "Succession: a family member was selected as successor.",
         )
     }
 }

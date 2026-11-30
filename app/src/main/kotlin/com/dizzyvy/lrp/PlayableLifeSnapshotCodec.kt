@@ -39,6 +39,21 @@ import com.dizzyvy.lrp.domain.crime.CriminalOrganizationId
 import com.dizzyvy.lrp.domain.crime.JusticeCase
 import com.dizzyvy.lrp.domain.crime.JusticeCaseId
 import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
+import com.dizzyvy.lrp.domain.health.HealthCondition
+import com.dizzyvy.lrp.domain.health.HealthConditionId
+import com.dizzyvy.lrp.domain.health.HealthState
+import com.dizzyvy.lrp.domain.health.MortalityStatus
+import com.dizzyvy.lrp.domain.travel.TravelPlan
+import com.dizzyvy.lrp.domain.travel.TravelId
+import com.dizzyvy.lrp.domain.travel.TravelStatus
+import com.dizzyvy.lrp.domain.travel.RelocationPlan
+import com.dizzyvy.lrp.domain.travel.RelocationStatus
+import com.dizzyvy.lrp.domain.survival.SurvivalExpedition
+import com.dizzyvy.lrp.domain.survival.ExpeditionId
+import com.dizzyvy.lrp.domain.survival.ExpeditionType
+import com.dizzyvy.lrp.domain.survival.ExpeditionStatus
+import com.dizzyvy.lrp.domain.succession.SuccessionCandidate
+import com.dizzyvy.lrp.domain.succession.SuccessionStatus
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -46,7 +61,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 
 object PlayableLifeSnapshotCodec {
-    const val SNAPSHOT_SCHEMA_VERSION = 2
+    const val SNAPSHOT_SCHEMA_VERSION = 3
     const val RULESET_VERSION = "lrp-rules-v1"
     const val CONTENT_SET_VERSION = "lrp-content-v0"
     private const val MAGIC = 0x4C525048
@@ -143,6 +158,43 @@ object PlayableLifeSnapshotCodec {
                 case.operationId?.let { data.writeUTF(it.value) }
                 data.writeUTF(case.status.name)
                 data.writeInt(case.evidence)
+            }
+            data.writeBoolean(session.state.health != null)
+            session.state.health?.let { health ->
+                data.writeInt(health.health)
+                data.writeUTF(health.mortalityStatus.name)
+                data.writeInt(health.conditions.size)
+                health.conditions.forEach { condition ->
+                    data.writeUTF(condition.conditionId.value)
+                    data.writeUTF(condition.name)
+                    data.writeInt(condition.severity)
+                    data.writeBoolean(condition.active)
+                }
+            }
+            data.writeInt(session.state.travelPlans.size)
+            session.state.travelPlans.forEach { plan ->
+                data.writeUTF(plan.travelId.value)
+                data.writeUTF(plan.destination)
+                data.writeUTF(plan.status.name)
+            }
+            data.writeInt(session.state.relocations.size)
+            session.state.relocations.forEach { plan ->
+                data.writeUTF(plan.travelId.value)
+                data.writeUTF(plan.destination)
+                data.writeUTF(plan.status.name)
+            }
+            data.writeInt(session.state.expeditions.size)
+            session.state.expeditions.forEach { expedition ->
+                data.writeUTF(expedition.expeditionId.value)
+                data.writeUTF(expedition.name)
+                data.writeUTF(expedition.type.name)
+                data.writeUTF(expedition.status.name)
+                data.writeInt(expedition.supplies)
+            }
+            data.writeInt(session.state.successionCandidates.size)
+            session.state.successionCandidates.forEach { candidate ->
+                data.writeUTF(candidate.memberId.value)
+                data.writeUTF(candidate.status.name)
             }
             data.writeInt(session.timeline.size)
             session.timeline.forEach(data::writeUTF)
@@ -317,6 +369,85 @@ object PlayableLifeSnapshotCodec {
             } else {
                 emptyList()
             }
+            val health = if (payloadSchemaVersion >= 3) {
+                if (it.readBoolean()) {
+                    val healthValue = it.readInt()
+                    val mortalityStatus = MortalityStatus.valueOf(it.readUTF())
+                    val conditionCount = it.readInt()
+                    require(conditionCount >= 0) { "Snapshot health condition count cannot be negative." }
+                    val conditions = (0 until conditionCount).map { _ ->
+                        HealthCondition(
+                            lifeId = lifeId,
+                            conditionId = HealthConditionId(it.readUTF()),
+                            name = it.readUTF(),
+                            severity = it.readInt(),
+                            active = it.readBoolean(),
+                        )
+                    }
+                    HealthState(lifeId, healthValue, mortalityStatus, conditions)
+                } else {
+                    null
+                }
+            } else {
+                null
+            }
+            val travelPlans = if (payloadSchemaVersion >= 3) {
+                val count = it.readInt()
+                require(count >= 0) { "Snapshot travel plan count cannot be negative." }
+                (0 until count).map { _ ->
+                    TravelPlan(
+                        lifeId,
+                        TravelId(it.readUTF()),
+                        it.readUTF(),
+                        TravelStatus.valueOf(it.readUTF()),
+                    )
+                }
+            } else {
+                emptyList()
+            }
+            val relocations = if (payloadSchemaVersion >= 3) {
+                val count = it.readInt()
+                require(count >= 0) { "Snapshot relocation plan count cannot be negative." }
+                (0 until count).map { _ ->
+                    RelocationPlan(
+                        lifeId,
+                        TravelId(it.readUTF()),
+                        it.readUTF(),
+                        RelocationStatus.valueOf(it.readUTF()),
+                    )
+                }
+            } else {
+                emptyList()
+            }
+            val expeditions = if (payloadSchemaVersion >= 3) {
+                val count = it.readInt()
+                require(count >= 0) { "Snapshot expedition count cannot be negative." }
+                (0 until count).map { _ ->
+                    SurvivalExpedition(
+                        lifeId,
+                        ExpeditionId(it.readUTF()),
+                        it.readUTF(),
+                        ExpeditionType.valueOf(it.readUTF()),
+                        ExpeditionStatus.valueOf(it.readUTF()),
+                        it.readInt(),
+                    )
+                }
+            } else {
+                emptyList()
+            }
+            val successionCandidates = if (payloadSchemaVersion >= 3) {
+                val count = it.readInt()
+                require(count >= 0) { "Snapshot succession candidate count cannot be negative." }
+                (0 until count).map { _ ->
+                    SuccessionCandidate(
+                        lifeId,
+                        FamilyMemberId(it.readUTF()),
+                        SuccessionStatus.valueOf(it.readUTF()),
+                    )
+                }
+            } else {
+                emptyList()
+            }
             val timelineSize = it.readInt()
             require(timelineSize >= 0) { "Snapshot timeline size cannot be negative." }
             val timeline = (0 until timelineSize).map { _ -> it.readUTF() }
@@ -333,6 +464,11 @@ object PlayableLifeSnapshotCodec {
                 ledger = ledger,
                 criminalOperations = criminalOperations,
                 justiceCases = justiceCases,
+                health = health,
+                travelPlans = travelPlans,
+                relocations = relocations,
+                expeditions = expeditions,
+                successionCandidates = successionCandidates,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
             return LifeApplicationSession(state, currentDate, timeline)
