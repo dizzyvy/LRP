@@ -130,7 +130,7 @@ Exit criteria: relationships evolve across time and affect events, choices and o
 
 Goal: deliver functional first-release criminal gameplay integrated with the world and economy.
 
-Current foundation status: criminal organization and justice case identifiers are present; activities, networks, operations and legal behavior remain outstanding.
+Current foundation status: criminal organization and justice case identifiers are present. Criminal activities, operation planning, heat/evidence state, justice case creation and criminal-proceeds ledger posting are now integrated and snapshot-persisted. Gangs, territories, suppliers/customers, fuller investigations and prison outcomes remain outstanding.
 
 Includes:
 
