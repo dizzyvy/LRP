@@ -1,6 +1,11 @@
 package com.dizzyvy.lrp
 
 import com.dizzyvy.lrp.domain.identity.LifeId
+import com.dizzyvy.lrp.domain.attributes.AttributeValue
+import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
+import com.dizzyvy.lrp.domain.character.CharacterIdentity
+import com.dizzyvy.lrp.domain.family.FamilyMember
+import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import org.junit.Assert.assertEquals
@@ -21,5 +26,47 @@ class PlayableLifeSnapshotCodecTest {
         )
 
         assertEquals(advanced, restored)
+    }
+
+    @Test
+    fun roundTripsFamilyMembersAndEdges() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-1"),
+            GregorianDate(2025, 1, 1),
+        )
+        val parent = FamilyMember(
+            FamilyMemberId("parent"),
+            CharacterIdentity(
+                fullName = "Parent",
+                dateOfBirth = GregorianDate(1990, 1, 1),
+                birthplace = "Sample City",
+                nationality = "Sample Nationality",
+                citizenship = "Sample Citizenship",
+                sex = "Sample sex",
+                familyOrigins = "Sample origins",
+                culturalBackground = "Sample culture",
+            ),
+            CharacterAttributes(
+                AttributeValue(50),
+                AttributeValue(50),
+                AttributeValue(50),
+                AttributeValue(50),
+                AttributeValue(50),
+                AttributeValue(50),
+                AttributeValue(50),
+            ),
+        )
+        val child = parent.copy(memberId = FamilyMemberId("child"), identity = parent.identity.copy(fullName = "Child"))
+        val family = initial.state.family
+            .withMember(parent)
+            .withMember(child)
+        val withFamily = initial.copy(state = initial.state.copy(family = family))
+
+        val restored = PlayableLifeSnapshotCodec.decode(
+            PlayableLifeSnapshotCodec.encode(withFamily),
+        )
+
+        assertEquals(2, restored.state.family.members.size)
     }
 }

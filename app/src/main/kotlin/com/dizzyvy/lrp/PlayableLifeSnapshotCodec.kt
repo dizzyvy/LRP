@@ -13,6 +13,9 @@ import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.domain.education.QualificationId
 import com.dizzyvy.lrp.domain.family.FamilyGraph
+import com.dizzyvy.lrp.domain.family.FamilyEdge
+import com.dizzyvy.lrp.domain.family.FamilyEdgeKind
+import com.dizzyvy.lrp.domain.family.FamilyMember
 import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.life.PlayableLifeState
@@ -67,6 +70,31 @@ object PlayableLifeSnapshotCodec {
             data.writeUTF(session.state.employment.status.name)
             data.writeBoolean(session.state.employment.jobId != null)
             session.state.employment.jobId?.let { data.writeUTF(it.value) }
+            data.writeInt(session.state.family.members.size)
+            session.state.family.members.forEach { member ->
+                data.writeUTF(member.memberId.value)
+                data.writeUTF(member.identity.fullName)
+                writeDate(data, member.identity.dateOfBirth)
+                data.writeUTF(member.identity.birthplace)
+                data.writeUTF(member.identity.nationality)
+                data.writeUTF(member.identity.citizenship)
+                data.writeUTF(member.identity.sex)
+                data.writeUTF(member.identity.familyOrigins)
+                data.writeUTF(member.identity.culturalBackground)
+                data.writeInt(member.attributes.health.value)
+                data.writeInt(member.attributes.fitness.value)
+                data.writeInt(member.attributes.appearance.value)
+                data.writeInt(member.attributes.intelligence.value)
+                data.writeInt(member.attributes.happiness.value)
+                data.writeInt(member.attributes.charisma.value)
+                data.writeInt(member.attributes.reputation.value)
+            }
+            data.writeInt(session.state.family.edges.size)
+            session.state.family.edges.forEach { edge ->
+                data.writeUTF(edge.fromMemberId.value)
+                data.writeUTF(edge.toMemberId.value)
+                data.writeUTF(edge.kind.name)
+            }
             data.writeInt(session.state.relationships.size)
             session.state.relationships.forEach { relationship ->
                 data.writeUTF(relationship.actorId.value)
@@ -146,6 +174,41 @@ object PlayableLifeSnapshotCodec {
                 null
             }
             val employment = EmploymentState(employmentJob, employmentStatus)
+            val familyMemberCount = it.readInt()
+            require(familyMemberCount >= 0) { "Snapshot family member count cannot be negative." }
+            val familyMembers = (0 until familyMemberCount).map { _ ->
+                val memberId = FamilyMemberId(it.readUTF())
+                val memberIdentity = CharacterIdentity(
+                    fullName = it.readUTF(),
+                    dateOfBirth = readDate(it),
+                    birthplace = it.readUTF(),
+                    nationality = it.readUTF(),
+                    citizenship = it.readUTF(),
+                    sex = it.readUTF(),
+                    familyOrigins = it.readUTF(),
+                    culturalBackground = it.readUTF(),
+                )
+                val memberAttributes = CharacterAttributes(
+                    health = AttributeValue(it.readInt()),
+                    fitness = AttributeValue(it.readInt()),
+                    appearance = AttributeValue(it.readInt()),
+                    intelligence = AttributeValue(it.readInt()),
+                    happiness = AttributeValue(it.readInt()),
+                    charisma = AttributeValue(it.readInt()),
+                    reputation = AttributeValue(it.readInt()),
+                )
+                FamilyMember(memberId, memberIdentity, memberAttributes)
+            }
+            val familyEdgeCount = it.readInt()
+            require(familyEdgeCount >= 0) { "Snapshot family edge count cannot be negative." }
+            val familyEdges = (0 until familyEdgeCount).map { _ ->
+                FamilyEdge(
+                    FamilyMemberId(it.readUTF()),
+                    FamilyMemberId(it.readUTF()),
+                    FamilyEdgeKind.valueOf(it.readUTF()),
+                )
+            }
+            val family = FamilyGraph(lifeId, familyMembers, familyEdges)
             val relationshipCount = it.readInt()
             require(relationshipCount >= 0) { "Snapshot relationship count cannot be negative." }
             val relationships = (0 until relationshipCount).map { _ ->
@@ -167,7 +230,7 @@ object PlayableLifeSnapshotCodec {
             val state = PlayableLifeState(
                 lifeId = lifeId,
                 character = PlayableCharacter(lifeId, identity, attributes),
-                family = FamilyGraph(lifeId, emptyList(), emptyList()),
+                family = family,
                 location = LocationReference(countryId, cityId),
                 socioeconomicBackground = background,
                 revision = revision,
