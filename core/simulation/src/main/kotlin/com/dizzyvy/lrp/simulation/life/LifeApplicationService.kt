@@ -25,6 +25,10 @@ import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
 import com.dizzyvy.lrp.domain.relationships.RelationshipState
 import com.dizzyvy.lrp.domain.relationships.RelationshipValue
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.education.QualificationId
+import com.dizzyvy.lrp.domain.career.JobId
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -114,6 +118,28 @@ class LifeApplicationService {
                 "Age ${nextAge.years}: A new year of life began.",
         )
     }
+
+    fun updateEducation(
+        session: LifeApplicationSession,
+        education: EducationState,
+    ): LifeApplicationSession =
+        session.copy(
+            state = session.state.copy(
+                education = education,
+                revision = session.state.revision.next(),
+            ),
+        )
+
+    fun updateEmployment(
+        session: LifeApplicationSession,
+        employment: EmploymentState,
+    ): LifeApplicationSession =
+        session.copy(
+            state = session.state.copy(
+                employment = employment,
+                revision = session.state.revision.next(),
+            ),
+        )
 
     fun updateRelationshipDimension(
         session: LifeApplicationSession,

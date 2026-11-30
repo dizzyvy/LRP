@@ -7,6 +7,12 @@ import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
 import com.dizzyvy.lrp.domain.relationships.RelationshipValue
 import com.dizzyvy.lrp.domain.identity.FamilyMemberId
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.career.EmploymentStatus
+import com.dizzyvy.lrp.domain.career.JobId
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.education.EducationStatus
+import com.dizzyvy.lrp.domain.education.QualificationId
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -77,5 +83,29 @@ class LifeApplicationServiceTest {
         assertEquals(60, relationship.dimension(RelationshipDimension.AFFECTION)?.value)
         assertEquals(70, relationship.dimension(RelationshipDimension.TRUST)?.value)
         assertEquals(3, trust.state.revision.value)
+    }
+
+    @Test
+    fun updatesEducationAndEmploymentAsTypedLifeState() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-1"),
+            GregorianDate(2025, 1, 1),
+        )
+        val educated = service.updateEducation(
+            initial,
+            EducationState(
+                QualificationId("qualification-1"),
+                EducationStatus.COMPLETED,
+            ),
+        )
+        val employed = service.updateEmployment(
+            educated,
+            EmploymentState(JobId("job-1"), EmploymentStatus.EMPLOYED),
+        )
+
+        assertEquals(QualificationId("qualification-1"), employed.state.education.qualificationId)
+        assertEquals(JobId("job-1"), employed.state.employment.jobId)
+        assertEquals(3, employed.state.revision.value)
     }
 }
