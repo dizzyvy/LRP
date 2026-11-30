@@ -21,6 +21,10 @@ import com.dizzyvy.lrp.simulation.family.HouseholdGenerator
 import com.dizzyvy.lrp.domain.economy.AccountBalance
 import com.dizzyvy.lrp.domain.economy.AccountId
 import com.dizzyvy.lrp.domain.economy.LedgerState
+import com.dizzyvy.lrp.domain.identity.FamilyMemberId
+import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
+import com.dizzyvy.lrp.domain.relationships.RelationshipState
+import com.dizzyvy.lrp.domain.relationships.RelationshipValue
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -108,6 +112,37 @@ class LifeApplicationService {
             currentDate = nextDate,
             timeline = session.timeline +
                 "Age ${nextAge.years}: A new year of life began.",
+        )
+    }
+
+    fun updateRelationshipDimension(
+        session: LifeApplicationSession,
+        actorId: FamilyMemberId,
+        targetId: FamilyMemberId,
+        dimension: RelationshipDimension,
+        value: RelationshipValue,
+    ): LifeApplicationSession {
+        val existing = session.state.relationships.find {
+            it.actorId == actorId && it.targetId == targetId
+        }
+        val relationship = if (existing == null) {
+            RelationshipState(
+                lifeId = session.state.lifeId,
+                actorId = actorId,
+                targetId = targetId,
+                values = mapOf(dimension to value),
+            )
+        } else {
+            existing.withDimension(dimension, value)
+        }
+        val relationships = session.state.relationships
+            .filterNot { it.actorId == actorId && it.targetId == targetId } +
+            relationship
+        return session.copy(
+            state = session.state.copy(
+                relationships = relationships,
+                revision = session.state.revision.next(),
+            ),
         )
     }
 }
