@@ -34,6 +34,7 @@ class PlayableLifeStateTest {
             revision = SimulationRevision(1),
             education = EducationState(null, EducationStatus.NOT_ATTENDING),
             employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
+            relationships = emptyList(),
         )
 
         assertEquals(lifeId, state.lifeId)
@@ -57,6 +58,7 @@ class PlayableLifeStateTest {
                 revision = SimulationRevision(1),
                 education = EducationState(null, EducationStatus.NOT_ATTENDING),
                 employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
+                relationships = emptyList(),
             )
         }
         assertThrows(IllegalArgumentException::class.java) {
@@ -69,6 +71,7 @@ class PlayableLifeStateTest {
                 revision = SimulationRevision(1),
                 education = EducationState(null, EducationStatus.NOT_ATTENDING),
                 employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
+                relationships = emptyList(),
             )
         }
     }

@@ -4,6 +4,7 @@ import com.dizzyvy.lrp.domain.character.PlayableCharacter
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.relationships.RelationshipState
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -18,9 +19,21 @@ data class PlayableLifeState(
     val revision: SimulationRevision,
     val education: EducationState,
     val employment: EmploymentState,
+    val relationships: List<RelationshipState>,
 ) {
     init {
         require(character.lifeId == lifeId) { "Playable character belongs to a different life." }
         require(family.lifeId == lifeId) { "Family graph belongs to a different life." }
+        relationships.forEach { relationship ->
+            require(relationship.lifeId == lifeId) {
+                "Relationship belongs to a different life."
+            }
+            require(
+                relationship.actorId in family.members.map { it.memberId } &&
+                    relationship.targetId in family.members.map { it.memberId },
+            ) {
+                "Relationship must reference family members in this life."
+            }
+        }
     }
 }

@@ -13,8 +13,12 @@ import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.domain.education.QualificationId
 import com.dizzyvy.lrp.domain.family.FamilyGraph
+import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.life.PlayableLifeState
+import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
+import com.dizzyvy.lrp.domain.relationships.RelationshipState
+import com.dizzyvy.lrp.domain.relationships.RelationshipValue
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
 import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.domain.world.CityId
@@ -63,6 +67,16 @@ object PlayableLifeSnapshotCodec {
             data.writeUTF(session.state.employment.status.name)
             data.writeBoolean(session.state.employment.jobId != null)
             session.state.employment.jobId?.let { data.writeUTF(it.value) }
+            data.writeInt(session.state.relationships.size)
+            session.state.relationships.forEach { relationship ->
+                data.writeUTF(relationship.actorId.value)
+                data.writeUTF(relationship.targetId.value)
+                data.writeInt(relationship.values.size)
+                relationship.values.forEach { (dimension, value) ->
+                    data.writeUTF(dimension.name)
+                    data.writeInt(value.value)
+                }
+            }
             data.writeUTF(session.state.location.countryId.value)
             data.writeBoolean(session.state.location.cityId != null)
             session.state.location.cityId?.let { data.writeUTF(it.value) }
@@ -132,6 +146,19 @@ object PlayableLifeSnapshotCodec {
                 null
             }
             val employment = EmploymentState(employmentJob, employmentStatus)
+            val relationshipCount = it.readInt()
+            require(relationshipCount >= 0) { "Snapshot relationship count cannot be negative." }
+            val relationships = (0 until relationshipCount).map { _ ->
+                val actorId = FamilyMemberId(it.readUTF())
+                val targetId = FamilyMemberId(it.readUTF())
+                val dimensionCount = it.readInt()
+                require(dimensionCount >= 0) { "Snapshot relationship value count cannot be negative." }
+                val values = (0 until dimensionCount).associate { _ ->
+                    RelationshipDimension.valueOf(it.readUTF()) to
+                        RelationshipValue(it.readInt())
+                }
+                RelationshipState(lifeId, actorId, targetId, values)
+            }
             val countryId = CountryId(it.readUTF())
             val cityId = if (it.readBoolean()) CityId(it.readUTF()) else null
             val timelineSize = it.readInt()
@@ -146,6 +173,7 @@ object PlayableLifeSnapshotCodec {
                 revision = revision,
                 education = education,
                 employment = employment,
+                relationships = relationships,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
             return LifeApplicationSession(state, currentDate, timeline)
