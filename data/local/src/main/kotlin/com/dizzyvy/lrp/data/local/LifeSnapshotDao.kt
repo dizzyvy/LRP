@@ -7,6 +7,9 @@ import androidx.room.Query
 
 @Dao
 interface LifeSnapshotDao {
+    @Query("SELECT life_id FROM life_snapshots")
+    suspend fun lifeIds(): List<String>
+
     @Query("SELECT * FROM life_snapshots WHERE life_id = :lifeId")
     suspend fun findByLifeId(lifeId: String): LifeSnapshotEntity?
 

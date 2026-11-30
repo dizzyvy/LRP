@@ -8,6 +8,9 @@ import com.dizzyvy.lrp.domain.simulation.SimulationRevision
 class RoomLifeSnapshotStore(
     private val dao: LifeSnapshotDao,
 ) : LifeSnapshotStore {
+    override suspend fun lifeIds(): List<LifeId> =
+        dao.lifeIds().map(::LifeId)
+
     override suspend fun load(lifeId: LifeId): LifeSnapshot? =
         dao.findByLifeId(lifeId.value)?.let { entity ->
             LifeSnapshot(

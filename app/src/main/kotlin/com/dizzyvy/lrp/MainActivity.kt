@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -38,6 +39,7 @@ import com.dizzyvy.lrp.data.local.RoomLifeSnapshotStore
 import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import kotlinx.coroutines.launch
+import java.util.UUID
 
 class MainActivity : ComponentActivity() {
     private val database by lazy {
@@ -67,11 +69,20 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
     var currentDate by remember { mutableStateOf(GregorianDate(2025, 1, 1)) }
     var section by remember { mutableStateOf(AppSection.DASHBOARD) }
     var saveStatus by remember { mutableStateOf("") }
+    var activeLifeId by remember { mutableStateOf(LifeId("life-1")) }
+    var savedLifeIds by remember { mutableStateOf<List<LifeId>>(emptyList()) }
     val service = remember { LifeApplicationService() }
     val coroutineScope = rememberCoroutineScope()
 
+    LaunchedEffect(snapshotStore) {
+        snapshotStore?.let { store ->
+            savedLifeIds = store.lifeIds()
+        }
+    }
+
     fun startLife() {
-        session = service.createSeedLife(LifeId("life-1"), currentDate)
+        activeLifeId = LifeId(UUID.randomUUID().toString())
+        session = service.createSeedLife(activeLifeId, currentDate)
         saveStatus = ""
     }
 
@@ -94,6 +105,25 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                     Text("Start a playable life from birth with a seed character and household.")
                     Button(onClick = ::startLife) {
                         Text("Start Life")
+                    }
+                    if (savedLifeIds.isNotEmpty()) {
+                        Text("Saved lives: ${savedLifeIds.size}")
+                        savedLifeIds.forEach { savedLifeId ->
+                            Button(onClick = {
+                                activeLifeId = savedLifeId
+                                coroutineScope.launch {
+                                    val snapshot = snapshotStore?.load(savedLifeId)
+                                    if (snapshot != null) {
+                                        val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
+                                        session = loaded
+                                        currentDate = loaded.currentDate
+                                        saveStatus = "Load: completed"
+                                    }
+                                }
+                            }) {
+                                Text("Load ${savedLifeId.value}")
+                            }
+                        }
                     }
                 }
             }
@@ -149,12 +179,13 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                     Button(onClick = {
                                         coroutineScope.launch {
                                             snapshotStore.save(PlayableLifeSnapshotCodec.encode(currentSession))
+                                            savedLifeIds = snapshotStore.lifeIds()
                                             saveStatus = "Save: completed"
                                         }
                                     }) { Text("Save Life") }
                                     Button(onClick = {
                                         coroutineScope.launch {
-                                            val snapshot = snapshotStore.load(LifeId("life-1"))
+                                            val snapshot = snapshotStore.load(activeLifeId)
                                             if (snapshot == null) {
                                                 saveStatus = "Load: no saved life"
                                             } else {

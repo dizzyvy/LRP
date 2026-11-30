@@ -40,6 +40,8 @@ data class LifeSnapshot(
 }
 
 interface LifeSnapshotStore {
+    suspend fun lifeIds(): List<LifeId>
+
     suspend fun load(lifeId: LifeId): LifeSnapshot?
 
     suspend fun save(snapshot: LifeSnapshot)
