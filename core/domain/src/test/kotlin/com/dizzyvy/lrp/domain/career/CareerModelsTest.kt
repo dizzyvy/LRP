@@ -17,4 +17,16 @@ class CareerModelsTest {
             JobId("")
         }
     }
+
+    @Test
+    fun jobExistsOnlyForActiveEmploymentStates() {
+        assertEquals(null, EmploymentState(null, EmploymentStatus.NOT_EMPLOYED).jobId)
+        assertEquals(
+            JobId("job-1"),
+            EmploymentState(JobId("job-1"), EmploymentStatus.EMPLOYED).jobId,
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            EmploymentState(JobId("job-1"), EmploymentStatus.UNEMPLOYED)
+        }
+    }
 }

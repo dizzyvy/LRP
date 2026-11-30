@@ -13,3 +13,14 @@ enum class EducationStatus {
     COMPLETED,
     INTERRUPTED,
 }
+
+data class EducationState(
+    val qualificationId: QualificationId?,
+    val status: EducationStatus,
+) {
+    init {
+        require((status == EducationStatus.COMPLETED) == (qualificationId != null)) {
+            "Only completed education has a qualification."
+        }
+    }
+}

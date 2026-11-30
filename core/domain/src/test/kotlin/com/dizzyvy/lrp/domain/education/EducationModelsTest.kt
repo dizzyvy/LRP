@@ -17,4 +17,22 @@ class EducationModelsTest {
             QualificationId(" ")
         }
     }
+
+    @Test
+    fun qualificationExistsOnlyForCompletedEducation() {
+        assertEquals(
+            null,
+            EducationState(null, EducationStatus.NOT_ATTENDING).qualificationId,
+        )
+        assertEquals(
+            QualificationId("qualification-1"),
+            EducationState(
+                QualificationId("qualification-1"),
+                EducationStatus.COMPLETED,
+            ).qualificationId,
+        )
+        assertThrows(IllegalArgumentException::class.java) {
+            EducationState(QualificationId("qualification-1"), EducationStatus.ATTENDING)
+        }
+    }
 }

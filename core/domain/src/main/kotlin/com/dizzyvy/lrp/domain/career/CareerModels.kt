@@ -14,3 +14,14 @@ enum class EmploymentStatus {
     ON_LEAVE,
     RETIRED,
 }
+
+data class EmploymentState(
+    val jobId: JobId?,
+    val status: EmploymentStatus,
+) {
+    init {
+        require((status == EmploymentStatus.EMPLOYED || status == EmploymentStatus.ON_LEAVE) == (jobId != null)) {
+            "A job is retained only while employed or on leave."
+        }
+    }
+}
