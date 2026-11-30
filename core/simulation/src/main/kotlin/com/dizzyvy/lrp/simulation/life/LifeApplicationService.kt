@@ -60,6 +60,8 @@ import com.dizzyvy.lrp.contracts.life.AdvanceLifePayload
 import com.dizzyvy.lrp.contracts.simulation.CommandDisposition
 import com.dizzyvy.lrp.contracts.simulation.SystemCommandHandler
 import com.dizzyvy.lrp.domain.identity.CommandId
+import com.dizzyvy.lrp.contracts.relationships.UpdateRelationshipPayload
+import com.dizzyvy.lrp.contracts.relationships.UpdateRelationshipOutcome
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -70,6 +72,8 @@ data class LifeApplicationSession(
 class LifeApplicationService(
     private val annualLifeHandler:
         SystemCommandHandler<PlayableLifeState, AdvanceLifePayload, AdvanceLifeOutcome>? = null,
+    private val relationshipHandler:
+        SystemCommandHandler<PlayableLifeState, UpdateRelationshipPayload, UpdateRelationshipOutcome>? = null,
 ) {
     fun createSeedLife(
         lifeId: LifeId,
@@ -220,6 +224,25 @@ class LifeApplicationService(
         dimension: RelationshipDimension,
         value: RelationshipValue,
     ): LifeApplicationSession {
+        if (relationshipHandler != null) {
+            val request = CommandRequest(
+                lifeId = session.state.lifeId,
+                commandId = CommandId(
+                    "relationship-${session.state.revision.value}-${actorId.value}-${targetId.value}-${dimension.name}",
+                ),
+                baseRevision = session.state.revision,
+                payload = UpdateRelationshipPayload(actorId, targetId, dimension, value),
+            )
+            val result = relationshipHandler.handle(
+                session.state,
+                session.state.revision,
+                request,
+            )
+            if (result.disposition != CommandDisposition.COMPLETED) {
+                throw IllegalArgumentException("Relationship update was rejected.")
+            }
+            return session.copy(state = result.nextState)
+        }
         val existing = session.state.relationships.find {
             it.actorId == actorId && it.targetId == targetId
         }

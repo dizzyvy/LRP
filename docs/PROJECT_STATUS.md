@@ -139,4 +139,5 @@ First-release inclusion and the new system requirements are confirmed. These ope
 - Character setup: new-life UI now exposes the seven confirmed socioeconomic categories and 1–2-parent/zero-plus-sibling household choices. `LifeApplicationService` passes these choices into the household generator and persists the resulting life state.
 - Save management: saved-life discovery now exposes independent load and delete actions. No save-slot limit or export format has been invented.
 - Relationship UI: the Family view now exposes directional five-dimension relationship records when present, including affection, trust, loyalty, attraction and resentment values.
+- Relationship architecture: explicit relationship dimension updates now delegate through a typed `:game:systems` `RelationshipHandler`. It validates life and family ownership and advances revision; no compatibility or formula policy has been invented.
 - Local Android builds, tests, lint, compilation, SDK, ADB, emulator and APK operations: none performed.

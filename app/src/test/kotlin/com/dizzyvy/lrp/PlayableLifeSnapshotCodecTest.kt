@@ -13,6 +13,9 @@ import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
+import com.dizzyvy.lrp.game.relationships.RelationshipHandler
+import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
+import com.dizzyvy.lrp.domain.relationships.RelationshipValue
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -155,5 +158,29 @@ class PlayableLifeSnapshotCodecTest {
         assertEquals(SocioeconomicBackground.WORKING_CLASS,
             restored.state.socioeconomicBackground)
         assertEquals(4, restored.state.family.members.size)
+    }
+
+    @Test
+    fun relationshipApplicationServiceUsesTheSystemHandler() {
+        val service = LifeApplicationService(
+            AnnualLifeHandler(),
+            RelationshipHandler(),
+        )
+        val initial = service.createSeedLife(
+            LifeId("life-handler-relationship"),
+            GregorianDate(2025, 1, 1),
+        )
+
+        val updated = service.updateRelationshipDimension(
+            initial,
+            FamilyMemberId("playable"),
+            FamilyMemberId("parent-1"),
+            RelationshipDimension.AFFECTION,
+            RelationshipValue(65),
+        )
+
+        assertEquals(65, updated.state.relationships.single()
+            .dimension(RelationshipDimension.AFFECTION)?.value)
+        assertEquals(2, updated.state.revision.value)
     }
 }

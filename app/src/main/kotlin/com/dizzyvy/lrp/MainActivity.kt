@@ -44,6 +44,7 @@ import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
+import com.dizzyvy.lrp.game.relationships.RelationshipHandler
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -85,7 +86,12 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
     }
     var parentCount by remember { mutableStateOf(2) }
     var siblingCount by remember { mutableStateOf(0) }
-    val service = remember { LifeApplicationService(AnnualLifeHandler()) }
+    val service = remember {
+        LifeApplicationService(
+            AnnualLifeHandler(),
+            RelationshipHandler(),
+        )
+    }
     val coroutineScope = rememberCoroutineScope()
 
     LaunchedEffect(snapshotStore) {

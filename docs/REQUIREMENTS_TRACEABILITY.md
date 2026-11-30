@@ -26,6 +26,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 - Character setup: new-life choices cover all seven socioeconomic categories and 1–2-parent household composition with zero or more siblings. Real name/region/cultural generation and unresolved distribution rules remain outstanding.
 - Save management: independent Room snapshot IDs can be loaded and deleted through the Compose shell. Configurable slots, autosave, export/restore and migration remain outstanding.
 - Relationship presentation: directional relationship records and independently named dimensions are visible in the Family screen. Interaction formulas, compatibility and relationship mutation UX remain outstanding.
+- Relationship architecture: explicit dimension updates use a typed game-system handler and life/family ownership validation. Compatibility formulas and relationship UX remain outstanding.
 - Gameplay requirements implementation traceability: started; Decisions 004, 031, 043 and 044 have partial domain foundations in progress, while all other gameplay requirements remain pending implementation and verification.
 - Full roadmap implementation: explicitly authorized by the project owner on 2026-11-29.
 
