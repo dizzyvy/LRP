@@ -18,6 +18,9 @@ import com.dizzyvy.lrp.domain.world.CountryId
 import com.dizzyvy.lrp.domain.world.LocationReference
 import com.dizzyvy.lrp.simulation.family.HouseholdGenerationRequest
 import com.dizzyvy.lrp.simulation.family.HouseholdGenerator
+import com.dizzyvy.lrp.domain.economy.AccountBalance
+import com.dizzyvy.lrp.domain.economy.AccountId
+import com.dizzyvy.lrp.domain.economy.LedgerState
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -63,6 +66,11 @@ class LifeApplicationService {
             education = EducationState(null, EducationStatus.NOT_ATTENDING),
             employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
             relationships = emptyList(),
+            ledger = LedgerState(
+                mapOf(
+                    AccountId("cash") to AccountBalance(AccountId("cash"), 100000),
+                ),
+            ),
         )
         return LifeApplicationSession(
             state = state,

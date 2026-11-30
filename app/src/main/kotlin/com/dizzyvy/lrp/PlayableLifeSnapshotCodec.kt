@@ -16,6 +16,9 @@ import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.family.FamilyEdge
 import com.dizzyvy.lrp.domain.family.FamilyEdgeKind
 import com.dizzyvy.lrp.domain.family.FamilyMember
+import com.dizzyvy.lrp.domain.economy.AccountBalance
+import com.dizzyvy.lrp.domain.economy.AccountId
+import com.dizzyvy.lrp.domain.economy.LedgerState
 import com.dizzyvy.lrp.domain.identity.FamilyMemberId
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.life.PlayableLifeState
@@ -104,6 +107,11 @@ object PlayableLifeSnapshotCodec {
                     data.writeUTF(dimension.name)
                     data.writeInt(value.value)
                 }
+            }
+            data.writeInt(session.state.ledger.balances.size)
+            session.state.ledger.balances.values.forEach { balance ->
+                data.writeUTF(balance.accountId.value)
+                data.writeLong(balance.balanceMinorUnits)
             }
             data.writeUTF(session.state.location.countryId.value)
             data.writeBoolean(session.state.location.cityId != null)
@@ -222,6 +230,14 @@ object PlayableLifeSnapshotCodec {
                 }
                 RelationshipState(lifeId, actorId, targetId, values)
             }
+            val accountCount = it.readInt()
+            require(accountCount >= 0) { "Snapshot ledger account count cannot be negative." }
+            val balances = (0 until accountCount).associate { _ ->
+                val accountId = AccountId(it.readUTF())
+                val balance = AccountBalance(accountId, it.readLong())
+                accountId to balance
+            }
+            val ledger = LedgerState(balances)
             val countryId = CountryId(it.readUTF())
             val cityId = if (it.readBoolean()) CityId(it.readUTF()) else null
             val timelineSize = it.readInt()
@@ -237,6 +253,7 @@ object PlayableLifeSnapshotCodec {
                 education = education,
                 employment = employment,
                 relationships = relationships,
+                ledger = ledger,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
             return LifeApplicationSession(state, currentDate, timeline)

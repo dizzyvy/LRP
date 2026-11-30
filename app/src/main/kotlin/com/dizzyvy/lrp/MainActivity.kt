@@ -61,6 +61,7 @@ private enum class AppSection {
     PROFILE,
     TIMELINE,
     FAMILY,
+    FINANCES,
 }
 
 @Composable
@@ -145,6 +146,7 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                 Button(onClick = { section = AppSection.PROFILE }) { Text("Profile") }
                 Button(onClick = { section = AppSection.TIMELINE }) { Text("Timeline") }
                 Button(onClick = { section = AppSection.FAMILY }) { Text("Family") }
+                Button(onClick = { section = AppSection.FINANCES }) { Text("Finances") }
             }
 
             when (section) {
@@ -240,6 +242,24 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                             }
                             if (state.family.members.isEmpty()) {
                                 Text("No household members are modeled yet.")
+                            }
+                        }
+                    }
+                }
+                AppSection.FINANCES -> {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text("Finances", style = MaterialTheme.typography.titleLarge)
+                            state.ledger.balances.values.forEach { balance ->
+                                val absolute = kotlin.math.abs(balance.balanceMinorUnits)
+                                val dollars = absolute / 100
+                                val cents = absolute % 100
+                                val sign = if (balance.balanceMinorUnits < 0) "-" else ""
+                                val display = "$sign\$${dollars}.${cents.toString().padStart(2, '0')}"
+                                Text("${balance.accountId.value}: $display")
                             }
                         }
                     }

@@ -9,6 +9,9 @@ import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.career.EmploymentStatus
 import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.education.EducationStatus
+import com.dizzyvy.lrp.domain.economy.AccountBalance
+import com.dizzyvy.lrp.domain.economy.AccountId
+import com.dizzyvy.lrp.domain.economy.LedgerState
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -35,6 +38,7 @@ class PlayableLifeStateTest {
             education = EducationState(null, EducationStatus.NOT_ATTENDING),
             employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
             relationships = emptyList(),
+            ledger = testLedger(),
         )
 
         assertEquals(lifeId, state.lifeId)
@@ -59,6 +63,7 @@ class PlayableLifeStateTest {
                 education = EducationState(null, EducationStatus.NOT_ATTENDING),
                 employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
                 relationships = emptyList(),
+                ledger = testLedger(),
             )
         }
         assertThrows(IllegalArgumentException::class.java) {
@@ -72,6 +77,7 @@ class PlayableLifeStateTest {
                 education = EducationState(null, EducationStatus.NOT_ATTENDING),
                 employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
                 relationships = emptyList(),
+                ledger = testLedger(),
             )
         }
     }
@@ -96,6 +102,12 @@ class PlayableLifeStateTest {
             happiness = AttributeValue(50),
             charisma = AttributeValue(50),
             reputation = AttributeValue(50),
+        ),
+    )
+
+    private fun testLedger() = LedgerState(
+        mapOf(
+            AccountId("cash") to AccountBalance(AccountId("cash"), 100000),
         ),
     )
 }
