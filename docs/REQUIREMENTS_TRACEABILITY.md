@@ -41,11 +41,11 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 012 | Basic career and employment progression | M3 | Not started |
 | 013 | Detailed interconnected economy | M3/M7 | Not started |
 | 014 | Extensive crime and underground economy | M5 | Not started |
-| 015 | Optional survival and expedition gameplay | M6 | Not started |
-| 016 | Travel and relocation | M6 | Not started |
+| 015 | Optional survival and expedition gameplay | M6 | In progress |
+| 016 | Travel and relocation | M6 | In progress |
 | 017 | Simple health and mortality foundation | M7 | Not started |
 | 018 | Playable succession through children | M7 | Not started |
-| 019 | Contextual circumstance/history events | M1/M7 | Not started |
+| 019 | Contextual circumstance/history events | M1/M7 | In progress |
 | 020 | Mature audience content | M2-M8 | Not started |
 | 021 | Multiple independent saved lives | M1/M7 | Not started |
 | 022 | Major countries across every continent initially | M2/M6 | Not started |
@@ -81,14 +81,14 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 052 | Continue as a child after death with relevant family circumstances and realistic inheritance | M7 | Not started |
 | 053 | Context-sensitive events, varied frequency, long chains and anti-repetition protection | M1/M7 | Not started |
 | 054 | Hybrid dashboard/timeline, character profiles, accessible navigation and contextual activity screens | M8 | Not started |
-| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | Not started |
+| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | In progress |
 | 056 | Universal monetary system; dollar-denominated display for all monetary amounts is confirmed, while underlying currency identity and symbol/formatting details beyond that convention remain open | M3 | Not started |
 | 057 | Broad and system-specific effects for all seven 0–100 attributes | M1/M7 | Not started |
 | 058 | Five independent relationship dimensions with separate gameplay effects; no single-score collapse | M4 | In progress |
 | 059 | Highly detailed interconnected economic simulation; not a simple balance counter | M3/M7 | In progress |
 | 060 | Functional first-release business system with employees, expenses, revenue, profitability, growth/failure, competition, markets, differentiated industries and complex operations | M3 | In progress |
 | 061 | Interconnected criminal economy including suppliers, customers, inventory, operations, organizations and justice-system consequences | M5 | In progress |
-| 062 | Optional short expeditions and longer journeys with preparation, routes, resource management and cumulative consequences | M6 | Not started |
+| 062 | Optional short expeditions and longer journeys with preparation, routes, resource management and cumulative consequences | M6 | In progress |
 | 063 | Player selects eligible child successor; default selection rule remains unresolved | M7 | In progress |
 | 064 | Configurable independent save slots within storage constraints, with autosave, manual save and user-controlled backup/export | M1/M7 | Not started |
 
