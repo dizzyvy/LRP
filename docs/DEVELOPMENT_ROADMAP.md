@@ -96,6 +96,8 @@ Exit criteria: seeded characters and families are coherent, appropriately varied
 
 Goal: deliver functional basic opportunity and economic systems.
 
+Current foundation status: stable qualification, job, account, ledger and business identifiers/lifecycle types are present. Formula, catalog and balance implementation remains outstanding.
+
 Includes:
 
 - Simplified education, realistic qualifications and academic progression.
@@ -112,6 +114,8 @@ Exit criteria: education affects employment, work and business activity affect f
 
 Goal: establish lasting, multi-dimensional social systems.
 
+Current foundation status: all five relationship dimensions and directional relationship state are present; scales and gameplay effects remain unresolved.
+
 Includes:
 
 - Family relationships, support and conflict.
@@ -125,6 +129,8 @@ Exit criteria: relationships evolve across time and affect events, choices and o
 ### M5: Criminal and underground systems
 
 Goal: deliver functional first-release criminal gameplay integrated with the world and economy.
+
+Current foundation status: criminal organization and justice case identifiers are present; activities, networks, operations and legal behavior remain outstanding.
 
 Includes:
 
@@ -153,6 +159,8 @@ Exit criteria: geography, mobility and optional expeditions integrate with finan
 ### M7: Health, mortality, succession and complete life loop
 
 Goal: complete the life cycle and connect every Decision 050 system.
+
+Current foundation status: health condition/mortality and succession-status types are present; gameplay, eligibility, inheritance and default behavior remain outstanding.
 
 Includes:
 
