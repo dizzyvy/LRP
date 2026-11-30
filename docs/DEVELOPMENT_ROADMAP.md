@@ -160,7 +160,7 @@ Exit criteria: geography, mobility and optional expeditions integrate with finan
 
 Goal: complete the life cycle and connect every Decision 050 system.
 
-Current foundation status: health condition/mortality and succession-status types are present; gameplay, eligibility, inheritance and default behavior remain outstanding.
+Current foundation status: life-owned health/mortality state, travel plans, survival expeditions and selected successor candidates are integrated and snapshot-persisted. Gameplay formulas, eligibility, inheritance and the unresolved default succession rule remain outstanding.
 
 Includes:
 
