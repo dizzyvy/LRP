@@ -317,6 +317,22 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                             state.family.members.forEach { member ->
                                 Text(member.identity.fullName)
                             }
+                            if (state.relationships.isNotEmpty()) {
+                                HorizontalDivider()
+                                Text("Relationships", fontWeight = FontWeight.Bold)
+                                state.relationships.forEach { relationship ->
+                                    val actorName = state.family.members
+                                        .firstOrNull { it.memberId == relationship.actorId }
+                                        ?.identity?.fullName ?: relationship.actorId.value
+                                    val targetName = state.family.members
+                                        .firstOrNull { it.memberId == relationship.targetId }
+                                        ?.identity?.fullName ?: relationship.targetId.value
+                                    Text("$actorName -> $targetName")
+                                    relationship.values.forEach { (dimension, value) ->
+                                        Text("${dimension.name}: ${value.value}")
+                                    }
+                                }
+                            }
                             if (state.family.members.isEmpty()) {
                                 Text("No household members are modeled yet.")
                             }
