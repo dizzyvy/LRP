@@ -22,6 +22,8 @@ import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.career.EmploymentStatus
+import com.dizzyvy.lrp.domain.career.JobId
+import com.dizzyvy.lrp.domain.education.QualificationId
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -204,11 +206,11 @@ class PlayableLifeSnapshotCodecTest {
         )
         val educated = service.updateEducation(
             initial,
-            EducationState(null, EducationStatus.COMPLETED),
+            EducationState(QualificationId("qualification-1"), EducationStatus.COMPLETED),
         )
         val employed = service.updateEmployment(
             educated,
-            EmploymentState(null, EmploymentStatus.EMPLOYED),
+            EmploymentState(JobId("job-1"), EmploymentStatus.EMPLOYED),
         )
 
         assertEquals(EducationStatus.COMPLETED, employed.state.education.status)
