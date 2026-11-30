@@ -140,4 +140,5 @@ First-release inclusion and the new system requirements are confirmed. These ope
 - Save management: saved-life discovery now exposes independent load and delete actions. No save-slot limit or export format has been invented.
 - Relationship UI: the Family view now exposes directional five-dimension relationship records when present, including affection, trust, loyalty, attraction and resentment values.
 - Relationship architecture: explicit relationship dimension updates now delegate through a typed `:game:systems` `RelationshipHandler`. It validates life and family ownership and advances revision; no compatibility or formula policy has been invented.
+- Career architecture: education and employment updates now delegate through typed `:game:systems` handlers. Catalogs, qualifications, jobs and progression formulas remain outstanding.
 - Local Android builds, tests, lint, compilation, SDK, ADB, emulator and APK operations: none performed.

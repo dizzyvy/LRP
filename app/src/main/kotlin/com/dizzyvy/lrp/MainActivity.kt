@@ -45,6 +45,8 @@ import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import com.dizzyvy.lrp.game.relationships.RelationshipHandler
+import com.dizzyvy.lrp.game.career.EducationHandler
+import com.dizzyvy.lrp.game.career.EmploymentHandler
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -90,6 +92,8 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
         LifeApplicationService(
             AnnualLifeHandler(),
             RelationshipHandler(),
+            EducationHandler(),
+            EmploymentHandler(),
         )
     }
     val coroutineScope = rememberCoroutineScope()

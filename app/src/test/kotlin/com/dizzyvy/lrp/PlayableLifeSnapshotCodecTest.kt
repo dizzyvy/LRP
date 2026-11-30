@@ -16,6 +16,12 @@ import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import com.dizzyvy.lrp.game.relationships.RelationshipHandler
 import com.dizzyvy.lrp.domain.relationships.RelationshipDimension
 import com.dizzyvy.lrp.domain.relationships.RelationshipValue
+import com.dizzyvy.lrp.game.career.EducationHandler
+import com.dizzyvy.lrp.game.career.EmploymentHandler
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.education.EducationStatus
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.career.EmploymentStatus
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -182,5 +188,31 @@ class PlayableLifeSnapshotCodecTest {
         assertEquals(65, updated.state.relationships.single()
             .dimension(RelationshipDimension.AFFECTION)?.value)
         assertEquals(2, updated.state.revision.value)
+    }
+
+    @Test
+    fun careerApplicationServiceUsesTheSystemHandlers() {
+        val service = LifeApplicationService(
+            AnnualLifeHandler(),
+            RelationshipHandler(),
+            EducationHandler(),
+            EmploymentHandler(),
+        )
+        val initial = service.createSeedLife(
+            LifeId("life-handler-career"),
+            GregorianDate(2025, 1, 1),
+        )
+        val educated = service.updateEducation(
+            initial,
+            EducationState(null, EducationStatus.COMPLETED),
+        )
+        val employed = service.updateEmployment(
+            educated,
+            EmploymentState(null, EmploymentStatus.EMPLOYED),
+        )
+
+        assertEquals(EducationStatus.COMPLETED, employed.state.education.status)
+        assertEquals(EmploymentStatus.EMPLOYED, employed.state.employment.status)
+        assertEquals(3, employed.state.revision.value)
     }
 }

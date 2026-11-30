@@ -62,6 +62,10 @@ import com.dizzyvy.lrp.contracts.simulation.SystemCommandHandler
 import com.dizzyvy.lrp.domain.identity.CommandId
 import com.dizzyvy.lrp.contracts.relationships.UpdateRelationshipPayload
 import com.dizzyvy.lrp.contracts.relationships.UpdateRelationshipOutcome
+import com.dizzyvy.lrp.contracts.career.UpdateEducationPayload
+import com.dizzyvy.lrp.contracts.career.UpdateEducationOutcome
+import com.dizzyvy.lrp.contracts.career.UpdateEmploymentPayload
+import com.dizzyvy.lrp.contracts.career.UpdateEmploymentOutcome
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -74,6 +78,10 @@ class LifeApplicationService(
         SystemCommandHandler<PlayableLifeState, AdvanceLifePayload, AdvanceLifeOutcome>? = null,
     private val relationshipHandler:
         SystemCommandHandler<PlayableLifeState, UpdateRelationshipPayload, UpdateRelationshipOutcome>? = null,
+    private val educationHandler:
+        SystemCommandHandler<PlayableLifeState, UpdateEducationPayload, UpdateEducationOutcome>? = null,
+    private val employmentHandler:
+        SystemCommandHandler<PlayableLifeState, UpdateEmploymentPayload, UpdateEmploymentOutcome>? = null,
 ) {
     fun createSeedLife(
         lifeId: LifeId,
@@ -198,24 +206,60 @@ class LifeApplicationService(
     fun updateEducation(
         session: LifeApplicationSession,
         education: EducationState,
-    ): LifeApplicationSession =
-        session.copy(
+    ): LifeApplicationSession {
+        if (educationHandler != null) {
+            val request = CommandRequest(
+                lifeId = session.state.lifeId,
+                commandId = CommandId("education-${session.state.revision.value}-${education.status.name}"),
+                baseRevision = session.state.revision,
+                payload = UpdateEducationPayload(education),
+            )
+            val result = educationHandler.handle(
+                session.state,
+                session.state.revision,
+                request,
+            )
+            if (result.disposition != CommandDisposition.COMPLETED) {
+                throw IllegalArgumentException("Education update was rejected.")
+            }
+            return session.copy(state = result.nextState)
+        }
+        return session.copy(
             state = session.state.copy(
                 education = education,
                 revision = session.state.revision.next(),
             ),
         )
+    }
 
     fun updateEmployment(
         session: LifeApplicationSession,
         employment: EmploymentState,
-    ): LifeApplicationSession =
-        session.copy(
+    ): LifeApplicationSession {
+        if (employmentHandler != null) {
+            val request = CommandRequest(
+                lifeId = session.state.lifeId,
+                commandId = CommandId("employment-${session.state.revision.value}-${employment.status.name}"),
+                baseRevision = session.state.revision,
+                payload = UpdateEmploymentPayload(employment),
+            )
+            val result = employmentHandler.handle(
+                session.state,
+                session.state.revision,
+                request,
+            )
+            if (result.disposition != CommandDisposition.COMPLETED) {
+                throw IllegalArgumentException("Employment update was rejected.")
+            }
+            return session.copy(state = result.nextState)
+        }
+        return session.copy(
             state = session.state.copy(
                 employment = employment,
                 revision = session.state.revision.next(),
             ),
         )
+    }
 
     fun updateRelationshipDimension(
         session: LifeApplicationSession,
