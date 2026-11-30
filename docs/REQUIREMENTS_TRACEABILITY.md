@@ -55,7 +55,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 026 | Full character identity generation | M1/M2 | In progress |
 | 027 | Procedural birth circumstances | M2 | Not started |
 | 028 | Parents primarily support childhood | M2/M4 | Not started |
-| 029 | Complex family structures | M2 | Not started |
+| 029 | Complex family structures | M2 | In progress |
 | 030 | Family circumstances influence without predetermining destiny | M2/M7 | Not started |
 | 031 | Five principal life stages | M1 | In progress |
 | 032 | Age-appropriate childhood activities | M2 | Not started |
