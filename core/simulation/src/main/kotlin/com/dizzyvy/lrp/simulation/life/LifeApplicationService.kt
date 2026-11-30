@@ -9,7 +9,6 @@ import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.career.EmploymentStatus
 import com.dizzyvy.lrp.domain.education.EducationState
 import com.dizzyvy.lrp.domain.education.EducationStatus
-import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.life.PlayableLifeState
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -17,6 +16,8 @@ import com.dizzyvy.lrp.domain.time.GregorianCalendarPolicy
 import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.domain.world.CountryId
 import com.dizzyvy.lrp.domain.world.LocationReference
+import com.dizzyvy.lrp.simulation.family.HouseholdGenerationRequest
+import com.dizzyvy.lrp.simulation.family.HouseholdGenerator
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -48,7 +49,14 @@ class LifeApplicationService {
         val state = PlayableLifeState(
             lifeId = lifeId,
             character = PlayableCharacter(lifeId, identity, attributes),
-            family = FamilyGraph(lifeId, emptyList(), emptyList()),
+            family = HouseholdGenerator.generate(
+                HouseholdGenerationRequest(
+                    lifeId = lifeId,
+                    birthDate = birthDate,
+                    parentCount = 2,
+                    siblingCount = 0,
+                ),
+            ),
             location = LocationReference(CountryId("sample-country"), null),
             socioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
             revision = SimulationRevision(1),

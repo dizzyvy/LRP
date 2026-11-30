@@ -16,6 +16,7 @@ class LifeApplicationServiceTest {
         val advanced = service.advanceOneYear(initial)
 
         assertEquals(lifeId, initial.state.lifeId)
+        assertEquals(3, initial.state.family.members.size)
         assertEquals(GregorianDate(2026, 1, 1), advanced.currentDate)
         assertEquals(2, advanced.state.revision.value)
         assertEquals(
