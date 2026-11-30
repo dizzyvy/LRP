@@ -5,6 +5,10 @@ import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
 import com.dizzyvy.lrp.domain.character.CharacterIdentity
 import com.dizzyvy.lrp.domain.character.PlayableCharacter
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.career.EmploymentStatus
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -28,6 +32,8 @@ class PlayableLifeStateTest {
             location = LocationReference(CountryId("country-1"), null),
             socioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
             revision = SimulationRevision(1),
+            education = EducationState(null, EducationStatus.NOT_ATTENDING),
+            employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
         )
 
         assertEquals(lifeId, state.lifeId)
@@ -49,6 +55,8 @@ class PlayableLifeStateTest {
                 location = LocationReference(CountryId("country-1"), null),
                 socioeconomicBackground = SocioeconomicBackground.POOR,
                 revision = SimulationRevision(1),
+                education = EducationState(null, EducationStatus.NOT_ATTENDING),
+                employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
             )
         }
         assertThrows(IllegalArgumentException::class.java) {
@@ -59,6 +67,8 @@ class PlayableLifeStateTest {
                 location = LocationReference(CountryId("country-1"), null),
                 socioeconomicBackground = SocioeconomicBackground.POOR,
                 revision = SimulationRevision(1),
+                education = EducationState(null, EducationStatus.NOT_ATTENDING),
+                employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
             )
         }
     }

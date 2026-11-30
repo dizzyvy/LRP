@@ -6,6 +6,12 @@ import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
 import com.dizzyvy.lrp.domain.character.CharacterIdentity
 import com.dizzyvy.lrp.domain.character.PlayableCharacter
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.career.EmploymentStatus
+import com.dizzyvy.lrp.domain.career.JobId
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.education.EducationStatus
+import com.dizzyvy.lrp.domain.education.QualificationId
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.life.PlayableLifeState
@@ -51,6 +57,12 @@ object PlayableLifeSnapshotCodec {
             data.writeInt(attributes.charisma.value)
             data.writeInt(attributes.reputation.value)
             data.writeUTF(session.state.socioeconomicBackground.name)
+            data.writeUTF(session.state.education.status.name)
+            data.writeBoolean(session.state.education.qualificationId != null)
+            session.state.education.qualificationId?.let { data.writeUTF(it.value) }
+            data.writeUTF(session.state.employment.status.name)
+            data.writeBoolean(session.state.employment.jobId != null)
+            session.state.employment.jobId?.let { data.writeUTF(it.value) }
             data.writeUTF(session.state.location.countryId.value)
             data.writeBoolean(session.state.location.cityId != null)
             session.state.location.cityId?.let { data.writeUTF(it.value) }
@@ -106,6 +118,20 @@ object PlayableLifeSnapshotCodec {
                 reputation = AttributeValue(it.readInt()),
             )
             val background = SocioeconomicBackground.valueOf(it.readUTF())
+            val educationStatus = EducationStatus.valueOf(it.readUTF())
+            val educationQualification = if (it.readBoolean()) {
+                QualificationId(it.readUTF())
+            } else {
+                null
+            }
+            val education = EducationState(educationQualification, educationStatus)
+            val employmentStatus = EmploymentStatus.valueOf(it.readUTF())
+            val employmentJob = if (it.readBoolean()) {
+                JobId(it.readUTF())
+            } else {
+                null
+            }
+            val employment = EmploymentState(employmentJob, employmentStatus)
             val countryId = CountryId(it.readUTF())
             val cityId = if (it.readBoolean()) CityId(it.readUTF()) else null
             val timelineSize = it.readInt()
@@ -118,6 +144,8 @@ object PlayableLifeSnapshotCodec {
                 location = LocationReference(countryId, cityId),
                 socioeconomicBackground = background,
                 revision = revision,
+                education = education,
+                employment = employment,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
             return LifeApplicationSession(state, currentDate, timeline)

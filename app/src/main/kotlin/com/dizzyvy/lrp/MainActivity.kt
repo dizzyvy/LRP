@@ -179,6 +179,8 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                             Text("Nationality: ${state.character.identity.nationality}")
                             Text("Citizenship: ${state.character.identity.citizenship}")
                             Text("Background: ${state.socioeconomicBackground}")
+                            Text("Education: ${state.education.status}")
+                            Text("Employment: ${state.employment.status}")
                             HorizontalDivider()
                             Text("Attributes", fontWeight = FontWeight.Bold)
                             VisibleAttribute.entries.forEach { attribute ->

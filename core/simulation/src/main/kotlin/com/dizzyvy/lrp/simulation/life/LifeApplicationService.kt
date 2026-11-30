@@ -5,6 +5,10 @@ import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
 import com.dizzyvy.lrp.domain.character.CharacterIdentity
 import com.dizzyvy.lrp.domain.character.PlayableCharacter
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.career.EmploymentStatus
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.life.PlayableLifeState
@@ -48,6 +52,8 @@ class LifeApplicationService {
             location = LocationReference(CountryId("sample-country"), null),
             socioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
             revision = SimulationRevision(1),
+            education = EducationState(null, EducationStatus.NOT_ATTENDING),
+            employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
         )
         return LifeApplicationSession(
             state = state,
