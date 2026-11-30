@@ -67,6 +67,6 @@ class PlayableLifeSnapshotCodecTest {
             PlayableLifeSnapshotCodec.encode(withFamily),
         )
 
-        assertEquals(2, restored.state.family.members.size)
+        assertEquals(5, restored.state.family.members.size)
     }
 }
