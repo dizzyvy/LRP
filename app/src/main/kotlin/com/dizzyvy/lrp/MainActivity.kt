@@ -168,19 +168,36 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                     if (savedLifeIds.isNotEmpty()) {
                         Text("Saved lives: ${savedLifeIds.size}")
                         savedLifeIds.forEach { savedLifeId ->
-                            Button(onClick = {
-                                activeLifeId = savedLifeId
-                                coroutineScope.launch {
-                                    val snapshot = snapshotStore?.load(savedLifeId)
-                                    if (snapshot != null) {
-                                        val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
-                                        session = loaded
-                                        currentDate = loaded.currentDate
-                                        saveStatus = "Load: completed"
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = {
+                                    activeLifeId = savedLifeId
+                                    coroutineScope.launch {
+                                        val snapshot = snapshotStore?.load(savedLifeId)
+                                        if (snapshot != null) {
+                                            val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
+                                            session = loaded
+                                            currentDate = loaded.currentDate
+                                            saveStatus = "Load: completed"
+                                        }
+                                    }
+                                }) {
+                                    Text("Load ${savedLifeId.value}")
+                                }
+                                if (snapshotStore != null) {
+                                    Button(onClick = {
+                                        coroutineScope.launch {
+                                            snapshotStore.delete(savedLifeId)
+                                            savedLifeIds = snapshotStore.lifeIds()
+                                            if (activeLifeId == savedLifeId) {
+                                                session = null
+                                                activeLifeId = LifeId("life-1")
+                                            }
+                                            saveStatus = "Delete: completed"
+                                        }
+                                    }) {
+                                        Text("Delete ${savedLifeId.value}")
                                     }
                                 }
-                            }) {
-                                Text("Load ${savedLifeId.value}")
                             }
                         }
                     }

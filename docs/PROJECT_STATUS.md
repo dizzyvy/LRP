@@ -137,4 +137,5 @@ First-release inclusion and the new system requirements are confirmed. These ope
 - Remaining gameplay systems and production release: incomplete; see roadmap and traceability.
 - Architecture integration: annual life advancement now delegates through a typed `:game:systems` `AnnualLifeHandler` implementation using the existing command-handler contract. The Compose application injects this handler through `LifeApplicationService`; this is the first gameplay boundary extraction, not full coordinator/save integration.
 - Character setup: new-life UI now exposes the seven confirmed socioeconomic categories and 1–2-parent/zero-plus-sibling household choices. `LifeApplicationService` passes these choices into the household generator and persists the resulting life state.
+- Save management: saved-life discovery now exposes independent load and delete actions. No save-slot limit or export format has been invented.
 - Local Android builds, tests, lint, compilation, SDK, ADB, emulator and APK operations: none performed.

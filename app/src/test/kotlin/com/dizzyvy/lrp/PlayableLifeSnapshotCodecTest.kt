@@ -11,6 +11,7 @@ import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -133,5 +134,26 @@ class PlayableLifeSnapshotCodecTest {
 
         assertEquals(GregorianDate(2026, 1, 1), advanced.currentDate)
         assertEquals(2, advanced.state.revision.value)
+    }
+
+    @Test
+    fun roundTripsSelectedSocioeconomicAndHouseholdComposition() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-custom"),
+            GregorianDate(2025, 1, 1),
+            SocioeconomicBackground.WORKING_CLASS,
+            parentCount = 1,
+            siblingCount = 2,
+        )
+
+        val restored = PlayableLifeSnapshotCodec.decode(
+            PlayableLifeSnapshotCodec.encode(initial),
+        )
+
+        assertEquals(initial, restored)
+        assertEquals(SocioeconomicBackground.WORKING_CLASS,
+            restored.state.socioeconomicBackground)
+        assertEquals(4, restored.state.family.members.size)
     }
 }
