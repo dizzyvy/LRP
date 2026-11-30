@@ -81,7 +81,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 052 | Continue as a child after death with relevant family circumstances and realistic inheritance | M7 | Not started |
 | 053 | Context-sensitive events, varied frequency, long chains and anti-repetition protection | M1/M7 | Not started |
 | 054 | Hybrid dashboard/timeline, character profiles, accessible navigation and contextual activity screens | M8 | Not started |
-| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | In progress |
+| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | In progress; active-life Room save/load passed instrumentation in run 46364467969 |
 | 056 | Universal monetary system; dollar-denominated display for all monetary amounts is confirmed, while underlying currency identity and symbol/formatting details beyond that convention remain open | M3 | Not started |
 | 057 | Broad and system-specific effects for all seven 0–100 attributes | M1/M7 | Not started |
 | 058 | Five independent relationship dimensions with separate gameplay effects; no single-score collapse | M4 | In progress |
