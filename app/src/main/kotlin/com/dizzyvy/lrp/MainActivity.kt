@@ -21,31 +21,33 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.dizzyvy.lrp.domain.attributes.AttributeValue
-import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
+import androidx.room.Room
+import com.dizzyvy.lrp.contracts.persistence.LifeSnapshotStore
 import com.dizzyvy.lrp.domain.attributes.VisibleAttribute
-import com.dizzyvy.lrp.domain.character.CharacterIdentity
-import com.dizzyvy.lrp.domain.character.PlayableCharacter
-import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
-import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
-import com.dizzyvy.lrp.domain.life.PlayableLifeState
 import com.dizzyvy.lrp.domain.lifecycle.lifeStage
-import com.dizzyvy.lrp.domain.simulation.SimulationRevision
 import com.dizzyvy.lrp.domain.time.GregorianCalendarPolicy
 import com.dizzyvy.lrp.domain.time.GregorianDate
-import com.dizzyvy.lrp.domain.world.CountryId
-import com.dizzyvy.lrp.domain.world.LocationReference
+import com.dizzyvy.lrp.data.local.LrpDatabase
+import com.dizzyvy.lrp.data.local.RoomLifeSnapshotStore
+import com.dizzyvy.lrp.simulation.life.LifeApplicationService
+import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private val database by lazy {
+        Room.databaseBuilder(applicationContext, LrpDatabase::class.java, "lrp.db").build()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                LrpApp()
+                LrpApp(RoomLifeSnapshotStore(database.lifeSnapshotDao()))
             }
         }
     }
@@ -58,42 +60,17 @@ private enum class AppSection {
 }
 
 @Composable
-fun LrpApp() {
-    var lifeState by remember { mutableStateOf<PlayableLifeState?>(null) }
+fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
+    var session by remember { mutableStateOf<LifeApplicationSession?>(null) }
     var currentDate by remember { mutableStateOf(GregorianDate(2025, 1, 1)) }
     var section by remember { mutableStateOf(AppSection.DASHBOARD) }
-    var timeline by remember { mutableStateOf<List<String>>(emptyList()) }
+    var saveStatus by remember { mutableStateOf("") }
+    val service = remember { LifeApplicationService() }
+    val coroutineScope = rememberCoroutineScope()
 
     fun startLife() {
-        val lifeId = LifeId("life-1")
-        val attributes = CharacterAttributes(
-            health = AttributeValue(70),
-            fitness = AttributeValue(60),
-            appearance = AttributeValue(65),
-            intelligence = AttributeValue(65),
-            happiness = AttributeValue(70),
-            charisma = AttributeValue(60),
-            reputation = AttributeValue(50),
-        )
-        val identity = CharacterIdentity(
-            fullName = "Alex Morgan",
-            dateOfBirth = currentDate,
-            birthplace = "Sample City",
-            nationality = "Sample Nationality",
-            citizenship = "Sample Citizenship",
-            sex = "Sample sex",
-            familyOrigins = "Sample family origins",
-            culturalBackground = "Sample cultural background",
-        )
-        lifeState = PlayableLifeState(
-            lifeId = lifeId,
-            character = PlayableCharacter(lifeId, identity, attributes),
-            family = FamilyGraph(lifeId, emptyList(), emptyList()),
-            location = LocationReference(CountryId("sample-country"), null),
-            socioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
-            revision = SimulationRevision(1),
-        )
-        timeline = listOf("Birth: Alex Morgan was born in Sample City.")
+        session = service.createSeedLife(LifeId("life-1"), currentDate)
+        saveStatus = ""
     }
 
     Column(
@@ -105,7 +82,7 @@ fun LrpApp() {
     ) {
         Text("LRP", style = MaterialTheme.typography.headlineMedium)
 
-        if (lifeState == null) {
+        if (session == null) {
             Card(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),
@@ -119,7 +96,8 @@ fun LrpApp() {
                 }
             }
         } else {
-            val state = lifeState!!
+            val currentSession = session!!
+            val state = currentSession.state
             val age = GregorianCalendarPolicy.ageOn(
                 state.character.identity.dateOfBirth,
                 currentDate,
@@ -151,19 +129,41 @@ fun LrpApp() {
                             Text("Revision: ${state.revision.value}")
                             Button(
                                 onClick = {
-                                    val nextDate = currentDate.plusDays(365)
-                                    val nextAge = GregorianCalendarPolicy.ageOn(
-                                        state.character.identity.dateOfBirth,
-                                        nextDate,
-                                    )
-                                    currentDate = nextDate
-                                    lifeState = state.copy(
-                                        revision = state.revision.next(),
-                                    )
-                                    timeline = timeline + "Age ${nextAge.years}: A new year of life began."
+                                    val advanced = service.advanceOneYear(currentSession)
+                                    session = advanced
+                                    currentDate = advanced.currentDate
+                                    saveStatus = ""
                                 },
                             ) {
                                 Text("Advance One Year")
+                            }
+                            if (snapshotStore != null) {
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    Button(onClick = {
+                                        coroutineScope.launch {
+                                            snapshotStore.save(PlayableLifeSnapshotCodec.encode(currentSession))
+                                            saveStatus = "Save: completed"
+                                        }
+                                    }) { Text("Save Life") }
+                                    Button(onClick = {
+                                        coroutineScope.launch {
+                                            val snapshot = snapshotStore.load(LifeId("life-1"))
+                                            if (snapshot == null) {
+                                                saveStatus = "Load: no saved life"
+                                            } else {
+                                                val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
+                                                session = loaded
+                                                currentDate = loaded.currentDate
+                                                saveStatus = "Load: completed"
+                                            }
+                                        }
+                                    }) { Text("Load Life") }
+                                }
+                            }
+                            if (saveStatus.isNotEmpty()) {
+                                Text(saveStatus)
                             }
                         }
                     }
@@ -194,7 +194,7 @@ fun LrpApp() {
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text("Life Timeline", style = MaterialTheme.typography.titleLarge)
-                            timeline.forEach { entry ->
+                            currentSession.timeline.forEach { entry ->
                                 Text(entry)
                             }
                         }

@@ -47,7 +47,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 018 | Playable succession through children | M7 | Not started |
 | 019 | Contextual circumstance/history events | M1/M7 | In progress |
 | 020 | Mature audience content | M2-M8 | Not started |
-| 021 | Multiple independent saved lives | M1/M7 | Not started |
+| 021 | Multiple independent saved lives | M1/M7 | In progress |
 | 022 | Major countries across every continent initially | M2/M6 | Not started |
 | 023 | Real cities with regional and living-cost differences | M2/M6 | Not started |
 | 024 | Birthplace determines initial nationality/citizenship with exceptions | M2/M6 | Not started |

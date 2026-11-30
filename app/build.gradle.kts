@@ -53,6 +53,8 @@ dependencies {
     implementation(project(":data:local"))
     implementation(project(":data:content"))
     implementation(project(":platform:backup"))
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.activity.compose)

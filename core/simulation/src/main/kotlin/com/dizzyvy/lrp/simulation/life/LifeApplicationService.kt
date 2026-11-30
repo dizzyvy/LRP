@@ -1,0 +1,73 @@
+package com.dizzyvy.lrp.simulation.life
+
+import com.dizzyvy.lrp.domain.attributes.AttributeValue
+import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
+import com.dizzyvy.lrp.domain.character.CharacterIdentity
+import com.dizzyvy.lrp.domain.character.PlayableCharacter
+import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.family.FamilyGraph
+import com.dizzyvy.lrp.domain.identity.LifeId
+import com.dizzyvy.lrp.domain.life.PlayableLifeState
+import com.dizzyvy.lrp.domain.simulation.SimulationRevision
+import com.dizzyvy.lrp.domain.time.GregorianCalendarPolicy
+import com.dizzyvy.lrp.domain.time.GregorianDate
+import com.dizzyvy.lrp.domain.world.CountryId
+import com.dizzyvy.lrp.domain.world.LocationReference
+
+data class LifeApplicationSession(
+    val state: PlayableLifeState,
+    val currentDate: GregorianDate,
+    val timeline: List<String>,
+)
+
+class LifeApplicationService {
+    fun createSeedLife(lifeId: LifeId, birthDate: GregorianDate): LifeApplicationSession {
+        val attributes = CharacterAttributes(
+            health = AttributeValue(70),
+            fitness = AttributeValue(60),
+            appearance = AttributeValue(65),
+            intelligence = AttributeValue(65),
+            happiness = AttributeValue(70),
+            charisma = AttributeValue(60),
+            reputation = AttributeValue(50),
+        )
+        val identity = CharacterIdentity(
+            fullName = "Alex Morgan",
+            dateOfBirth = birthDate,
+            birthplace = "Sample City",
+            nationality = "Sample Nationality",
+            citizenship = "Sample Citizenship",
+            sex = "Sample sex",
+            familyOrigins = "Sample family origins",
+            culturalBackground = "Sample cultural background",
+        )
+        val state = PlayableLifeState(
+            lifeId = lifeId,
+            character = PlayableCharacter(lifeId, identity, attributes),
+            family = FamilyGraph(lifeId, emptyList(), emptyList()),
+            location = LocationReference(CountryId("sample-country"), null),
+            socioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
+            revision = SimulationRevision(1),
+        )
+        return LifeApplicationSession(
+            state = state,
+            currentDate = birthDate,
+            timeline = listOf("Birth: Alex Morgan was born in Sample City."),
+        )
+    }
+
+    fun advanceOneYear(session: LifeApplicationSession): LifeApplicationSession {
+        val nextDate = session.currentDate.plusDays(365)
+        require(nextDate >= session.state.character.identity.dateOfBirth)
+        val nextAge = GregorianCalendarPolicy.ageOn(
+            session.state.character.identity.dateOfBirth,
+            nextDate,
+        )
+        return session.copy(
+            state = session.state.copy(revision = session.state.revision.next()),
+            currentDate = nextDate,
+            timeline = session.timeline +
+                "Age ${nextAge.years}: A new year of life began.",
+        )
+    }
+}

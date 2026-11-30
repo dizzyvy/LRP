@@ -1,0 +1,135 @@
+package com.dizzyvy.lrp
+
+import com.dizzyvy.lrp.contracts.persistence.LifeSnapshot
+import com.dizzyvy.lrp.domain.attributes.AttributeValue
+import com.dizzyvy.lrp.domain.attributes.CharacterAttributes
+import com.dizzyvy.lrp.domain.character.CharacterIdentity
+import com.dizzyvy.lrp.domain.character.PlayableCharacter
+import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.family.FamilyGraph
+import com.dizzyvy.lrp.domain.identity.LifeId
+import com.dizzyvy.lrp.domain.life.PlayableLifeState
+import com.dizzyvy.lrp.domain.simulation.SimulationRevision
+import com.dizzyvy.lrp.domain.time.GregorianDate
+import com.dizzyvy.lrp.domain.world.CityId
+import com.dizzyvy.lrp.domain.world.CountryId
+import com.dizzyvy.lrp.domain.world.LocationReference
+import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.DataInputStream
+import java.io.DataOutputStream
+
+object PlayableLifeSnapshotCodec {
+    const val SNAPSHOT_SCHEMA_VERSION = 1
+    const val RULESET_VERSION = "lrp-rules-v1"
+    const val CONTENT_SET_VERSION = "lrp-content-v0"
+    private const val MAGIC = 0x4C525048
+
+    fun encode(session: LifeApplicationSession): LifeSnapshot {
+        val output = ByteArrayOutputStream()
+        DataOutputStream(output).use { data ->
+            data.writeInt(MAGIC)
+            data.writeInt(SNAPSHOT_SCHEMA_VERSION)
+            data.writeUTF(session.state.lifeId.value)
+            data.writeLong(session.state.revision.value)
+            writeDate(data, session.state.character.identity.dateOfBirth)
+            writeDate(data, session.currentDate)
+            data.writeUTF(session.state.character.identity.fullName)
+            data.writeUTF(session.state.character.identity.birthplace)
+            data.writeUTF(session.state.character.identity.nationality)
+            data.writeUTF(session.state.character.identity.citizenship)
+            data.writeUTF(session.state.character.identity.sex)
+            data.writeUTF(session.state.character.identity.familyOrigins)
+            data.writeUTF(session.state.character.identity.culturalBackground)
+            val attributes = session.state.character.attributes
+            data.writeInt(attributes.health.value)
+            data.writeInt(attributes.fitness.value)
+            data.writeInt(attributes.appearance.value)
+            data.writeInt(attributes.intelligence.value)
+            data.writeInt(attributes.happiness.value)
+            data.writeInt(attributes.charisma.value)
+            data.writeInt(attributes.reputation.value)
+            data.writeUTF(session.state.socioeconomicBackground.name)
+            data.writeUTF(session.state.location.countryId.value)
+            data.writeBoolean(session.state.location.cityId != null)
+            session.state.location.cityId?.let { data.writeUTF(it.value) }
+            data.writeInt(session.timeline.size)
+            session.timeline.forEach(data::writeUTF)
+        }
+        return LifeSnapshot(
+            lifeId = session.state.lifeId,
+            revision = session.state.revision,
+            snapshotSchemaVersion = SNAPSHOT_SCHEMA_VERSION,
+            rulesetVersion = RULESET_VERSION,
+            contentSetVersion = CONTENT_SET_VERSION,
+            payload = output.toByteArray(),
+        )
+    }
+
+    fun decode(snapshot: LifeSnapshot): LifeApplicationSession {
+        require(snapshot.snapshotSchemaVersion == SNAPSHOT_SCHEMA_VERSION) {
+            "Unsupported life snapshot schema: ${snapshot.snapshotSchemaVersion}"
+        }
+        val input = ByteArrayInputStream(snapshot.payload)
+        val data = DataInputStream(input)
+        data.use {
+            require(it.readInt() == MAGIC) { "Invalid life snapshot payload." }
+            require(it.readInt() == SNAPSHOT_SCHEMA_VERSION) {
+                "Unsupported life snapshot payload version."
+            }
+            val lifeId = LifeId(it.readUTF())
+            require(lifeId == snapshot.lifeId) { "Snapshot life ID does not match payload." }
+            val revision = SimulationRevision(it.readLong())
+            require(revision == snapshot.revision) {
+                "Snapshot revision does not match payload."
+            }
+            val birthDate = readDate(it)
+            val currentDate = readDate(it)
+            val identity = CharacterIdentity(
+                fullName = it.readUTF(),
+                dateOfBirth = birthDate,
+                birthplace = it.readUTF(),
+                nationality = it.readUTF(),
+                citizenship = it.readUTF(),
+                sex = it.readUTF(),
+                familyOrigins = it.readUTF(),
+                culturalBackground = it.readUTF(),
+            )
+            val attributes = CharacterAttributes(
+                health = AttributeValue(it.readInt()),
+                fitness = AttributeValue(it.readInt()),
+                appearance = AttributeValue(it.readInt()),
+                intelligence = AttributeValue(it.readInt()),
+                happiness = AttributeValue(it.readInt()),
+                charisma = AttributeValue(it.readInt()),
+                reputation = AttributeValue(it.readInt()),
+            )
+            val background = SocioeconomicBackground.valueOf(it.readUTF())
+            val countryId = CountryId(it.readUTF())
+            val cityId = if (it.readBoolean()) CityId(it.readUTF()) else null
+            val timelineSize = it.readInt()
+            require(timelineSize >= 0) { "Snapshot timeline size cannot be negative." }
+            val timeline = (0 until timelineSize).map { _ -> it.readUTF() }
+            val state = PlayableLifeState(
+                lifeId = lifeId,
+                character = PlayableCharacter(lifeId, identity, attributes),
+                family = FamilyGraph(lifeId, emptyList(), emptyList()),
+                location = LocationReference(countryId, cityId),
+                socioeconomicBackground = background,
+                revision = revision,
+            )
+            require(input.available() == 0) { "Snapshot payload contains trailing data." }
+            return LifeApplicationSession(state, currentDate, timeline)
+        }
+    }
+
+    private fun writeDate(data: DataOutputStream, date: GregorianDate) {
+        data.writeInt(date.year)
+        data.writeInt(date.month)
+        data.writeInt(date.day)
+    }
+
+    private fun readDate(data: DataInputStream): GregorianDate =
+        GregorianDate(data.readInt(), data.readInt(), data.readInt())
+}
