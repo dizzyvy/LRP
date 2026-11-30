@@ -62,4 +62,14 @@ class MainActivityTest {
         composeRule.onNodeWithText("Select Successor").performClick()
         composeRule.onNodeWithText("Succession selections: 1").assertIsDisplayed()
     }
+
+    @Test
+    fun financesSectionCanStartAndOperateABusiness() {
+        composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Finances").performClick()
+        composeRule.onNodeWithText("Start Business").performClick()
+        composeRule.onNodeWithText("Morgan Workshop: PLANNING").assertIsDisplayed()
+        composeRule.onNodeWithText("Run Business Cycle").performClick()
+        composeRule.onNodeWithText("Morgan Workshop: OPERATING").assertIsDisplayed()
+    }
 }

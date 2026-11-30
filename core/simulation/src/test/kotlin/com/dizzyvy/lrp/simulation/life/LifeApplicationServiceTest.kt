@@ -19,6 +19,8 @@ import com.dizzyvy.lrp.domain.crime.CriminalOperationStatus
 import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
 import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.succession.SuccessionStatus
+import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.domain.business.BusinessStatus
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -191,5 +193,34 @@ class LifeApplicationServiceTest {
         assertEquals(SuccessionStatus.SELECTED, successor.state.successionCandidates.single().status)
         assertEquals(70, successor.state.health?.health)
         assertEquals(4, successor.state.revision.value)
+    }
+
+    @Test
+    fun businessCycleUpdatesOperatingStateAndLedger() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-business"),
+            GregorianDate(2025, 1, 1),
+        )
+        val started = service.startBusiness(
+            initial,
+            "Morgan Workshop",
+            BusinessIndustry.SERVICES,
+        )
+        val operated = service.operateBusiness(
+            started,
+            started.state.businesses.single().businessId,
+            20000,
+            12000,
+        )
+
+        assertEquals(BusinessStatus.OPERATING, operated.state.businesses.single().status)
+        assertEquals(8000, operated.state.businesses.single().profitMinorUnits)
+        assertEquals(92000, operated.state.ledger.balances.getValue(
+            com.dizzyvy.lrp.domain.economy.AccountId("cash"),
+        ).balanceMinorUnits)
+        assertEquals(8000, operated.state.ledger.balances.getValue(
+            com.dizzyvy.lrp.domain.economy.AccountId("business-cash"),
+        ).balanceMinorUnits)
     }
 }

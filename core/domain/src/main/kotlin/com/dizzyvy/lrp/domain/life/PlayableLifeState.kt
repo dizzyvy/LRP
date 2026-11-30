@@ -13,6 +13,7 @@ import com.dizzyvy.lrp.domain.succession.SuccessionCandidate
 import com.dizzyvy.lrp.domain.survival.SurvivalExpedition
 import com.dizzyvy.lrp.domain.travel.RelocationPlan
 import com.dizzyvy.lrp.domain.travel.TravelPlan
+import com.dizzyvy.lrp.domain.business.Business
 import com.dizzyvy.lrp.domain.family.FamilyGraph
 import com.dizzyvy.lrp.domain.identity.LifeId
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
@@ -36,6 +37,7 @@ data class PlayableLifeState(
     val relocations: List<RelocationPlan> = emptyList(),
     val expeditions: List<SurvivalExpedition> = emptyList(),
     val successionCandidates: List<SuccessionCandidate> = emptyList(),
+    val businesses: List<Business> = emptyList(),
 ) {
     init {
         require(character.lifeId == lifeId) { "Playable character belongs to a different life." }
@@ -71,6 +73,9 @@ data class PlayableLifeState(
         }
         successionCandidates.forEach { candidate ->
             require(candidate.lifeId == lifeId) { "Succession candidate belongs to a different life." }
+        }
+        businesses.forEach { business ->
+            require(business.lifeId == lifeId) { "Business belongs to a different life." }
         }
     }
 }

@@ -10,6 +10,7 @@ import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
+import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -96,5 +97,26 @@ class PlayableLifeSnapshotCodecTest {
         )
 
         assertEquals(committed, restored)
+    }
+
+    @Test
+    fun roundTripsBusinessAndLifeContinuityState() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-business"),
+            GregorianDate(2025, 1, 1),
+        )
+        val withBusiness = service.startBusiness(
+            initial,
+            "Morgan Workshop",
+            BusinessIndustry.SERVICES,
+        )
+        val withWorld = service.planTravel(withBusiness, "Sample destination")
+
+        val restored = PlayableLifeSnapshotCodec.decode(
+            PlayableLifeSnapshotCodec.encode(withWorld),
+        )
+
+        assertEquals(withWorld, restored)
     }
 }

@@ -54,6 +54,10 @@ import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.survival.ExpeditionStatus
 import com.dizzyvy.lrp.domain.succession.SuccessionCandidate
 import com.dizzyvy.lrp.domain.succession.SuccessionStatus
+import com.dizzyvy.lrp.domain.business.Business
+import com.dizzyvy.lrp.domain.business.BusinessId
+import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.domain.business.BusinessStatus
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -61,7 +65,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 
 object PlayableLifeSnapshotCodec {
-    const val SNAPSHOT_SCHEMA_VERSION = 3
+    const val SNAPSHOT_SCHEMA_VERSION = 4
     const val RULESET_VERSION = "lrp-rules-v1"
     const val CONTENT_SET_VERSION = "lrp-content-v0"
     private const val MAGIC = 0x4C525048
@@ -195,6 +199,16 @@ object PlayableLifeSnapshotCodec {
             session.state.successionCandidates.forEach { candidate ->
                 data.writeUTF(candidate.memberId.value)
                 data.writeUTF(candidate.status.name)
+            }
+            data.writeInt(session.state.businesses.size)
+            session.state.businesses.forEach { business ->
+                data.writeUTF(business.businessId.value)
+                data.writeUTF(business.name)
+                data.writeUTF(business.industry.name)
+                data.writeUTF(business.status.name)
+                data.writeInt(business.employees)
+                data.writeLong(business.revenueMinorUnits)
+                data.writeLong(business.expensesMinorUnits)
             }
             data.writeInt(session.timeline.size)
             session.timeline.forEach(data::writeUTF)
@@ -448,6 +462,24 @@ object PlayableLifeSnapshotCodec {
             } else {
                 emptyList()
             }
+            val businesses = if (payloadSchemaVersion >= 4) {
+                val count = it.readInt()
+                require(count >= 0) { "Snapshot business count cannot be negative." }
+                (0 until count).map { _ ->
+                    Business(
+                        lifeId = lifeId,
+                        businessId = BusinessId(it.readUTF()),
+                        name = it.readUTF(),
+                        industry = BusinessIndustry.valueOf(it.readUTF()),
+                        status = BusinessStatus.valueOf(it.readUTF()),
+                        employees = it.readInt(),
+                        revenueMinorUnits = it.readLong(),
+                        expensesMinorUnits = it.readLong(),
+                    )
+                }
+            } else {
+                emptyList()
+            }
             val timelineSize = it.readInt()
             require(timelineSize >= 0) { "Snapshot timeline size cannot be negative." }
             val timeline = (0 until timelineSize).map { _ -> it.readUTF() }
@@ -469,6 +501,7 @@ object PlayableLifeSnapshotCodec {
                 relocations = relocations,
                 expeditions = expeditions,
                 successionCandidates = successionCandidates,
+                businesses = businesses,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
             return LifeApplicationSession(state, currentDate, timeline)

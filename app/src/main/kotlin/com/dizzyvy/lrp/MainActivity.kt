@@ -41,6 +41,7 @@ import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.survival.ExpeditionType
+import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -267,6 +268,36 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                 val sign = if (balance.balanceMinorUnits < 0) "-" else ""
                                 val display = "$sign\$${dollars}.${cents.toString().padStart(2, '0')}"
                                 Text("${balance.accountId.value}: $display")
+                            }
+                            HorizontalDivider()
+                            Text("Businesses", fontWeight = FontWeight.Bold)
+                            Text("Businesses: ${state.businesses.size}")
+                            Button(onClick = {
+                                session = service.startBusiness(
+                                    currentSession,
+                                    "Morgan Workshop",
+                                    BusinessIndustry.SERVICES,
+                                )
+                            }) {
+                                Text("Start Business")
+                            }
+                            state.businesses.forEach { business ->
+                                Text("${business.name}: ${business.status}")
+                                if (business.status.name == "PLANNING" ||
+                                    business.status.name == "OPERATING" ||
+                                    business.status.name == "STRUGGLING"
+                                ) {
+                                    Button(onClick = {
+                                        session = service.operateBusiness(
+                                            session!!,
+                                            business.businessId,
+                                            20000,
+                                            12000,
+                                        )
+                                    }) {
+                                        Text("Run Business Cycle")
+                                    }
+                                }
                             }
                         }
                     }

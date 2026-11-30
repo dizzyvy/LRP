@@ -50,6 +50,10 @@ import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.survival.ExpeditionStatus
 import com.dizzyvy.lrp.domain.succession.SuccessionCandidate
 import com.dizzyvy.lrp.domain.succession.SuccessionStatus
+import com.dizzyvy.lrp.domain.business.Business
+import com.dizzyvy.lrp.domain.business.BusinessId
+import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.domain.business.BusinessStatus
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -99,6 +103,7 @@ class LifeApplicationService {
                 mapOf(
                     AccountId("cash") to AccountBalance(AccountId("cash"), 100000),
                     AccountId("crime-funds") to AccountBalance(AccountId("crime-funds"), 0),
+                    AccountId("business-cash") to AccountBalance(AccountId("business-cash"), 0),
                 ),
             ),
             health = HealthState(
@@ -356,6 +361,74 @@ class LifeApplicationService {
                 revision = session.state.revision.next(),
             ),
             timeline = session.timeline + "Succession: a family member was selected as successor.",
+        )
+    }
+
+    fun startBusiness(
+        session: LifeApplicationSession,
+        name: String,
+        industry: BusinessIndustry,
+    ): LifeApplicationSession {
+        require(name.isNotBlank()) { "Business name cannot be blank." }
+        val business = Business(
+            lifeId = session.state.lifeId,
+            businessId = BusinessId("${session.state.lifeId.value}-business-${session.state.businesses.size + 1}"),
+            name = name,
+            industry = industry,
+            status = BusinessStatus.PLANNING,
+            employees = 0,
+            revenueMinorUnits = 0,
+            expensesMinorUnits = 0,
+        )
+        return session.copy(
+            state = session.state.copy(
+                businesses = session.state.businesses + business,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline + "Business: $name entered planning.",
+        )
+    }
+
+    fun operateBusiness(
+        session: LifeApplicationSession,
+        businessId: BusinessId,
+        revenueMinorUnits: Long,
+        expensesMinorUnits: Long,
+    ): LifeApplicationSession {
+        require(revenueMinorUnits >= 0) { "Business revenue cannot be negative." }
+        require(expensesMinorUnits >= 0) { "Business expenses cannot be negative." }
+        val business = session.state.businesses.singleOrNull { it.businessId == businessId }
+            ?: throw IllegalArgumentException("Business not found.")
+        val profit = revenueMinorUnits - expensesMinorUnits
+        val updated = business.copy(
+            status = if (profit >= 0) BusinessStatus.OPERATING else BusinessStatus.STRUGGLING,
+            employees = business.employees.coerceAtLeast(1),
+            revenueMinorUnits = business.revenueMinorUnits + revenueMinorUnits,
+            expensesMinorUnits = business.expensesMinorUnits + expensesMinorUnits,
+        )
+        val businesses = session.state.businesses
+            .filterNot { it.businessId == businessId } + updated
+        val ledger = if (profit == 0L) {
+            session.state.ledger
+        } else {
+            session.state.ledger.post(
+                LedgerTransaction(
+                    entryId = LedgerEntryId("business-${businessId.value}-operation"),
+                    postings = listOf(
+                        LedgerPosting(AccountId("business-cash"), MonetaryAmount(profit)),
+                        LedgerPosting(AccountId("cash"), MonetaryAmount(-profit)),
+                    ),
+                ),
+            )
+        }
+        return session.copy(
+            state = session.state.copy(
+                businesses = businesses,
+                ledger = ledger,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline +
+                "Business: ${business.name} recorded ${if (profit >= 0) "profit" else "loss"}.",
         )
     }
 }
