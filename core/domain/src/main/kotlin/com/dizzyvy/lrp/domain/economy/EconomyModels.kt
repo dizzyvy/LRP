@@ -45,3 +45,32 @@ data class LedgerTransaction(
         }
     }
 }
+
+data class LedgerState(
+    val balances: Map<AccountId, AccountBalance>,
+) {
+    init {
+        require(
+            balances.values.map { it.accountId }.distinct().size == balances.values.size,
+        ) {
+            "Account balance IDs must be unique."
+        }
+        balances.forEach { (accountId, balance) ->
+            require(accountId == balance.accountId) {
+                "Ledger map key does not match account balance ID."
+            }
+        }
+    }
+
+    fun post(transaction: LedgerTransaction): LedgerState {
+        val updated = balances.toMutableMap()
+        transaction.postings.forEach { posting ->
+            val current = updated[posting.accountId]
+                ?: throw IllegalArgumentException("Ledger posting references unknown account.")
+            updated[posting.accountId] = current.copy(
+                balanceMinorUnits = current.balanceMinorUnits + posting.amount.minorUnits,
+            )
+        }
+        return LedgerState(updated)
+    }
+}

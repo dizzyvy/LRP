@@ -54,4 +54,25 @@ class EconomyModelsTest {
             )
         }
     }
+
+    @Test
+    fun appliesBalancedPostingsToEconomyOwnedBalances() {
+        val ledger = LedgerState(
+            mapOf(
+                AccountId("cash") to AccountBalance(AccountId("cash"), 1000),
+                AccountId("income") to AccountBalance(AccountId("income"), 0),
+            ),
+        )
+        val transaction = LedgerTransaction(
+            LedgerEntryId("ledger-1"),
+            listOf(
+                LedgerPosting(AccountId("cash"), MonetaryAmount(100)),
+                LedgerPosting(AccountId("income"), MonetaryAmount(-100)),
+            ),
+        )
+
+        val updated = ledger.post(transaction)
+        assertEquals(1100, updated.balances[AccountId("cash")]?.balanceMinorUnits)
+        assertEquals(-100, updated.balances[AccountId("income")]?.balanceMinorUnits)
+    }
 }
