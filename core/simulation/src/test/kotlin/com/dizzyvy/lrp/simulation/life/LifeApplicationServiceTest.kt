@@ -21,6 +21,7 @@ import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.succession.SuccessionStatus
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.business.BusinessStatus
+import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -60,6 +61,24 @@ class LifeApplicationServiceTest {
         )
         assertEquals(11, age.years)
         assertEquals("CHILDHOOD", age.lifeStage().name)
+    }
+
+    @Test
+    fun createsSelectedSocioeconomicAndHouseholdComposition() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-custom"),
+            GregorianDate(2025, 1, 1),
+            SocioeconomicBackground.WORKING_CLASS,
+            parentCount = 1,
+            siblingCount = 2,
+        )
+
+        assertEquals(SocioeconomicBackground.WORKING_CLASS, initial.state.socioeconomicBackground)
+        assertEquals(4, initial.state.family.members.size)
+        assertEquals(1, initial.state.family.edges.count {
+            it.kind == com.dizzyvy.lrp.domain.family.FamilyEdgeKind.PARENT_OF
+        })
     }
 
     @Test

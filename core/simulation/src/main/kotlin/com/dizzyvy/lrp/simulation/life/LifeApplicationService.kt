@@ -71,7 +71,15 @@ class LifeApplicationService(
     private val annualLifeHandler:
         SystemCommandHandler<PlayableLifeState, AdvanceLifePayload, AdvanceLifeOutcome>? = null,
 ) {
-    fun createSeedLife(lifeId: LifeId, birthDate: GregorianDate): LifeApplicationSession {
+    fun createSeedLife(
+        lifeId: LifeId,
+        birthDate: GregorianDate,
+        socioeconomicBackground: SocioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
+        parentCount: Int = 2,
+        siblingCount: Int = 0,
+    ): LifeApplicationSession {
+        require(parentCount in 1..2) { "Household parent count must be one or two." }
+        require(siblingCount >= 0) { "Household sibling count cannot be negative." }
         val attributes = CharacterAttributes(
             health = AttributeValue(70),
             fitness = AttributeValue(60),
@@ -98,12 +106,12 @@ class LifeApplicationService(
                 HouseholdGenerationRequest(
                     lifeId = lifeId,
                     birthDate = birthDate,
-                    parentCount = 2,
-                    siblingCount = 0,
+                    parentCount = parentCount,
+                    siblingCount = siblingCount,
                 ),
             ),
             location = LocationReference(CountryId("sample-country"), null),
-            socioeconomicBackground = SocioeconomicBackground.MIDDLE_CLASS,
+            socioeconomicBackground = socioeconomicBackground,
             revision = SimulationRevision(1),
             education = EducationState(null, EducationStatus.NOT_ATTENDING),
             employment = EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),

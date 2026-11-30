@@ -42,6 +42,7 @@ import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
+import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -79,6 +80,11 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
     var saveStatus by remember { mutableStateOf("") }
     var activeLifeId by remember { mutableStateOf(LifeId("life-1")) }
     var savedLifeIds by remember { mutableStateOf<List<LifeId>>(emptyList()) }
+    var socioeconomicBackground by remember {
+        mutableStateOf(SocioeconomicBackground.MIDDLE_CLASS)
+    }
+    var parentCount by remember { mutableStateOf(2) }
+    var siblingCount by remember { mutableStateOf(0) }
     val service = remember { LifeApplicationService(AnnualLifeHandler()) }
     val coroutineScope = rememberCoroutineScope()
 
@@ -90,7 +96,13 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
 
     fun startLife() {
         activeLifeId = LifeId(UUID.randomUUID().toString())
-        session = service.createSeedLife(activeLifeId, currentDate)
+        session = service.createSeedLife(
+            activeLifeId,
+            currentDate,
+            socioeconomicBackground,
+            parentCount,
+            siblingCount,
+        )
         saveStatus = ""
     }
 
@@ -111,6 +123,45 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                 ) {
                     Text("New life", style = MaterialTheme.typography.titleLarge)
                     Text("Start a playable life from birth with a seed character and household.")
+                    Text("Socioeconomic background: $socioeconomicBackground")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = {
+                            val values = SocioeconomicBackground.entries
+                            val index = values.indexOf(socioeconomicBackground)
+                            socioeconomicBackground = values[
+                                if (index == 0) values.lastIndex else index - 1
+                            ]
+                        }) {
+                            Text("Previous")
+                        }
+                        Button(onClick = {
+                            val values = SocioeconomicBackground.entries
+                            val index = values.indexOf(socioeconomicBackground)
+                            socioeconomicBackground = values[
+                                if (index == values.lastIndex) 0 else index + 1
+                            ]
+                        }) {
+                            Text("Next")
+                        }
+                    }
+                    Text("Parents: $parentCount")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { parentCount = (parentCount - 1).coerceAtLeast(1) }) {
+                            Text("- Parent")
+                        }
+                        Button(onClick = { parentCount = (parentCount + 1).coerceAtMost(2) }) {
+                            Text("+ Parent")
+                        }
+                    }
+                    Text("Siblings: $siblingCount")
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { siblingCount = (siblingCount - 1).coerceAtLeast(0) }) {
+                            Text("- Sibling")
+                        }
+                        Button(onClick = { siblingCount = siblingCount + 1 }) {
+                            Text("+ Sibling")
+                        }
+                    }
                     Button(onClick = ::startLife) {
                         Text("Start Life")
                     }

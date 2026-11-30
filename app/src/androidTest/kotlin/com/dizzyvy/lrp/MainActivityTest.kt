@@ -76,4 +76,18 @@ class MainActivityTest {
         composeRule.onNodeWithText("Run Business Cycle").performClick()
         composeRule.onNodeWithText("Morgan Workshop: OPERATING").assertIsDisplayed()
     }
+
+    @Test
+    fun newLifeCanChooseHouseholdComposition() {
+        composeRule.onNodeWithText("Parents: 2").assertIsDisplayed()
+        composeRule.onNodeWithText("- Parent").performClick()
+        composeRule.onNodeWithText("Parents: 1").assertIsDisplayed()
+        composeRule.onNodeWithText("+ Sibling").performClick()
+        composeRule.onNodeWithText("Siblings: 1").assertIsDisplayed()
+        composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Alex Morgan").assertIsDisplayed()
+        composeRule.onNodeWithText("Family").performScrollTo()
+        composeRule.onNodeWithText("Family").performClick()
+        composeRule.onNodeWithText("Family members: 3").assertIsDisplayed()
+    }
 }
