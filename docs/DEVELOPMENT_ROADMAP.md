@@ -5,9 +5,9 @@ Status: execution baseline aligned with Master Game Design Specification v0.5.0 
 ## Current implementation checkpoint
 
 - Latest implementation source HEAD: `523d8e6b4bceff27d00748cbeef670b9c025ddd3`.
-- Latest documentation implementation checkpoint: `e4e267bee8d30d8a0cd5148b07198c0be8841be6`.
+- Latest documentation implementation checkpoint: `48b32e5ed328392f91a7b9d326696bff848b437a`.
 - Current branch: `main`.
-- Latest documentation quick validation: [46510798677](https://github.com/dizzyvy/LRP/actions/runs/46510798677).
+- Latest documentation quick validation: [46514061371](https://github.com/dizzyvy/LRP/actions/runs/46514061371).
 - Latest full validation: [46491848079](https://github.com/dizzyvy/LRP/actions/runs/46491848079), passing build/lint/JVM and API 23/API 36 instrumentation.
 - M0: complete.
 - M1: partial; domain/simulation foundations and canonical persistence integration remain incomplete.

@@ -11,9 +11,9 @@
 | Design baseline | LRP Master Game Design Specification 0.5.0 |
 | Decision coverage | Decisions 001-064 |
 | Date | 2026-11-28 |
-| Purpose | Approved technical baseline for subsequent development; not implementation authorization |
+| Purpose | Approved technical baseline for subsequent development; implementation authorization is governed separately and later by the project owner's autonomous-development authorization |
 
-The project owner approved this specification on 2026-11-29 as the technical architecture baseline for subsequent development. Approval is limited to the technical architecture; it does not change or supersede the master game-design specification, authorize M0 or implementation, or approve unresolved gameplay decisions. In a conflict, the confirmed game-design decision governs.
+The project owner approved this specification on 2026-11-29 as the technical architecture baseline for subsequent development. That approval is limited to the technical architecture and does not change or supersede the master game-design specification or approve unresolved gameplay decisions. The later November 29 implementation authorization does not amend this architecture. In a conflict, the confirmed game-design decision governs.
 
 > Historical clarification: The repository-observation and implementation-authorization language below describes the state and process at the time this document was prepared. A later owner authorization allowed full autonomous implementation and production publication under the safeguards in `.github/copilot-instructions.md`. That later authorization does not amend the approved architecture or answer unresolved gameplay decisions.
 
@@ -172,7 +172,7 @@ Compose screens initially live in `:app`, grouped under `ui/dashboard`, `timelin
 
 The application composition root registers all system handlers and infrastructure adapters. `:core:simulation` depends on handler contracts rather than concrete system modules; `:game:systems` implements those contracts. This prevents a coordinator/system dependency cycle.
 
-**Implementation configuration still open:** Kotlin, Compose, Room and the module boundaries are specified by this approved baseline; SDK levels and dependency versions are not yet selected in project configuration. Separate explicit project-owner authorization is required before creating or changing implementation files. If later evidence justifies splitting `:game:systems`, extract a subsystem only when its contract and ownership are stable.
+**Implementation configuration status:** Kotlin, Compose, Room and the module boundaries are specified by this approved baseline, and the current project pins concrete SDK levels and dependency versions. Lower-level implementation choices may be made autonomously when they remain reversible and do not change gameplay, saving guarantees or user-data behavior. If later evidence justifies splitting `:game:systems`, extract a subsystem only when its contract and ownership are stable.
 
 ## 4. Domain model and content architecture
 
@@ -663,4 +663,4 @@ The project owner has approved the recommended Kotlin/Compose modular monolith, 
 
 This specification is subordinate to the master design specification. Any conflict is resolved in favor of confirmed design decisions and must be recorded here as an architecture consequence, not “fixed” by weakening gameplay requirements. Keep recommendations distinguishable from approvals. Update this document only through an authorized documentation change; update the requirements mapping when architecture boundaries change. A requirement is not implemented merely because a module, interface, screen or placeholder exists.
 
-**This is the approved technical architecture baseline only. It creates no Android project, source code, dependency configuration, workflow or build artifact, and does not authorize M0 or gameplay/application implementation.**
+**This is the approved technical architecture baseline. At the time of its original approval it created no Android project or implementation authorization; the later project-owner autonomous-development authorization governs routine implementation and publication under the safeguards in `.github/copilot-instructions.md`. This architecture does not amend gameplay decisions or approve unresolved design details.**
