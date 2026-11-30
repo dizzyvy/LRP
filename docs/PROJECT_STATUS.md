@@ -60,6 +60,7 @@ Latest full validation [46491848079](https://github.com/dizzyvy/LRP/actions/runs
 
 - `LifeApplicationService` creates a seed life and advances one civil year: source implemented, unit and instrumentation verified.
 - Annual advancement delegates through `AnnualLifeHandler`: source implemented and hosted quick/full build verified.
+- Annual, relationship, education and employment actions now execute through per-life in-memory `SimulationCoordinator` instances: source implemented and focused retry tests added; durable journal/snapshot recovery remains outstanding.
 - Life-stage-derived UI: source implemented and instrumentation verified.
 - Specialized time scales, within-year activities and scheduled life-stage transitions: partial or not implemented.
 

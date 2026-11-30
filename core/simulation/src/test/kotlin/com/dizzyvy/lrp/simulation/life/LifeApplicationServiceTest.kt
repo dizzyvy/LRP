@@ -22,6 +22,9 @@ import com.dizzyvy.lrp.domain.succession.SuccessionStatus
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.business.BusinessStatus
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.simulation.SimulationRevision
+import com.dizzyvy.lrp.game.life.AnnualLifeHandler
+import com.dizzyvy.lrp.game.relationships.RelationshipHandler
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -44,6 +47,22 @@ class LifeApplicationServiceTest {
                 .years,
         )
         assertEquals(2, advanced.timeline.size)
+    }
+
+    @Test
+    fun annualCoordinatorDeduplicatesRetryForTheSameCommand() {
+        val service = LifeApplicationService(AnnualLifeHandler())
+        val initial = service.createSeedLife(
+            LifeId("life-coordinator"),
+            GregorianDate(2025, 1, 1),
+        )
+
+        val first = service.advanceOneYear(initial)
+        val duplicate = service.advanceOneYear(initial)
+
+        assertEquals(GregorianDate(2026, 1, 1), first.currentDate)
+        assertEquals(GregorianDate(2026, 1, 1), duplicate.currentDate)
+        assertEquals(SimulationRevision(2), duplicate.state.revision)
     }
 
     @Test
@@ -141,6 +160,37 @@ class LifeApplicationServiceTest {
         assertEquals(60, relationship.dimension(RelationshipDimension.AFFECTION)?.value)
         assertEquals(70, relationship.dimension(RelationshipDimension.TRUST)?.value)
         assertEquals(3, trust.state.revision.value)
+    }
+
+    @Test
+    fun relationshipCoordinatorDeduplicatesRetryForTheSameCommand() {
+        val service = LifeApplicationService(
+            relationshipHandler = RelationshipHandler(),
+        )
+        val initial = service.createSeedLife(
+            LifeId("life-relationship-coordinator"),
+            GregorianDate(2025, 1, 1),
+        )
+        val first = service.updateRelationshipDimension(
+            initial,
+            FamilyMemberId("playable"),
+            FamilyMemberId("parent-1"),
+            RelationshipDimension.AFFECTION,
+            RelationshipValue(65),
+        )
+        val duplicate = service.updateRelationshipDimension(
+            initial,
+            FamilyMemberId("playable"),
+            FamilyMemberId("parent-1"),
+            RelationshipDimension.AFFECTION,
+            RelationshipValue(65),
+        )
+
+        assertEquals(65, first.state.relationships.single()
+            .dimension(RelationshipDimension.AFFECTION)?.value)
+        assertEquals(SimulationRevision(2), duplicate.state.revision)
+        assertEquals(65, duplicate.state.relationships.single()
+            .dimension(RelationshipDimension.AFFECTION)?.value)
     }
 
     @Test

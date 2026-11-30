@@ -10,4 +10,5 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:contracts"))
     testImplementation(libs.junit)
+    testImplementation(project(":game:systems"))
 }

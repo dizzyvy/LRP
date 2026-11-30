@@ -57,7 +57,6 @@ import com.dizzyvy.lrp.domain.business.BusinessStatus
 import com.dizzyvy.lrp.contracts.commands.CommandRequest
 import com.dizzyvy.lrp.contracts.life.AdvanceLifeOutcome
 import com.dizzyvy.lrp.contracts.life.AdvanceLifePayload
-import com.dizzyvy.lrp.contracts.simulation.CommandDisposition
 import com.dizzyvy.lrp.contracts.simulation.SystemCommandHandler
 import com.dizzyvy.lrp.domain.identity.CommandId
 import com.dizzyvy.lrp.contracts.relationships.UpdateRelationshipPayload
@@ -66,6 +65,8 @@ import com.dizzyvy.lrp.contracts.career.UpdateEducationPayload
 import com.dizzyvy.lrp.contracts.career.UpdateEducationOutcome
 import com.dizzyvy.lrp.contracts.career.UpdateEmploymentPayload
 import com.dizzyvy.lrp.contracts.career.UpdateEmploymentOutcome
+import com.dizzyvy.lrp.simulation.coordinator.CoordinatorResult
+import com.dizzyvy.lrp.simulation.coordinator.SimulationCoordinator
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
@@ -83,6 +84,14 @@ class LifeApplicationService(
     private val employmentHandler:
         SystemCommandHandler<PlayableLifeState, UpdateEmploymentPayload, UpdateEmploymentOutcome>? = null,
 ) {
+    private val annualCoordinators =
+        mutableMapOf<LifeId, SimulationCoordinator<PlayableLifeState, AdvanceLifePayload, AdvanceLifeOutcome>>()
+    private val relationshipCoordinators =
+        mutableMapOf<LifeId, SimulationCoordinator<PlayableLifeState, UpdateRelationshipPayload, UpdateRelationshipOutcome>>()
+    private val educationCoordinators =
+        mutableMapOf<LifeId, SimulationCoordinator<PlayableLifeState, UpdateEducationPayload, UpdateEducationOutcome>>()
+    private val employmentCoordinators =
+        mutableMapOf<LifeId, SimulationCoordinator<PlayableLifeState, UpdateEmploymentPayload, UpdateEmploymentOutcome>>()
     fun createSeedLife(
         lifeId: LifeId,
         birthDate: GregorianDate,
@@ -180,20 +189,30 @@ class LifeApplicationService(
                 baseRevision = session.state.revision,
                 payload = AdvanceLifePayload(nextDate),
             )
-            val result = annualLifeHandler.handle(
-                session.state,
-                session.state.revision,
-                request,
-            )
-            if (result.disposition != CommandDisposition.COMPLETED) {
-                throw IllegalStateException("Annual life advancement was rejected.")
+            val coordinator = annualCoordinators.getOrPut(session.state.lifeId) {
+                SimulationCoordinator(
+                    session.state.lifeId,
+                    session.state,
+                    session.state.revision,
+                )
             }
-            return session.copy(
-                state = result.nextState,
-                currentDate = result.outcome?.nextDate ?: nextDate,
-                timeline = session.timeline +
-                    "Age ${nextAge.years}: A new year of life began.",
+            val result = coordinator.execute(
+                request,
+                annualLifeHandler,
             )
+            return when (result) {
+                is CoordinatorResult.Committed -> {
+                    val state = coordinator.snapshot().state
+                    session.copy(
+                        state = state,
+                        currentDate = result.receipt.outcome.nextDate,
+                        timeline = session.timeline +
+                            "Age ${nextAge.years}: A new year of life began.",
+                    )
+                }
+                is CoordinatorResult.Rejected -> throw IllegalStateException(result.reason)
+                is CoordinatorResult.Cancelled -> throw IllegalStateException(result.reason)
+            }
         }
         return session.copy(
             state = session.state.copy(revision = session.state.revision.next()),
@@ -214,15 +233,24 @@ class LifeApplicationService(
                 baseRevision = session.state.revision,
                 payload = UpdateEducationPayload(education),
             )
-            val result = educationHandler.handle(
-                session.state,
-                session.state.revision,
-                request,
-            )
-            if (result.disposition != CommandDisposition.COMPLETED) {
-                throw IllegalArgumentException("Education update was rejected.")
+            val coordinator = educationCoordinators.getOrPut(session.state.lifeId) {
+                SimulationCoordinator(
+                    session.state.lifeId,
+                    session.state,
+                    session.state.revision,
+                )
             }
-            return session.copy(state = result.nextState)
+            val result = coordinator.execute(
+                request,
+                educationHandler,
+            )
+            return when (result) {
+                is CoordinatorResult.Committed -> session.copy(
+                    state = coordinator.snapshot().state,
+                )
+                is CoordinatorResult.Rejected -> throw IllegalArgumentException(result.reason)
+                is CoordinatorResult.Cancelled -> throw IllegalArgumentException(result.reason)
+            }
         }
         return session.copy(
             state = session.state.copy(
@@ -243,15 +271,24 @@ class LifeApplicationService(
                 baseRevision = session.state.revision,
                 payload = UpdateEmploymentPayload(employment),
             )
-            val result = employmentHandler.handle(
-                session.state,
-                session.state.revision,
-                request,
-            )
-            if (result.disposition != CommandDisposition.COMPLETED) {
-                throw IllegalArgumentException("Employment update was rejected.")
+            val coordinator = employmentCoordinators.getOrPut(session.state.lifeId) {
+                SimulationCoordinator(
+                    session.state.lifeId,
+                    session.state,
+                    session.state.revision,
+                )
             }
-            return session.copy(state = result.nextState)
+            val result = coordinator.execute(
+                request,
+                employmentHandler,
+            )
+            return when (result) {
+                is CoordinatorResult.Committed -> session.copy(
+                    state = coordinator.snapshot().state,
+                )
+                is CoordinatorResult.Rejected -> throw IllegalArgumentException(result.reason)
+                is CoordinatorResult.Cancelled -> throw IllegalArgumentException(result.reason)
+            }
         }
         return session.copy(
             state = session.state.copy(
@@ -277,15 +314,24 @@ class LifeApplicationService(
                 baseRevision = session.state.revision,
                 payload = UpdateRelationshipPayload(actorId, targetId, dimension, value),
             )
-            val result = relationshipHandler.handle(
-                session.state,
-                session.state.revision,
-                request,
-            )
-            if (result.disposition != CommandDisposition.COMPLETED) {
-                throw IllegalArgumentException("Relationship update was rejected.")
+            val coordinator = relationshipCoordinators.getOrPut(session.state.lifeId) {
+                SimulationCoordinator(
+                    session.state.lifeId,
+                    session.state,
+                    session.state.revision,
+                )
             }
-            return session.copy(state = result.nextState)
+            val result = coordinator.execute(
+                request,
+                relationshipHandler,
+            )
+            return when (result) {
+                is CoordinatorResult.Committed -> session.copy(
+                    state = coordinator.snapshot().state,
+                )
+                is CoordinatorResult.Rejected -> throw IllegalArgumentException(result.reason)
+                is CoordinatorResult.Cancelled -> throw IllegalArgumentException(result.reason)
+            }
         }
         val existing = session.state.relationships.find {
             it.actorId == actorId && it.targetId == targetId
