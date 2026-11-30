@@ -72,7 +72,7 @@ class EconomyModelsTest {
         )
 
         val updated = ledger.post(transaction)
-        assertEquals(1100, updated.balances[AccountId("cash")]?.balanceMinorUnits)
-        assertEquals(-100, updated.balances[AccountId("income")]?.balanceMinorUnits)
+        assertEquals(1100L, updated.balances[AccountId("cash")]?.balanceMinorUnits)
+        assertEquals(-100L, updated.balances[AccountId("income")]?.balanceMinorUnits)
     }
 }
