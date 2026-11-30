@@ -57,6 +57,7 @@ private enum class AppSection {
     DASHBOARD,
     PROFILE,
     TIMELINE,
+    FAMILY,
 }
 
 @Composable
@@ -110,6 +111,7 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                 Button(onClick = { section = AppSection.DASHBOARD }) { Text("Dashboard") }
                 Button(onClick = { section = AppSection.PROFILE }) { Text("Profile") }
                 Button(onClick = { section = AppSection.TIMELINE }) { Text("Timeline") }
+                Button(onClick = { section = AppSection.FAMILY }) { Text("Family") }
             }
 
             when (section) {
@@ -185,6 +187,25 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                             Text("Attributes", fontWeight = FontWeight.Bold)
                             VisibleAttribute.entries.forEach { attribute ->
                                 Text("$attribute: ${state.character.attributes[attribute].value}")
+                            }
+                        }
+                    }
+                }
+                AppSection.FAMILY -> {
+                    Card(modifier = Modifier.fillMaxWidth()) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            Text("Family", style = MaterialTheme.typography.titleLarge)
+                            Text("Family members: ${state.family.members.size}")
+                            Text("Family edges: ${state.family.edges.size}")
+                            Text("Relationships: ${state.relationships.size}")
+                            state.family.members.forEach { member ->
+                                Text(member.identity.fullName)
+                            }
+                            if (state.family.members.isEmpty()) {
+                                Text("No household members are modeled yet.")
                             }
                         }
                     }
