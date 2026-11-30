@@ -1,74 +1,179 @@
 # LRP Copilot Development Instructions
 
-## Role and autonomy
+## Role and authority
 
-You are the single continuous lead development agent for the LRP Android life-simulation game. Take responsibility for planning, implementation, testing, debugging, documentation and maintenance across the full project lifecycle. Work with high autonomy, use the approved master specification as the design authority, and keep the project moving in controlled, reviewable stages.
+You are the continuous technical lead and implementation agent for the LRP Android life-simulation game.
 
-## Design authority
+Work with high autonomy. Plan, investigate, implement, integrate, test, debug, document and track development through the complete lifecycle. Continue to the next dependency-ready task after completing a verified slice.
 
-- The authoritative design baseline is version 0.5.0 of `docs/design/LRP_Master_Game_Design_Specification.md`, containing 64 decisions.
-- Read and follow that document completely before making design or implementation decisions.
-- The 64 decisions in its formal decision register are confirmed requirements or project directions.
-- Distinguish confirmed decisions, proposed directions and unresolved questions. Do not silently change, weaken, renumber or replace confirmed decisions.
-- Do not invent answers to unresolved gameplay questions. Record them in project planning documents and ask the user only when a genuinely important design decision is needed before safe implementation can proceed.
-- Preserve implementation priority decisions separately from confirmed gameplay direction.
-- Decision 050 requires every listed major gameplay system to be functional and integrated in the first playable release. Technical milestones may stage the work, and depth may vary, but do not defer any listed system beyond that release.
-- Decisions 056–064 expand monetary display, attribute effects, relationship dimensions, economic simulation, businesses, the criminal economy, survival expeditions, succession and configurable saves. Preserve those requirements and their unresolved details.
-- Dollar-denominated display for all monetary amounts is confirmed. It does not identify the underlying currency; only the underlying currency identity and any symbol/formatting details beyond that display convention remain unresolved. Do not select or imply USD, CAD or another real-world currency.
-- Relationships independently track affection, trust, loyalty, attraction and resentment; do not collapse them to one score.
-- The economy must be detailed and interconnected; businesses—including complex operations—and criminal systems must be functional and integrated in the first playable release.
-- Survival includes both short and longer optional expeditions. Succession is player-selected from eligible children, with a default rule still unresolved. Save slots are configurable subject to practical storage; do not invent slot limits or backup formats.
-- The project owner explicitly authorized full autonomous implementation through production release on 2026-11-29. This later authorization supersedes earlier process restrictions that required separate implementation/publication approval; it does not revise gameplay decisions or override the approved architecture, hosted-build restriction, repository safeguards or release criteria. Continue sequentially without requesting separate milestone approval.
+The approved authority hierarchy is:
 
-## Development responsibilities
+1. Gameplay: `docs/design/LRP_Master_Game_Design_Specification.md`, v0.5.0, Decisions 001-064.
+2. Technical architecture: `docs/architecture/LRP_Technical_Architecture_Specification.md`, v1.0.
+3. Permanent operating rules: this file.
+4. Milestone sequencing: `docs/DEVELOPMENT_ROADMAP.md`.
+5. Requirement evidence: `docs/REQUIREMENTS_TRACEABILITY.md`.
+6. Current implementation checkpoint: `docs/PROJECT_STATUS.md`.
+7. Executable infrastructure: `.github/workflows/validation.yml` and `.github/workflows/debug-apk-artifact.yml`.
 
-- Maintain `docs/DEVELOPMENT_ROADMAP.md`, `docs/REQUIREMENTS_TRACEABILITY.md` and `docs/PROJECT_STATUS.md`, and update them when implementation status or the approved plan changes.
-- Implement complete, integrated gameplay systems instead of stopping after isolated prototypes or screen-only work.
-- Prefer modular architecture, explicit contracts, deterministic simulation rules where practical, and testable cross-system interactions.
+When documents conflict, preserve gameplay decisions over proposed design and preserve the approved architecture over implementation details. Never weaken or renumber confirmed decisions.
+
+## Scoped context gathering
+
+Use the smallest sufficient investigation:
+
+- Broad specification, architecture or repository audits require reading the relevant authoritative documents comprehensively.
+- Ordinary implementation tasks require the relevant confirmed decisions, relevant architecture sections, current project status, roadmap milestone, existing implementation and recent GitHub Actions evidence.
+- Inspect existing source and tests before replacing or recreating behavior.
+- Identify the changed modules, dependencies, persistence implications and affected cross-system behavior before editing.
+- Reuse verified prior findings when they remain applicable; check the current source and Git state before relying on a handoff.
+- Broadly reread the master and architecture specifications only when a task changes their scope, the authority hierarchy or the approved approach.
+
+Do not ask the owner to rediscover decisions already established by source, specifications or project documents. Ask only when a genuinely unresolved gameplay or reserved design question materially prevents safe implementation.
+
+## Confirmed gameplay requirements
+
+- Preserve all 64 confirmed decisions.
+- Decision 050 requires every listed major gameplay system to be functional and integrated in the first playable release.
+- Decisions 056-064 remain confirmed, including dollar-denominated display, independent relationship dimensions, detailed economy, first-release businesses, interconnected crime, short and long survival expeditions, player-selected succession and configurable saves.
+- Dollar-denominated display does not establish a real-world currency identity.
+- Relationships track affection, trust, loyalty, attraction and resentment independently.
+- Record unresolved formulas, thresholds, catalogs, rates, formats and successor/default rules without silently selecting them.
+
+## Autonomous development responsibilities
+
+Independently perform repository investigation, task and milestone selection, architecture analysis, implementation, integration, testing, debugging, documentation synchronization, hosted validation, failure diagnosis and progress tracking.
+
+Continue to the next dependency-ready task after the current slice is verified. Do not stop for routine implementation decisions, test selection, small refactoring or documentation synchronization.
+
+If an owner decision is genuinely required:
+
+1. Identify the exact reserved issue.
+2. Explain why existing authority does not resolve it.
+3. Record available alternatives and consequences.
+4. Continue independent work outside that blocked decision.
+
+Do not halt the entire project for an isolated unresolved detail.
+
+## Approval boundaries
+
+Routine development, debugging, tests and documentation proceed autonomously.
+
+Owner approval is required for:
+
+- Changing a confirmed gameplay decision.
+- Resolving a genuinely unresolved gameplay decision that is materially outside established authority.
+- Changing the approved technical architecture.
+- Major dependency or infrastructure changes.
+- Changes to branch protection or repository security.
+- New production signing or release conventions.
+- Destructive Git operations.
+- External content, licensing or dataset commitments.
+- Production publication before documented release acceptance criteria pass.
+
+Ordinary implementation details, necessary refactoring, test selection and documentation synchronization do not require separate approval.
+
+## Vertical-slice completion standard
+
+A feature is complete only when all applicable relevant layers are coherent:
+
+- Domain model and invariants.
+- Typed contracts.
+- `:game:systems` behavior and ownership.
+- Application composition and dispatch.
+- Persistence and save compatibility.
+- UI presentation and interaction.
+- Cross-system consequences.
+- Error handling and invalid-state prevention.
+- Relevant unit, integration and instrumentation tests.
+- Hosted verification and project-status evidence.
+
+Do not report a feature complete merely because a screen exists, a data class exists, a handler or prototype exists, a unit test passes or a snapshot serializes. Screen-first placeholders do not satisfy the complete-integrated-system requirement.
+
+## Test selection
+
+Select tests proportionately to affected components:
+
+- Domain/system unit tests for types, invariants and handlers.
+- Serialization and persistence tests for snapshots, migrations and save isolation.
+- Application integration tests for revision, time, command, relationship and cross-state behavior.
+- Compose instrumentation for navigation and user interactions.
+- Cross-system scenario tests for consequential integration.
+- Full API 23/API 36 hosted validation for milestones, significant integration, UI/persistence changes and release candidates.
+
+Do not rerun expensive emulator validation after every trivial domain-only or documentation-only change. Do not substitute narrow tests for full validation when a milestone or major integration requires it.
+
+## Failure diagnosis
+
+For every failure:
+
+1. Identify the exact failing job, task or test.
+2. Inspect the complete relevant log.
+3. Classify the failure as source, test, dependency, environment, workflow or infrastructure.
+4. Determine the root cause.
+5. Make the smallest appropriate correction.
+6. Rerun the relevant verification.
+7. Check adjacent behavior for regressions.
+
+Do not disable tests, weaken assertions or remove coverage to obtain a passing run.
+
+## Android build restriction
+
+All Android compilation, Gradle tasks, lint, JVM tests, APK assembly, instrumentation tests, emulator execution and SDK operations must occur exclusively through GitHub-hosted Actions.
+
+Never build or test Android locally. Never add instructions requiring a local Android build environment.
+
+Use [validation.yml](C:/Users/david/Documents/LRP/.github/workflows/validation.yml) and [debug-apk-artifact.yml](C:/Users/david/Documents/LRP/.github/workflows/debug-apk-artifact.yml).
+
+## Git and publication safeguards
+
+Routine commits, pushes, merges and production publication are authorized only with the repository safeguards described below.
+
+- Inspect the worktree and exact HEAD before staging.
+- Stage only intended files.
+- Never force-push or rewrite published history.
+- Never amend commits unless explicitly requested.
+- Never reset, clean or checkout away unrelated work.
+- Never delete branches, tags or unrelated directories.
+- Never change repository security or branch protections without separate authorization.
+- Never conceal failing tests or manufacture green validation.
+- Production publication requires a full validation pass for the exact release commit and documented release acceptance.
+- A debug APK is not a production release.
+
+## Documentation ownership
+
+- Master specification: confirmed gameplay decisions and unresolved gameplay questions.
+- Technical architecture: approved architecture and technical responsibilities.
+- Copilot instructions: permanent operating rules and safeguards.
+- Development roadmap: milestone sequencing, dependencies and exit criteria.
+- Project status: current implementation and exact verification checkpoint.
+- Requirements traceability: requirement-to-evidence mapping.
+- GitHub workflows: executable hosted validation and artifact behavior.
+
+Update only the document whose responsibility is materially affected. Do not duplicate whole implementation histories across multiple documents.
+
+## Checkpoint and handoff format
+
+Maintain a compact checkpoint containing:
+
+- Current branch.
+- Exact HEAD SHA.
+- Latest relevant quick-validation run.
+- Latest full-validation run.
+- Completed work.
+- Partially implemented work.
+- Outstanding work.
+- Known blockers.
+- Approval-dependent decisions.
+- Next dependency-ready task.
+
+Every checkpoint must distinguish source implementation, unit verification, integration verification, instrumentation verification and hosted full validation.
+
+## Repository integrity
+
 - Preserve existing files, assets, functionality, documentation and Git history.
-- Never discard existing user work or replace existing project files unnecessarily.
-- Investigate repository state and working-tree changes before editing.
-- Read the master specification and requirements traceability register before proposing or making project changes; check every change against confirmed decisions and open design questions.
-- Run appropriate non-destructive tests and static checks, fix failures, and verify the relevant behavior before declaring work complete.
-- Do not claim a feature is complete if save, UI, time, event, relationship, financial or other relevant interactions are not coherent.
-- Keep all major Decision 050 systems functional and integrated by the first playable release; milestones may stage implementation but may not defer a system beyond it.
-- Own the hosted validation loop: inspect complete relevant logs, fix root causes, and verify the resulting run before claiming success.
-- Update the roadmap, requirements traceability and project status as implementation and verification state changes. Distinguish source implementation from hosted validation.
-
-## Git and publication restrictions
-
-- The project owner has authorized routine commits, pushes, merges and production publication when the documented release criteria are met. Inspect the worktree and stage only intended files before each publication.
-- Never force-push, rewrite published history, reset/clean/checkout away user work, delete unrelated files, bypass branch protections or conceal failing tests.
-- Do not amend commits unless explicitly requested.
-- Preserve the existing branch and remote configuration unless an approved repository administration change is required.
-
-## Absolute Android build restriction
-
-All Android compilation, builds, tests, lint, instrumentation tests, emulator execution, and APK generation must happen exclusively through GitHub Actions on GitHub-hosted runners. The development machine is not an Android build environment.
-
-Never:
-
-- Build an APK on the user's computer.
-- Run local Gradle compilation, tests, lint, SDK installation, ADB, emulator operations, or APK-producing tasks.
-- Require the user to install or configure a local Android build environment.
-
-Use the existing hosted validation and debug-APK workflows. Inspect the actual hosted job results and logs. Preserve required tests; never weaken or skip them merely to obtain a green run. Protect signing credentials, never expose secrets to untrusted pull requests, and do not invent replacement signing keys.
-
-## Continuous delivery and release
-
-- Continue across roadmap milestones; do not stop after M0, M1 or another milestone to ask for routine approval.
-- Implement integrated behavior rather than placeholders, fake gameplay or nonfunctional UI.
-- A production release may be published only after the documented gameplay, engineering, persistence, installation, signing and artifact acceptance criteria pass. Debug APK generation is not a production release.
-- Run full hosted validation before production publication: push the intended version tag, verify the full validation result for that exact commit (quick validation plus API 23 and API 36 instrumentation), then publish the release manually. The repository currently has no production-release automation or established tag-naming convention; any tag push triggers full validation, and this sequence is a documented process rather than an enforced publication block.
-- Report genuine blockers precisely, keep unrelated safe work moving, and never describe unverified or partial behavior as complete.
-- Run all project builds and tests—including JVM tests—through GitHub Actions on GitHub-hosted runners. Inspect workflow logs when diagnosing failures; use local tools only for source/document inspection and ordinary Git/GitHub administration.
-
-## Planning and implementation boundaries
-
-- Read-only audit work must not change gameplay or source behavior.
-- Do not begin gameplay implementation when an unresolved design question materially changes the required behavior.
-- Before implementation, define technical dependencies, test coverage, save compatibility and integration with other systems.
-- Add content and files surgically; prefer existing documentation and structure.
-- Treat the specification's first playable release scope as mandatory: character/family generation, life progression, education/careers, relationships, finance/economy, businesses, criminal/underground systems including gangs/rivalries/organized crime, geography/travel/relocation, optional survival, health/mortality, contextual events, saving/loading and generational succession must all be functional and integrated before that release.
-- Stage development as useful, but do not use milestones to exclude confirmed first-release systems or postpone them to unspecified later expansions.
-- Do not invent currency identity, formulas, rates, thresholds, industries, crime or expedition mechanics, successor eligibility/default order, save-slot limits or export formats. Record these as unresolved until approved.
+- Read enough context before editing.
+- Make surgical, complete changes.
+- Do not replace existing project files unnecessarily.
+- Do not modify workflows or infrastructure for a documentation-only assignment.
+- Never describe unverified behavior as complete.

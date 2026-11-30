@@ -15,10 +15,12 @@
 
 The project owner approved this specification on 2026-11-29 as the technical architecture baseline for subsequent development. Approval is limited to the technical architecture; it does not change or supersede the master game-design specification, authorize M0 or implementation, or approve unresolved gameplay decisions. In a conflict, the confirmed game-design decision governs.
 
+> Historical clarification: The repository-observation and implementation-authorization language below describes the state and process at the time this document was prepared. A later owner authorization allowed full autonomous implementation and production publication under the safeguards in `.github/copilot-instructions.md`. That later authorization does not amend the approved architecture or answer unresolved gameplay decisions.
+
 ### Terminology
 
 - **Confirmed requirement**: a requirement from the master specification or permanent project instructions.
-- **Approved technical baseline**: the technical approach approved in this specification; implementation still requires separate explicit project-owner authorization.
+- **Approved technical baseline**: the technical approach approved in this specification. Implementation responsibility and later owner authorization are recorded in `.github/copilot-instructions.md`; this term does not grant permission to change the architecture.
 - **Open decision**: a matter not settled by the design baseline and not to be silently decided in code.
 - **Implementation detail**: a lower-level choice that may be selected during implementation if it does not change gameplay; record it and test it.
 
@@ -52,6 +54,8 @@ docs/design/LRP_Master_Game_Design_Specification.md
 There is no application source, Android project, Gradle configuration, dependency manifest, test suite, GitHub Actions workflow, README, or asset/content data in the inspected workspace. Consequently, no existing code architecture, dependency versions, tests, workflow settings, or content sources can be verified. The roadmap's Kotlin/Jetpack Compose architecture remains an unimplemented proposal; this specification is the approved technical baseline.
 
 No Git operation, source/configuration edit, dependency installation, Android/Gradle command, or APK build was performed during preparation of this architecture specification.
+
+**Current-state clarification:** The repository snapshot above is historical. As of 2026-11-30, the approved module skeleton exists, application source and Room infrastructure are present, and hosted validation is operational. These later implementation facts do not change the approved architecture. Current implementation and verification state belongs in `docs/PROJECT_STATUS.md`, while milestone sequencing belongs in `docs/DEVELOPMENT_ROADMAP.md`.
 
 ## 2. Architecture overview
 
@@ -653,7 +657,7 @@ Do not silently decide: underlying currency identity; exact monetary symbol/form
 
 ### 16.2 Approved technical baseline and remaining setup choices
 
-The project owner has approved the recommended Kotlin/Compose modular monolith, module contracts, deterministic discrete-event coordinator, Room/SQLite plus versioned snapshots/history, content schema/versioning, NPC tiers and CI workflow separation as the technical baseline in this specification. SDK/device targets and concrete dependency/toolchain versions remain unselected and should be settled before project setup. Lower-level choices can be settled during implementation only when they are reversible and do not change gameplay, saving guarantees or user data behavior; implementation still requires separate explicit project-owner authorization.
+The project owner has approved the recommended Kotlin/Compose modular monolith, module contracts, deterministic discrete-event coordinator, Room/SQLite plus versioned snapshots/history, content schema/versioning, NPC tiers and CI workflow separation as the technical baseline in this specification. SDK/device targets and concrete dependency/toolchain versions are now implemented and verified in the project. Lower-level choices can be settled during implementation only when they are reversible and do not change gameplay, saving guarantees or user data behavior. Later owner authorization governs routine implementation and production publication; it does not amend this approved architecture.
 
 ## 17. Change control
 

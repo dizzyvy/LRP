@@ -2,6 +2,19 @@
 
 Status: execution baseline aligned with Master Game Design Specification v0.5.0 (64 confirmed decisions) and Technical Architecture Specification v1.0, approved on 2026-11-29. M0 is complete; the project owner explicitly authorized autonomous development through production release on 2026-11-29. M1 is in progress.
 
+## Current implementation checkpoint
+
+- Exact HEAD: `523d8e6b4bceff27d00748cbeef670b9c025ddd3`.
+- Current branch: `main`.
+- Latest quick validation: [46491390484](https://github.com/dizzyvy/LRP/actions/runs/46491390484).
+- Latest full validation: [46491848079](https://github.com/dizzyvy/LRP/actions/runs/46491848079), passing build/lint/JVM and API 23/API 36 instrumentation.
+- M0: complete.
+- M1: partial; domain/simulation foundations and canonical persistence integration remain incomplete.
+- M2-M7: source/prototype foundations exist, but full first-release depth and integration remain incomplete.
+- M8: not started.
+
+This checkpoint supplements, rather than replaces, milestone history below.
+
 ## Execution principles
 
 - Build only from confirmed requirements or explicitly approved implementation choices.
@@ -56,7 +69,7 @@ Exit criteria: **complete** as verified by the hosted runs above. The debug arti
 
 Goal: establish shared state and simulation contracts required by all release systems.
 
-Current status: in progress. Pure-domain age-to-life-stage classification passed hosted validation in [run 46306077306](https://github.com/dizzyvy/LRP/actions/runs/46306077306). The seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`. Versioned SplitMix64 streams and the consumer-facing `RandomSource` contract passed hosted validation in [run 46311432704](https://github.com/dizzyvy/LRP/actions/runs/46311432704). Opaque typed `LifeId` and its use in RNG scoping passed the domain/simulation JVM and API 23/36 instrumentation jobs in [run 46312133835](https://github.com/dizzyvy/LRP/actions/runs/46312133835). The `RandomSource` contract now exposes versioned snapshots and a supported-version resume factory; focused replay tests passed quick hosted validation in [run 46329227288](https://github.com/dizzyvy/LRP/actions/runs/46329227288), while durable RNG persistence remains outstanding. The versioned calendar-policy contract, Gregorian date arithmetic, date-derived age/birthday rules and life-scoped monotonic simulation clock passed build/lint/JVM validation and both API 23/36 instrumentation jobs in [full hosted run 46323732972](https://github.com/dizzyvy/LRP/actions/runs/46323732972) for commit `ee73887e671d2ff4add1cfceea6f2de6f0fe3c30`. Typed command IDs/revisions and payload-bound journal state transitions passed build/lint/JVM validation and both emulator jobs in [full hosted run 46325998786](https://github.com/dizzyvy/LRP/actions/runs/46325998786) for commit `15826a3b90d21ca7b694d956bad98d56971b32c4`. A generic scheduler for stable due-event ordering, cancellation/invalidation, replacement and queue snapshots passed quick build/lint/JVM validation in [run 46327774274](https://github.com/dizzyvy/LRP/actions/runs/46327774274) for commit `2551e49db99ab01e51ecab1cb12ee827f081f8b3`; gameplay priority/phase mappings, event handlers and durable schedule persistence are not implemented. An in-memory per-life transaction coordinator now composes typed handlers, revision checks, retry deduplication and journal receipts; its focused tests passed quick hosted validation in [run 46333373557](https://github.com/dizzyvy/LRP/actions/runs/46333373557). A versioned per-life opaque snapshot contract and Room repository passed quick hosted validation in [run 46334325085](https://github.com/dizzyvy/LRP/actions/runs/46334325085). Append-only chronological life-history facts and Room storage passed in [run 46334915803](https://github.com/dizzyvy/LRP/actions/runs/46334915803). Life-scoped durable command journal entries and bounded recovery checkpoints compile through Room/KSP and passed focused contract tests in [run 46335885684](https://github.com/dizzyvy/LRP/actions/runs/46335885684). The fixed confirmed character identity fields and life-scoped playable-character aggregate, including the seven attributes, passed domain tests in [run 46338149925](https://github.com/dizzyvy/LRP/actions/runs/46338149925); procedural generation and unresolved identity/citizenship rules remain outstanding. Canonical gameplay snapshots, RNG/schedule/journal serialization and coordinator persistence integration remain outstanding. The Gregorian behavior remains a provisional technical candidate, not owner-approved gameplay behavior. Approved calendar behavior, scheduled birthday events and the remaining M1 requirements are still outstanding.
+Current status: partial. Pure-domain age-to-life-stage classification, attributes, RNG, clock, journal, scheduler, coordinator and Room snapshot/history foundations exist, but canonical save integration, RNG/schedule/journal serialization and recovery integration remain unfinished. The seven visible attribute identifiers, bounded 0–100 value type and `CharacterAttributes` aggregate passed hosted validation in [runs 46307338015](https://github.com/dizzyvy/LRP/actions/runs/46307338015), [46308693247](https://github.com/dizzyvy/LRP/actions/runs/46308693247) and [46309145256](https://github.com/dizzyvy/LRP/actions/runs/46309145256), including `:core:domain:test`. Versioned SplitMix64 streams and the consumer-facing `RandomSource` contract passed hosted validation in [run 46311432704](https://github.com/dizzyvy/LRP/actions/runs/46311432704). Opaque typed `LifeId` and its use in RNG scoping passed the domain/simulation JVM and API 23/36 instrumentation jobs in [run 46312133835](https://github.com/dizzyvy/LRP/actions/runs/46312133835). The `RandomSource` contract now exposes versioned snapshots and a supported-version resume factory; focused replay tests passed quick hosted validation in [run 46329227288](https://github.com/dizzyvy/LRP/actions/runs/46329227288), while durable RNG persistence remains outstanding. The versioned calendar-policy contract, Gregorian date arithmetic, date-derived age/birthday rules and life-scoped monotonic simulation clock passed build/lint/JVM validation and both API 23/36 instrumentation jobs in [full hosted run 46323732972](https://github.com/dizzyvy/LRP/actions/runs/46323732972) for commit `ee73887e671d2ff4add1cfceea6f2de6f0fe3c30`. Typed command IDs/revisions and payload-bound journal state transitions passed build/lint/JVM validation and both emulator jobs in [full hosted run 46325998786](https://github.com/dizzyvy/LRP/actions/runs/46325998786) for commit `15826a3b90d21ca7b694d956bad98d56971b32c4`. A generic scheduler for stable due-event ordering, cancellation/invalidation, replacement and queue snapshots passed quick build/lint/JVM validation in [run 46327774274](https://github.com/dizzyvy/LRP/actions/runs/46327774274) for commit `2551e49db99ab01e51ecab1cb12ee827f081f8b3`; gameplay priority/phase mappings, event handlers and durable schedule persistence are not implemented. An in-memory per-life transaction coordinator now composes typed handlers, revision checks, retry deduplication and journal receipts; its focused tests passed quick hosted validation in [run 46333373557](https://github.com/dizzyvy/LRP/actions/runs/46333373557). A versioned per-life opaque snapshot contract and Room repository passed quick hosted validation in [run 46334325085](https://github.com/dizzyvy/LRP/actions/runs/46334325085). Append-only chronological life-history facts and Room storage passed in [run 46334915803](https://github.com/dizzyvy/LRP/actions/runs/46334915803). Life-scoped durable command journal entries and bounded recovery checkpoints compile through Room/KSP and passed focused contract tests in [run 46335885684](https://github.com/dizzyvy/LRP/actions/runs/46335885684). The fixed confirmed character identity fields and life-scoped playable-character aggregate, including the seven attributes, passed domain tests in [run 46338149925](https://github.com/dizzyvy/LRP/actions/runs/46338149925); procedural generation and unresolved identity/citizenship rules remain outstanding. Canonical gameplay snapshots, RNG/schedule/journal serialization and coordinator persistence integration remain outstanding. The Gregorian behavior remains a provisional technical candidate, not owner-approved gameplay behavior. Approved calendar behavior, scheduled birthday events and the remaining M1 requirements are still outstanding.
 
 Includes:
 
@@ -71,13 +84,21 @@ Includes:
 - Deterministic randomization hooks using versioned SplitMix64 streams scoped by life ID, ruleset version, command/event ID and system key; persist the algorithm version and stream state.
 - Versioned save model supporting automatic/manual save and user-controlled backup/export.
 
-Exit criteria: tested domain contracts support deterministic simulation, annual progression, specialized time and full-state persistence. Calendar/date and birthday behavior remain an owner decision; the current Gregorian policy is provisional.
+Exit criteria:
+
+- Canonical life state includes clock, RNG, pending schedules and recovery metadata.
+- The coordinator persists committed state, history, journal and schedule changes atomically.
+- Retry, rollback and lost-response behavior survive Room recovery.
+- Multiple saved lives remain isolated.
+- Calendar behavior and birthday rules are explicitly verified without inventing unresolved owner decisions.
+
+This milestone is complete only after persistence integration passes hosted unit/integration validation and the relevant full hosted suite.
 
 ### M2: Character creation and family generation
 
 Goal: implement identity, socioeconomic background, family, childhood and initial world context.
 
-Current status: started. Confirmed identity fields and a life-scoped playable-character aggregate are present. A family graph foundation with stable member IDs and complex directed family-edge types passed quick hosted validation. The seven socioeconomic choices, five independent relationship identifiers and typed country/city references are present. The composed life-state aggregate is life-ID isolated and passed hosted validation. Seed-life and one-year progression are owned by `LifeApplicationService`, and active-life Room save/load passed hosted API 23/36 instrumentation in [run 46364467969](https://github.com/dizzyvy/LRP/actions/runs/46364467969). Procedural household, childhood, socioeconomic and world-content generation remain outstanding.
+Current status: partial. Confirmed identity fields, the life-state aggregate, family graph, typed socioeconomic choices and deterministic one/two-parent plus sibling composition exist. Seed-life creation and Room save/load are instrumented. Realistic identity, names, birth circumstances, socioeconomic distributions, childhood, family aging and world catalogs remain outstanding.
 
 Includes:
 
@@ -96,7 +117,7 @@ Exit criteria: seeded characters and families are coherent, appropriately varied
 
 Goal: deliver functional basic opportunity and economic systems.
 
-Current foundation status: stable qualification, job, account, ledger and business identifiers/lifecycle types are present. Formula, catalog and balance implementation remains outstanding.
+Current foundation status: qualification, job, account, ledger and business types exist. Education and employment updates now use typed game-system handlers, and basic ledger/business operations exist. Catalogs, income/expense behavior, banking, taxation, inflation and regional economy remain outstanding.
 
 Includes:
 
@@ -114,7 +135,7 @@ Exit criteria: education affects employment, work and business activity affect f
 
 Goal: establish lasting, multi-dimensional social systems.
 
-Current foundation status: all five relationship dimensions and directional relationship state are present; scales and gameplay effects remain unresolved.
+Current foundation status: all five relationship dimensions, directional state and a typed relationship handler are present. Compatibility, formulas, interactions, friendship/romance transitions and relationship history remain unresolved or incomplete.
 
 Includes:
 
@@ -130,7 +151,7 @@ Exit criteria: relationships evolve across time and affect events, choices and o
 
 Goal: deliver functional first-release criminal gameplay integrated with the world and economy.
 
-Current foundation status: criminal organization and justice case identifiers are present. Criminal activities, operation planning, heat/evidence state, justice case creation and criminal-proceeds ledger posting are now integrated and snapshot-persisted. Gangs, territories, suppliers/customers, fuller investigations and prison outcomes remain outstanding.
+Current foundation status: criminal organization and justice case identifiers are present. Criminal activities, operation planning, heat/evidence state, justice case creation and criminal-proceeds ledger posting are source/integration tested and snapshot-persisted. Gangs, territories, suppliers/customers, investigations and prison outcomes remain incomplete.
 
 Includes:
 
@@ -172,7 +193,13 @@ Includes:
 - Automatic/manual saving, save/load validation, continuity and user-controlled backup/export; do not invent formats.
 - Full cross-system progression from birth through death and successor life.
 
-Exit criteria: all confirmed major systems are functional together, with succession and saved life continuity.
+Exit criteria:
+
+- Complete life/death/succession scenarios pass deterministic tests.
+- Eligible successors and approved inheritance behavior are verified.
+- Independent saves, interrupted writes and migration behavior are verified.
+- Backup/export/restore behavior is tested if the approved format exists.
+- No major Decision 050 system is deferred beyond this milestone.
 
 ### M8: Integration, content, quality and release readiness
 

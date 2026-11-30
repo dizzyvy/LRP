@@ -7,9 +7,16 @@ Status labels:
 - `Not started`: no implementation exists.
 - `Planned`: assigned to a roadmap milestone.
 - `In progress`: some source behavior exists, but the requirement is not fully integrated; relevant hosted verification may be pending or passed.
-- `Implemented`: the required behavior is integrated and its relevant verification has passed.
+- `Source implemented`: the implementation exists in source but the complete requirement is not yet integrated or fully verified.
+- `Unit verified`: source implementation is covered by focused hosted JVM tests.
+- `Integration verified`: application or cross-system integration is covered by hosted integration tests.
+- `Instrumentation verified`: Compose/API emulator behavior is covered.
+- `Fully verified`: all required behavior for the current requirement has source, integration and relevant hosted evidence.
+- `Blocked`: implementation is blocked by an unresolved owner decision or genuine infrastructure blocker.
 
-M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1 gameplay/domain implementation has begun with age-to-life-stage classification, initial attribute value types and typed life identity. A versioned calendar-policy contract and date-based simulation-clock foundation have also been added as a provisional technical candidate; they are not yet owner-approved or integrated into playable-life behavior. No complete gameplay system is yet implemented. Only requirements with actual integrated, verified behavior may be marked `Implemented`.
+Only mark a decision `Fully verified` when the complete requirement is meaningful and integrated. Presence of a model, enum or screen alone is not sufficient.
+
+M0 technical foundation source is present and its hosted validation and debug-APK artifact checks passed. M0 infrastructure does not count as gameplay implementation. M1-M7 foundations now include age/life-stage types, character and household state, relationships, education/employment, ledger/business/crime/health/travel/succession state, and hosted-verified MVP integration. The complete first-release gameplay loop is not implemented. Status labels below distinguish source implementation, unit verification, integration verification and unresolved full-system behavior.
 
 Decision 050 requires the full listed system scope to be functional and integrated before the first playable release; milestone assignment stages delivery, not release exclusion. New Decisions 056–064 add depth and details without reducing that first-release scope.
 
@@ -28,75 +35,77 @@ Decision 050 requires the full listed system scope to be functional and integrat
 - Relationship presentation: directional relationship records and independently named dimensions are visible in the Family screen. Interaction formulas, compatibility and relationship mutation UX remain outstanding.
 - Relationship architecture: explicit dimension updates use a typed game-system handler and life/family ownership validation. Compatibility formulas and relationship UX remain outstanding.
 - Career architecture: education and employment state updates use typed game-system handlers. Qualification/job catalogs and progression mechanics remain outstanding.
+- Current checkpoint: HEAD `523d8e6b4bceff27d00748cbeef670b9c025ddd3`; quick run [46491390484](https://github.com/dizzyvy/LRP/actions/runs/46491390484) and full run [46491848079](https://github.com/dizzyvy/LRP/actions/runs/46491848079) passed the relevant build and API 23/API 36 validation.
+- Live implementation: annual progression, relationship mutation and career state updates now use typed `:game:systems` handlers. Character setup, saved-life load/delete, family, finance, crime, business, travel, health and successor state have source integration, but first-release depth remains incomplete.
 - Gameplay requirements implementation traceability: started; Decisions 004, 031, 043 and 044 have partial domain foundations in progress, while all other gameplay requirements remain pending implementation and verification.
 - Full roadmap implementation: explicitly authorized by the project owner on 2026-11-29.
 
 | Decision | Confirmed requirement | Milestone | State |
 |---|---|---|---|
-| 001 | Classic text/menu/mobile presentation | M8 | Not started |
+| 001 | Classic text/menu/mobile presentation | M8 | Source implemented and instrumentation verified for the current Compose MVP |
 | 002 | Annual aging, multiple activities and specialized time scales | M1/M2 | In progress |
-| 003 | Every life begins at birth at age zero | M1/M2 | Not started |
-| 004 | Seven visible attributes | M1 | In progress |
-| 005 | Broad socioeconomic choice and procedural family circumstances | M2 | In progress |
-| 006 | Real-world countries and cities | M2/M6 | In progress |
+| 003 | Every life begins at birth at age zero | M1/M2 | Source implemented and unit/instrumentation verified for seed-life birth |
+| 004 | Seven visible attributes | M1 | Unit verified; gameplay effects remain unresolved |
+| 005 | Broad socioeconomic choice and procedural family circumstances | M2 | Source implemented for selectable categories and household counts; realistic distributions remain incomplete |
+| 006 | Real-world countries and cities | M2/M6 | Not started |
 | 007 | High realism with accessible gameplay | M1-M8 | Not started |
 | 008 | Detailed childhood experiences and development | M2 | Not started |
 | 009 | Extensive family simulation | M2/M4/M7 | In progress |
-| 010 | Extensive romantic and social relationships | M4 | Not started |
+| 010 | Extensive romantic and social relationships | M4 | In progress |
 | 011 | Basic initial education system | M3 | In progress |
 | 012 | Basic career and employment progression | M3 | In progress |
 | 013 | Detailed interconnected economy | M3/M7 | In progress |
-| 014 | Extensive crime and underground economy | M5 | Not started |
+| 014 | Extensive crime and underground economy | M5 | In progress |
 | 015 | Optional survival and expedition gameplay | M6 | In progress |
 | 016 | Travel and relocation | M6 | In progress |
-| 017 | Simple health and mortality foundation | M7 | Not started |
-| 018 | Playable succession through children | M7 | Not started |
+| 017 | Simple health and mortality foundation | M7 | Source implemented for basic health/mortality state; serious events and probabilities remain incomplete |
+| 018 | Playable succession through children | M7 | Source implemented for successor-candidate selection; death transition and inheritance remain incomplete |
 | 019 | Contextual circumstance/history events | M1/M7 | In progress |
 | 020 | Mature audience content | M2-M8 | Not started |
-| 021 | Multiple independent saved lives | M1/M7 | In progress |
+| 021 | Multiple independent saved lives | M1/M7 | Integration verified for independent Room snapshot load/delete; slots, autosave and backup remain incomplete |
 | 022 | Major countries across every continent initially | M2/M6 | Not started |
 | 023 | Real cities with regional and living-cost differences | M2/M6 | Not started |
 | 024 | Birthplace determines initial nationality/citizenship with exceptions | M2/M6 | Not started |
 | 025 | Region-appropriate name generation | M2 | Not started |
-| 026 | Full character identity generation | M1/M2 | In progress |
+| 026 | Full character identity generation | M1/M2 | Source implemented for fixed fields; procedural generation remains incomplete |
 | 027 | Procedural birth circumstances | M2 | Not started |
 | 028 | Parents primarily support childhood | M2/M4 | Not started |
-| 029 | Complex family structures | M2 | In progress |
+| 029 | Complex family structures | M2 | Source implemented for supported edge kinds; realistic procedural structures remain incomplete |
 | 030 | Family circumstances influence without predetermining destiny | M2/M7 | Not started |
-| 031 | Five principal life stages | M1 | In progress |
+| 031 | Five principal life stages | M1 | Unit verified |
 | 032 | Age-appropriate childhood activities | M2 | Not started |
 | 033 | Simplified worldwide education structure | M3 | Not started |
 | 034 | Childhood events throughout childhood | M1/M2 | Not started |
 | 035 | Gradual independence with age | M1/M2 | Not started |
-| 036 | Dashboard with chronological timeline | M8 | Not started |
+| 036 | Dashboard with chronological timeline | M8 | Source implemented and instrumentation verified |
 | 037 | Detailed life-history records | M1/M7 | In progress |
 | 038 | Natural death from age, health, circumstances and randomness | M7 | Not started |
 | 039 | Realistic probability distributions and variety | M1/M7 | Not started |
 | 040 | Languages generated based on birthplace/family background | M2/M6 | Not started |
-| 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | In progress |
-| 042 | Seven named socioeconomic categories with realistic income, assets, housing, parental occupations and family circumstances | M2 | Not started |
-| 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | In progress |
-| 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | In progress |
+| 041 | Detailed identity fields; generate identity and culture consistently with birthplace and family origins | M1/M2 | Source implemented for fixed fields; consistent procedural generation remains incomplete |
+| 042 | Seven named socioeconomic categories with realistic income, assets, housing, parental occupations and family circumstances | M2 | Source implemented for category selection; realistic generation dimensions remain incomplete |
+| 043 | Fixed life stages: infancy 0–2, childhood 3–11, adolescence 12–17, adulthood 18–64, old age 65+ | M1 | Unit verified |
+| 044 | Seven visible attributes use 0–100 scales, gradual realistic change and meaningful effects | M1 | Source and unit verified for state/scale; gameplay effects remain unresolved |
 | 045 | Multiple activities per year consume time or opportunities; preserve annual and specialized time scales | M1/M2 | Not started |
 | 046 | Functional basic education, careers and finances in the first playable release | M3 | In progress |
-| 047 | Multiple independent relationship dimensions, including affection, trust, loyalty, attraction and resentment | M4 | In progress |
+| 047 | Multiple independent relationship dimensions, including affection, trust, loyalty, attraction and resentment | M4 | Source, unit and integration verified for state and explicit mutation; gameplay effects remain incomplete |
 | 048 | Universal currency with realistic regional economic differences; name and detailed balancing remain open | M3 | Not started |
 | 049 | Major countries across every continent, curated real cities, regional influence and ongoing expansion | M2/M6 | In progress |
-| 050 | All specified major gameplay systems must be functional and integrated in the first playable release; staged development is allowed | M1-M8 | Not started |
-| 051 | Mortality and serious health events consider age, health, lifestyle, circumstances, medical care and unpredictable events | M7 | In progress |
-| 052 | Continue as a child after death with relevant family circumstances and realistic inheritance | M7 | Not started |
+| 050 | All specified major gameplay systems must be functional and integrated in the first playable release; staged development is allowed | M1-M8 | In progress; no major system is complete at full first-release depth |
+| 051 | Mortality and serious health events consider age, health, lifestyle, circumstances, medical care and unpredictable events | M7 | Source implemented for basic health/mortality state; probability and serious-event behavior remain incomplete |
+| 052 | Continue as a child after death with relevant family circumstances and realistic inheritance | M7 | Source implemented for successor-candidate state; death transition and inheritance remain incomplete |
 | 053 | Context-sensitive events, varied frequency, long chains and anti-repetition protection | M1/M7 | Not started |
-| 054 | Hybrid dashboard/timeline, character profiles, accessible navigation and contextual activity screens | M8 | Not started |
-| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | In progress; active-life Room save/load passed run 46379391841; independent-slot selection and export/restore remain outstanding |
-| 056 | Universal monetary system; dollar-denominated display for all monetary amounts is confirmed, while underlying currency identity and symbol/formatting details beyond that convention remain open | M3 | Not started |
-| 057 | Broad and system-specific effects for all seven 0–100 attributes | M1/M7 | Not started |
-| 058 | Five independent relationship dimensions with separate gameplay effects; no single-score collapse | M4 | In progress |
+| 054 | Hybrid dashboard/timeline, character profiles, accessible navigation and contextual activity screens | M8 | Source implemented and instrumentation verified for the current MVP |
+| 055 | Multiple independent lives, automatic/manual saving, user-controlled backup/export and continuity of full life history | M1/M7 | Integration verified for independent Room snapshots/load/delete; slots, autosave and export/restore remain incomplete |
+| 056 | Universal monetary system; dollar-denominated display for all monetary amounts is confirmed, while underlying currency identity and symbol/formatting details beyond that convention remain open | M3 | Source implemented for dollar-denominated ledger display; underlying currency remains unresolved |
+| 057 | Broad and system-specific effects for all seven 0–100 attributes | M1/M7 | Source implemented for bounded values; gameplay effects remain unresolved |
+| 058 | Five independent relationship dimensions with separate gameplay effects; no single-score collapse | M4 | Source, unit and integration verified for state and explicit mutation; gameplay effects remain incomplete |
 | 059 | Highly detailed interconnected economic simulation; not a simple balance counter | M3/M7 | In progress |
-| 060 | Functional first-release business system with employees, expenses, revenue, profitability, growth/failure, competition, markets, differentiated industries and complex operations | M3 | In progress |
-| 061 | Interconnected criminal economy including suppliers, customers, inventory, operations, organizations and justice-system consequences | M5 | In progress |
-| 062 | Optional short expeditions and longer journeys with preparation, routes, resource management and cumulative consequences | M6 | In progress |
-| 063 | Player selects eligible child successor; default selection rule remains unresolved | M7 | In progress |
-| 064 | Configurable independent save slots within storage constraints, with autosave, manual save and user-controlled backup/export | M1/M7 | Not started |
+| 060 | Functional first-release business system with employees, expenses, revenue, profitability, growth/failure, competition, markets, differentiated industries and complex operations | M3 | Source implemented for basic operation/profit state; complete management remains incomplete |
+| 061 | Interconnected criminal economy including suppliers, customers, inventory, operations, organizations and justice-system consequences | M5 | Source implemented for basic operation/heat/evidence/ledger state; complete criminal economy and justice remain incomplete |
+| 062 | Optional short expeditions and longer journeys with preparation, routes, resource management and cumulative consequences | M6 | Source implemented for type/status/supply state; complete expedition behavior remains incomplete |
+| 063 | Player selects eligible child successor; default selection rule remains unresolved | M7 | Source implemented for explicit candidate selection; eligibility, death transition and inheritance remain incomplete |
+| 064 | Configurable independent save slots within storage constraints, with autosave, manual save and user-controlled backup/export | M1/M7 | In progress; independent snapshot load/delete exists, while slots, autosave and export/restore remain incomplete |
 
 ## New-decision specification crosswalk
 
@@ -139,4 +148,4 @@ The primary decision index above contains each Decision ID 001–064 exactly onc
 
 ## Traceability maintenance
 
-Update this table for every implementation milestone and every approved change to the master specification. Do not mark `Implemented` until source behavior is covered by appropriate tests and integrated with the relevant systems. Do not treat milestone sequencing as permission to defer any Decision 050 system beyond the first playable release. Keep unresolved details distinguishable from the confirmed requirement as shown in the new-decision crosswalk.
+Update this table for every implementation milestone and every approved change to the master specification. Do not mark a decision `Fully verified` until source behavior is covered by appropriate tests and integrated with the relevant systems. Do not treat milestone sequencing as permission to defer any Decision 050 system beyond the first playable release. Keep unresolved details distinguishable from the confirmed requirement as shown in the new-decision crosswalk.
