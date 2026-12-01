@@ -94,6 +94,7 @@ fun LrpApp(
     var section by remember { mutableStateOf(AppSection.DASHBOARD) }
     var saveStatus by remember { mutableStateOf("") }
     var historyStatus by remember { mutableStateOf("") }
+    var historyTimeline by remember { mutableStateOf<List<String>>(emptyList()) }
     var activeLifeId by remember { mutableStateOf(LifeId("life-1")) }
     var savedLifeIds by remember { mutableStateOf<List<LifeId>>(emptyList()) }
     var socioeconomicBackground by remember {
@@ -140,6 +141,7 @@ fun LrpApp(
         identitySex = "Sample sex"
         identityFamilyOrigins = "Sample family origins"
         identityCulturalBackground = "Sample cultural background"
+        historyTimeline = session?.timeline ?: emptyList()
         saveStatus = ""
     }
 
@@ -223,6 +225,9 @@ fun LrpApp(
                                             identityCulturalBackground = loaded.state.character.identity.culturalBackground
                                             val historyCount = historyStore?.load(savedLifeId)?.size ?: 0
                                             historyStatus = "History entries: $historyCount"
+                                            historyTimeline = historyStore?.load(savedLifeId)
+                                                ?.map { it.payload.toString(StandardCharsets.UTF_8) }
+                                                ?: loaded.timeline
                                             saveStatus = "Load: completed"
                                         }
                                     }
@@ -238,6 +243,8 @@ fun LrpApp(
                                             if (activeLifeId == savedLifeId) {
                                                 session = null
                                                 activeLifeId = LifeId("life-1")
+                                                historyTimeline = emptyList()
+                                                historyStatus = ""
                                             }
                                             saveStatus = "Delete: completed"
                                         }
@@ -328,6 +335,8 @@ fun LrpApp(
                                                 }
                                                 val historyCount = historyStore.load(activeLifeId).size
                                                 historyStatus = "History entries: $historyCount"
+                                                historyTimeline = historyStore.load(activeLifeId)
+                                                    .map { it.payload.toString(StandardCharsets.UTF_8) }
                                             }
                                             savedLifeIds = snapshotStore.lifeIds()
                                             saveStatus = "Save: completed"
@@ -349,6 +358,9 @@ fun LrpApp(
                                                 identitySex = loaded.state.character.identity.sex
                                                 identityFamilyOrigins = loaded.state.character.identity.familyOrigins
                                                 identityCulturalBackground = loaded.state.character.identity.culturalBackground
+                                                historyTimeline = historyStore?.load(activeLifeId)
+                                                    ?.map { it.payload.toString(StandardCharsets.UTF_8) }
+                                                    ?: loaded.timeline
                                                 saveStatus = "Load: completed"
                                             }
                                         }
@@ -607,7 +619,10 @@ fun LrpApp(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text("Life Timeline", style = MaterialTheme.typography.titleLarge)
-                            currentSession.timeline.forEach { entry ->
+                            val timelineEntries =
+                                if (historyTimeline.isNotEmpty()) historyTimeline
+                                else currentSession.timeline
+                            timelineEntries.forEach { entry ->
                                 Text(entry)
                             }
                         }
