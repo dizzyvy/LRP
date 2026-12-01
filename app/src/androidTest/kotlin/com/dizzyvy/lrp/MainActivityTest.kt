@@ -30,6 +30,11 @@ class MainActivityTest {
         composeRule.onNodeWithText("Alex Morgan").performTextReplacement("Jordan Morgan")
         composeRule.onNodeWithText("Sample City").performTextReplacement("Northfield")
         composeRule.onNodeWithText("Save Identity").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            runCatching {
+                composeRule.onNodeWithText("Identity: saved").assertExists()
+            }.isSuccess
+        }
         composeRule.onNodeWithText("Identity: saved").performScrollTo()
         composeRule.onNodeWithText("Identity: saved").assertIsDisplayed()
     }
