@@ -67,11 +67,18 @@ import com.dizzyvy.lrp.contracts.career.UpdateEmploymentPayload
 import com.dizzyvy.lrp.contracts.career.UpdateEmploymentOutcome
 import com.dizzyvy.lrp.simulation.coordinator.CoordinatorResult
 import com.dizzyvy.lrp.simulation.coordinator.SimulationCoordinator
+import com.dizzyvy.lrp.contracts.random.RandomSourceState
+import com.dizzyvy.lrp.simulation.scheduler.ScheduledEvent
+import com.dizzyvy.lrp.simulation.random.DeterministicRandom
+import com.dizzyvy.lrp.simulation.random.RandomStreamScope
 
 data class LifeApplicationSession(
     val state: PlayableLifeState,
     val currentDate: GregorianDate,
     val timeline: List<String>,
+    val randomState: RandomSourceState =
+        RandomSourceState(algorithmVersion = 1, state = 0L),
+    val scheduledEvents: List<ScheduledEvent<String>> = emptyList(),
 )
 
 class LifeApplicationService(
@@ -156,6 +163,15 @@ class LifeApplicationService(
             state = state,
             currentDate = birthDate,
             timeline = listOf("Birth: Alex Morgan was born in Sample City."),
+            randomState = DeterministicRandom.initialState(
+                rootSeed = 0x4C52504C49534545L,
+                scope = RandomStreamScope(
+                    lifeId = lifeId,
+                    rulesetVersion = "lrp-rules-v1",
+                    commandOrEventId = "life-root",
+                    systemKey = "simulation",
+                ),
+            ),
         )
     }
 

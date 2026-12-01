@@ -24,10 +24,41 @@ import com.dizzyvy.lrp.domain.career.EmploymentState
 import com.dizzyvy.lrp.domain.career.EmploymentStatus
 import com.dizzyvy.lrp.domain.career.JobId
 import com.dizzyvy.lrp.domain.education.QualificationId
+import com.dizzyvy.lrp.contracts.random.RandomSourceState
+import com.dizzyvy.lrp.simulation.scheduler.ScheduledEvent
+import com.dizzyvy.lrp.simulation.time.SimulationInstant
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PlayableLifeSnapshotCodecTest {
+    @Test
+    fun roundTripsRandomAndScheduledSimulationState() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-rng"),
+            GregorianDate(2025, 1, 1),
+        ).copy(
+            randomState = RandomSourceState(1, 123456789L),
+            scheduledEvents = listOf(
+                ScheduledEvent(
+                    scheduleId = "birthday",
+                    ownerId = "life-rng",
+                    dueInstant = SimulationInstant(GregorianDate(2026, 1, 1), 3),
+                    priorityClass = 10,
+                    systemPhase = 20,
+                    sequenceId = "sequence-1",
+                    payload = "age-up",
+                ),
+            ),
+        )
+
+        val restored = PlayableLifeSnapshotCodec.decode(
+            PlayableLifeSnapshotCodec.encode(initial),
+        )
+
+        assertEquals(initial.randomState, restored.randomState)
+        assertEquals(initial.scheduledEvents, restored.scheduledEvents)
+    }
     @Test
     fun roundTripsTheActiveMvpLifeAndTimeline() {
         val service = LifeApplicationService()

@@ -59,13 +59,16 @@ import com.dizzyvy.lrp.domain.business.BusinessId
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.business.BusinessStatus
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
+import com.dizzyvy.lrp.contracts.random.RandomSourceState
+import com.dizzyvy.lrp.simulation.scheduler.ScheduledEvent
+import com.dizzyvy.lrp.simulation.time.SimulationInstant
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.DataInputStream
 import java.io.DataOutputStream
 
 object PlayableLifeSnapshotCodec {
-    const val SNAPSHOT_SCHEMA_VERSION = 4
+    const val SNAPSHOT_SCHEMA_VERSION = 5
     const val RULESET_VERSION = "lrp-rules-v1"
     const val CONTENT_SET_VERSION = "lrp-content-v0"
     private const val MAGIC = 0x4C525048
@@ -212,6 +215,19 @@ object PlayableLifeSnapshotCodec {
             }
             data.writeInt(session.timeline.size)
             session.timeline.forEach(data::writeUTF)
+            data.writeInt(session.randomState.algorithmVersion)
+            data.writeLong(session.randomState.state)
+            data.writeInt(session.scheduledEvents.size)
+            session.scheduledEvents.forEach { event ->
+                data.writeUTF(event.scheduleId)
+                data.writeUTF(event.ownerId)
+                writeDate(data, event.dueInstant.date)
+                data.writeLong(event.dueInstant.sequence)
+                data.writeInt(event.priorityClass)
+                data.writeInt(event.systemPhase)
+                data.writeUTF(event.sequenceId)
+                data.writeUTF(event.payload)
+            }
         }
         return LifeSnapshot(
             lifeId = session.state.lifeId,
@@ -483,6 +499,36 @@ object PlayableLifeSnapshotCodec {
             val timelineSize = it.readInt()
             require(timelineSize >= 0) { "Snapshot timeline size cannot be negative." }
             val timeline = (0 until timelineSize).map { _ -> it.readUTF() }
+            val randomState =
+                if (payloadSchemaVersion >= 5) {
+                    RandomSourceState(
+                        algorithmVersion = it.readInt(),
+                        state = it.readLong(),
+                    )
+                } else {
+                    RandomSourceState(algorithmVersion = 1, state = 0L)
+                }
+            val scheduledEvents =
+                if (payloadSchemaVersion >= 5) {
+                    val scheduleSize = it.readInt()
+                    require(scheduleSize >= 0) { "Snapshot schedule size cannot be negative." }
+                    (0 until scheduleSize).map {
+                        ScheduledEvent(
+                            scheduleId = it.readUTF(),
+                            ownerId = it.readUTF(),
+                            dueInstant = SimulationInstant(
+                                date = readDate(it),
+                                sequence = it.readLong(),
+                            ),
+                            priorityClass = it.readInt(),
+                            systemPhase = it.readInt(),
+                            sequenceId = it.readUTF(),
+                            payload = it.readUTF(),
+                        )
+                    }
+                } else {
+                    emptyList()
+                }
             val state = PlayableLifeState(
                 lifeId = lifeId,
                 character = PlayableCharacter(lifeId, identity, attributes),
@@ -504,7 +550,13 @@ object PlayableLifeSnapshotCodec {
                 businesses = businesses,
             )
             require(input.available() == 0) { "Snapshot payload contains trailing data." }
-            return LifeApplicationSession(state, currentDate, timeline)
+            return LifeApplicationSession(
+                state = state,
+                currentDate = currentDate,
+                timeline = timeline,
+                randomState = randomState,
+                scheduledEvents = scheduledEvents,
+            )
         }
     }
 
