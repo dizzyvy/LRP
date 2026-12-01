@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextClearAndReplace
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
 import org.junit.Test
 
@@ -27,8 +27,8 @@ class MainActivityTest {
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Profile").performScrollTo()
         composeRule.onNodeWithText("Profile").performClick()
-        composeRule.onNodeWithText("Alex Morgan").performTextClearAndReplace("Jordan Morgan")
-        composeRule.onNodeWithText("Sample City").performTextClearAndReplace("Northfield")
+        composeRule.onNodeWithText("Alex Morgan").performTextReplacement("Jordan Morgan")
+        composeRule.onNodeWithText("Sample City").performTextReplacement("Northfield")
         composeRule.onNodeWithText("Save Identity").performClick()
         composeRule.onNodeWithText("Identity: saved").assertIsDisplayed()
         composeRule.onNodeWithText("Revision: 2").assertIsDisplayed()
