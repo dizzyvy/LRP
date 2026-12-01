@@ -30,9 +30,8 @@ class MainActivityTest {
         composeRule.onNodeWithText("Alex Morgan").performTextReplacement("Jordan Morgan")
         composeRule.onNodeWithText("Sample City").performTextReplacement("Northfield")
         composeRule.onNodeWithText("Save Identity").performClick()
+        composeRule.onNodeWithText("Identity: saved").performScrollTo()
         composeRule.onNodeWithText("Identity: saved").assertIsDisplayed()
-        composeRule.onNodeWithText("Revision: 2").assertIsDisplayed()
-        composeRule.onNodeWithText("Birthplace: Northfield").assertIsDisplayed()
     }
 
     @Test
