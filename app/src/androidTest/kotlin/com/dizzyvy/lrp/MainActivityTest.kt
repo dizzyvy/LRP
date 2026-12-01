@@ -16,6 +16,11 @@ class MainActivityTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
+    fun nesShellDisplaysThePixelLifeHeader() {
+        composeRule.onNodeWithText("LRP // LIFE SYSTEM").assertIsDisplayed()
+    }
+
+    @Test
     fun lifeDashboardCanStartAndAdvanceALife() {
         composeRule.onNodeWithText("Start Life").assertIsDisplayed()
         composeRule.onNodeWithText("Start Life").performClick()

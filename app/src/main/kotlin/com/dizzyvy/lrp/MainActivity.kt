@@ -18,6 +18,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +31,12 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.room.Room
 import com.dizzyvy.lrp.contracts.persistence.LifeSnapshotStore
@@ -70,7 +80,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            LrpTheme {
                 LrpApp(
                     RoomLifeSnapshotStore(database.lifeSnapshotDao()),
                     RoomLifeHistoryStore(database.lifeHistoryDao()),
@@ -78,6 +88,57 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+}
+
+private object NesPalette {
+    val dark = Color(0xFF101820)
+    val panel = Color(0xFF202A35)
+    val border = Color(0xFFF8F8F8)
+    val red = Color(0xFFE7473C)
+    val blue = Color(0xFF2F80ED)
+    val yellow = Color(0xFFF6C945)
+    val green = Color(0xFF58C8A6)
+    val text = Color(0xFFF8F8F8)
+}
+
+@Composable
+private fun LrpTheme(content: @Composable () -> Unit) {
+    val colors = lightColorScheme(
+        primary = NesPalette.red,
+        onPrimary = NesPalette.text,
+        secondary = NesPalette.blue,
+        onSecondary = NesPalette.text,
+        tertiary = NesPalette.yellow,
+        background = NesPalette.dark,
+        onBackground = NesPalette.text,
+        surface = NesPalette.panel,
+        onSurface = NesPalette.text,
+        surfaceVariant = NesPalette.panel,
+        outline = NesPalette.border,
+    )
+    val typography = Typography(defaultFontFamily = FontFamily.Monospace)
+    MaterialTheme(
+        colorScheme = colors,
+        typography = typography,
+        content = content,
+    )
+}
+
+@Composable
+private fun NesCard(
+    modifier: Modifier = Modifier,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(0.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = NesPalette.panel,
+            contentColor = NesPalette.text,
+        ),
+        border = BorderStroke(2.dp, NesPalette.border),
+        content = content,
+    )
 }
 
 private enum class AppSection {
@@ -154,14 +215,21 @@ fun LrpApp(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(NesPalette.dark)
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("LRP", style = MaterialTheme.typography.headlineMedium)
+        Text(
+            "LRP // LIFE SYSTEM",
+            style = MaterialTheme.typography.headlineMedium.copy(
+                color = NesPalette.yellow,
+                fontWeight = FontWeight.Black,
+            ),
+        )
 
         if (session == null) {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            NesCard(modifier = Modifier.fillMaxWidth()) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -288,7 +356,7 @@ fun LrpApp(
 
             when (section) {
                 AppSection.DASHBOARD -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -383,7 +451,7 @@ fun LrpApp(
                     }
                 }
                 AppSection.PROFILE -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -492,7 +560,7 @@ fun LrpApp(
                     }
                 }
                 AppSection.FAMILY -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -531,7 +599,7 @@ fun LrpApp(
                     }
                 }
                 AppSection.FINANCES -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -579,7 +647,7 @@ fun LrpApp(
                     }
                 }
                 AppSection.CRIME -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -617,7 +685,7 @@ fun LrpApp(
                     }
                 }
                 AppSection.WORLD -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -654,7 +722,7 @@ fun LrpApp(
                     }
                 }
                 AppSection.TIMELINE -> {
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    NesCard(modifier = Modifier.fillMaxWidth()) {
                         Column(
                             modifier = Modifier.padding(16.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
