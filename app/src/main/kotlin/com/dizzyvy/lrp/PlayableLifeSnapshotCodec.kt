@@ -499,31 +499,32 @@ object PlayableLifeSnapshotCodec {
             val timelineSize = it.readInt()
             require(timelineSize >= 0) { "Snapshot timeline size cannot be negative." }
             val timeline = (0 until timelineSize).map { _ -> it.readUTF() }
+            val stream = it
             val randomState =
                 if (payloadSchemaVersion >= 5) {
                     RandomSourceState(
-                        algorithmVersion = it.readInt(),
-                        state = it.readLong(),
+                        algorithmVersion = stream.readInt(),
+                        state = stream.readLong(),
                     )
                 } else {
                     RandomSourceState(algorithmVersion = 1, state = 0L)
                 }
             val scheduledEvents =
                 if (payloadSchemaVersion >= 5) {
-                    val scheduleSize = it.readInt()
+                    val scheduleSize = stream.readInt()
                     require(scheduleSize >= 0) { "Snapshot schedule size cannot be negative." }
-                    (0 until scheduleSize).map {
+                    (0 until scheduleSize).map { _ ->
                         ScheduledEvent(
-                            scheduleId = it.readUTF(),
-                            ownerId = it.readUTF(),
+                            scheduleId = stream.readUTF(),
+                            ownerId = stream.readUTF(),
                             dueInstant = SimulationInstant(
-                                date = readDate(it),
-                                sequence = it.readLong(),
+                                date = readDate(stream),
+                                sequence = stream.readLong(),
                             ),
-                            priorityClass = it.readInt(),
-                            systemPhase = it.readInt(),
-                            sequenceId = it.readUTF(),
-                            payload = it.readUTF(),
+                            priorityClass = stream.readInt(),
+                            systemPhase = stream.readInt(),
+                            sequenceId = stream.readUTF(),
+                            payload = stream.readUTF(),
                         )
                     }
                 } else {
