@@ -39,6 +39,19 @@ class MainActivityTest {
     }
 
     @Test
+    fun profileCanStartBasicEducationAndEmployment() {
+        composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("Profile").performScrollTo()
+        composeRule.onNodeWithText("Profile").performClick()
+        composeRule.onNodeWithText("Complete Basic Education").performScrollTo()
+        composeRule.onNodeWithText("Complete Basic Education").performClick()
+        composeRule.onNodeWithText("Start Basic Employment").performScrollTo()
+        composeRule.onNodeWithText("Start Basic Employment").performClick()
+        composeRule.onNodeWithText("Education: COMPLETED").assertIsDisplayed()
+        composeRule.onNodeWithText("Employment: EMPLOYED").assertIsDisplayed()
+    }
+
+    @Test
     fun familyViewDisplaysDerivedMemberAgesAfterAdvancement() {
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Advance One Year").performClick()

@@ -218,6 +218,27 @@ class LifeApplicationServiceTest {
     }
 
     @Test
+    fun employedLifeReceivesAnnualIncomeThroughTheLedger() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-income"),
+            GregorianDate(2025, 1, 1),
+        )
+        val employed = service.updateEmployment(
+            initial,
+            EmploymentState(JobId("basic-job"), EmploymentStatus.EMPLOYED),
+        )
+        val advanced = service.advanceOneYear(employed)
+
+        assertEquals(
+            150000,
+            advanced.state.ledger.balances.getValue(
+                com.dizzyvy.lrp.domain.economy.AccountId("cash"),
+            ).balanceMinorUnits,
+        )
+    }
+
+    @Test
     fun updatesIdentityAndPlayableFamilyMemberTogether() {
         val service = LifeApplicationService()
         val initial = service.createSeedLife(

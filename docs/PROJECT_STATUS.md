@@ -77,6 +77,8 @@ Latest full validation [46491848079](https://github.com/dizzyvy/LRP/actions/runs
 
 - Education and employment state types: source implemented.
 - Typed `EducationHandler` and `EmploymentHandler`: source implemented.
+- Profile UI supports completing basic education and starting/leaving basic employment.
+- Annual employed advancement posts a basic implementation salary into the life ledger.
 - Application and snapshot integration: source implemented.
 - Qualification/job catalogs, progression, promotions, unemployment and age requirements: not implemented.
 

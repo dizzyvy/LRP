@@ -48,6 +48,12 @@ import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
+import com.dizzyvy.lrp.domain.career.JobId
+import com.dizzyvy.lrp.domain.career.EmploymentState
+import com.dizzyvy.lrp.domain.career.EmploymentStatus
+import com.dizzyvy.lrp.domain.education.QualificationId
+import com.dizzyvy.lrp.domain.education.EducationState
+import com.dizzyvy.lrp.domain.education.EducationStatus
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
 import com.dizzyvy.lrp.game.relationships.RelationshipHandler
 import com.dizzyvy.lrp.game.career.EducationHandler
@@ -439,6 +445,41 @@ fun LrpApp(
                             Text("Background: ${state.socioeconomicBackground}")
                             Text("Education: ${state.education.status}")
                             Text("Employment: ${state.employment.status}")
+                            if (state.education.status != EducationStatus.COMPLETED) {
+                                Button(onClick = {
+                                    session = service.updateEducation(
+                                        currentSession,
+                                        EducationState(
+                                            QualificationId("basic-qualification"),
+                                            EducationStatus.COMPLETED,
+                                        ),
+                                    )
+                                }) {
+                                    Text("Complete Basic Education")
+                                }
+                            }
+                            if (state.employment.status != EmploymentStatus.EMPLOYED) {
+                                Button(onClick = {
+                                    session = service.updateEmployment(
+                                        currentSession,
+                                        EmploymentState(
+                                            JobId("basic-job"),
+                                            EmploymentStatus.EMPLOYED,
+                                        ),
+                                    )
+                                }) {
+                                    Text("Start Basic Employment")
+                                }
+                            } else {
+                                Button(onClick = {
+                                    session = service.updateEmployment(
+                                        currentSession,
+                                        EmploymentState(null, EmploymentStatus.NOT_EMPLOYED),
+                                    )
+                                }) {
+                                    Text("Leave Employment")
+                                }
+                            }
                             HorizontalDivider()
                             Text("Attributes", fontWeight = FontWeight.Bold)
                             VisibleAttribute.entries.forEach { attribute ->

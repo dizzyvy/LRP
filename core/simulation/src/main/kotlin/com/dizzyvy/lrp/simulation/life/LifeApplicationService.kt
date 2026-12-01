@@ -142,6 +142,7 @@ class LifeApplicationService(
                     AccountId("cash") to AccountBalance(AccountId("cash"), 100000),
                     AccountId("crime-funds") to AccountBalance(AccountId("crime-funds"), 0),
                     AccountId("business-cash") to AccountBalance(AccountId("business-cash"), 0),
+                    AccountId("income") to AccountBalance(AccountId("income"), 0),
                 ),
             ),
             health = HealthState(
@@ -182,6 +183,19 @@ class LifeApplicationService(
             session.state.character.identity.dateOfBirth,
             nextDate,
         )
+        val employmentLedger = if (session.state.employment.status == EmploymentStatus.EMPLOYED) {
+            session.state.ledger.post(
+                LedgerTransaction(
+                    entryId = LedgerEntryId("employment-income-${nextDate.year}"),
+                    postings = listOf(
+                        LedgerPosting(AccountId("cash"), MonetaryAmount(50000)),
+                        LedgerPosting(AccountId("income"), MonetaryAmount(-50000)),
+                    ),
+                ),
+            )
+        } else {
+            session.state.ledger
+        }
         if (annualLifeHandler != null) {
             val request = CommandRequest(
                 lifeId = session.state.lifeId,
@@ -202,7 +216,9 @@ class LifeApplicationService(
             )
             return when (result) {
                 is CoordinatorResult.Committed -> {
-                    val state = coordinator.snapshot().state
+                    val state = coordinator.snapshot().state.copy(
+                        ledger = employmentLedger,
+                    )
                     session.copy(
                         state = state,
                         currentDate = result.receipt.outcome.nextDate,
@@ -215,7 +231,10 @@ class LifeApplicationService(
             }
         }
         return session.copy(
-            state = session.state.copy(revision = session.state.revision.next()),
+            state = session.state.copy(
+                ledger = employmentLedger,
+                revision = session.state.revision.next(),
+            ),
             currentDate = nextDate,
             timeline = session.timeline +
                 "Age ${nextAge.years}: A new year of life began.",
