@@ -116,7 +116,24 @@ private fun LrpTheme(content: @Composable () -> Unit) {
         surfaceVariant = NesPalette.panel,
         outline = NesPalette.border,
     )
-    val typography = Typography(defaultFontFamily = FontFamily.Monospace)
+    val baseTypography = Typography()
+    val typography = baseTypography.copy(
+        displayLarge = baseTypography.displayLarge.copy(fontFamily = FontFamily.Monospace),
+        displayMedium = baseTypography.displayMedium.copy(fontFamily = FontFamily.Monospace),
+        displaySmall = baseTypography.displaySmall.copy(fontFamily = FontFamily.Monospace),
+        headlineLarge = baseTypography.headlineLarge.copy(fontFamily = FontFamily.Monospace),
+        headlineMedium = baseTypography.headlineMedium.copy(fontFamily = FontFamily.Monospace),
+        headlineSmall = baseTypography.headlineSmall.copy(fontFamily = FontFamily.Monospace),
+        titleLarge = baseTypography.titleLarge.copy(fontFamily = FontFamily.Monospace),
+        titleMedium = baseTypography.titleMedium.copy(fontFamily = FontFamily.Monospace),
+        titleSmall = baseTypography.titleSmall.copy(fontFamily = FontFamily.Monospace),
+        bodyLarge = baseTypography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+        bodyMedium = baseTypography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+        bodySmall = baseTypography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+        labelLarge = baseTypography.labelLarge.copy(fontFamily = FontFamily.Monospace),
+        labelMedium = baseTypography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+        labelSmall = baseTypography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+    )
     MaterialTheme(
         colorScheme = colors,
         typography = typography,
