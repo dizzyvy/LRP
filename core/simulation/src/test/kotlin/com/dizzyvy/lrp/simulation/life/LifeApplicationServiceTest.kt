@@ -228,6 +228,11 @@ class LifeApplicationServiceTest {
             initial,
             "Jordan Morgan",
             "Northfield",
+            "Northland",
+            "Northland",
+            "Sample sex",
+            "Morgan family",
+            "Northland culture",
         )
         val playable = updated.state.family.members.single {
             it.memberId == FamilyMemberId("playable")
@@ -237,6 +242,10 @@ class LifeApplicationServiceTest {
         assertEquals("Northfield", updated.state.character.identity.birthplace)
         assertEquals("Jordan Morgan", playable.identity.fullName)
         assertEquals("Northfield", playable.identity.birthplace)
+        assertEquals("Northland", updated.state.character.identity.nationality)
+        assertEquals("Northland", updated.state.character.identity.citizenship)
+        assertEquals("Morgan family", updated.state.character.identity.familyOrigins)
+        assertEquals("Northland culture", updated.state.character.identity.culturalBackground)
         assertEquals(2, updated.state.revision.value)
     }
 

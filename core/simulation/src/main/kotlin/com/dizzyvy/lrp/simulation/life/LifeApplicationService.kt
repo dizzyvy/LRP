@@ -302,12 +302,27 @@ class LifeApplicationService(
         session: LifeApplicationSession,
         fullName: String,
         birthplace: String,
+        nationality: String,
+        citizenship: String,
+        sex: String,
+        familyOrigins: String,
+        culturalBackground: String,
     ): LifeApplicationSession {
         require(fullName.isNotBlank()) { "Character full name cannot be blank." }
         require(birthplace.isNotBlank()) { "Birthplace cannot be blank." }
+        require(nationality.isNotBlank()) { "Nationality cannot be blank." }
+        require(citizenship.isNotBlank()) { "Citizenship cannot be blank." }
+        require(sex.isNotBlank()) { "Sex field cannot be blank." }
+        require(familyOrigins.isNotBlank()) { "Family origins cannot be blank." }
+        require(culturalBackground.isNotBlank()) { "Cultural background cannot be blank." }
         val identity = session.state.character.identity.copy(
             fullName = fullName,
             birthplace = birthplace,
+            nationality = nationality,
+            citizenship = citizenship,
+            sex = sex,
+            familyOrigins = familyOrigins,
+            culturalBackground = culturalBackground,
         )
         val family = session.state.family.copy(
             members = session.state.family.members.map { member ->
@@ -315,6 +330,11 @@ class LifeApplicationService(
                     member.copy(identity = member.identity.copy(
                         fullName = fullName,
                         birthplace = birthplace,
+                        nationality = nationality,
+                        citizenship = citizenship,
+                        sex = sex,
+                        familyOrigins = familyOrigins,
+                        culturalBackground = culturalBackground,
                     ))
                 } else {
                     member

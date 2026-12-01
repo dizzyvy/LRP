@@ -50,6 +50,7 @@ Latest full validation [46491848079](https://github.com/dizzyvy/LRP/actions/runs
 
 - Typed character identity fields and seven bounded attributes: source implemented, unit verified.
 - Playable full-name and birthplace editing: source implemented and snapshot/family synchronized; unit and instrumentation verification added.
+- Fixed identity editing for nationality, citizenship, sex, family origins and cultural background: source implemented and snapshot/family synchronized.
 - Fixed life-stage ranges and Gregorian date types: source implemented, unit verified.
 - Socioeconomic category choices: source implemented and selectable in the seed-life UI.
 - Deterministic 1-2-parent/zero-plus-sibling household generator: source implemented, unit and instrumentation verified.

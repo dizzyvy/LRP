@@ -103,6 +103,11 @@ fun LrpApp(
     var siblingCount by remember { mutableStateOf(0) }
     var identityName by remember { mutableStateOf("Alex Morgan") }
     var identityBirthplace by remember { mutableStateOf("Sample City") }
+    var identityNationality by remember { mutableStateOf("Sample Nationality") }
+    var identityCitizenship by remember { mutableStateOf("Sample Citizenship") }
+    var identitySex by remember { mutableStateOf("Sample sex") }
+    var identityFamilyOrigins by remember { mutableStateOf("Sample family origins") }
+    var identityCulturalBackground by remember { mutableStateOf("Sample cultural background") }
     val service = remember {
         LifeApplicationService(
             AnnualLifeHandler(),
@@ -130,6 +135,11 @@ fun LrpApp(
         )
         identityName = "Alex Morgan"
         identityBirthplace = "Sample City"
+        identityNationality = "Sample Nationality"
+        identityCitizenship = "Sample Citizenship"
+        identitySex = "Sample sex"
+        identityFamilyOrigins = "Sample family origins"
+        identityCulturalBackground = "Sample cultural background"
         saveStatus = ""
     }
 
@@ -206,6 +216,11 @@ fun LrpApp(
                                             currentDate = loaded.currentDate
                                             identityName = loaded.state.character.identity.fullName
                                             identityBirthplace = loaded.state.character.identity.birthplace
+                                            identityNationality = loaded.state.character.identity.nationality
+                                            identityCitizenship = loaded.state.character.identity.citizenship
+                                            identitySex = loaded.state.character.identity.sex
+                                            identityFamilyOrigins = loaded.state.character.identity.familyOrigins
+                                            identityCulturalBackground = loaded.state.character.identity.culturalBackground
                                             val historyCount = historyStore?.load(savedLifeId)?.size ?: 0
                                             historyStatus = "History entries: $historyCount"
                                             saveStatus = "Load: completed"
@@ -329,6 +344,11 @@ fun LrpApp(
                                                 currentDate = loaded.currentDate
                                                 identityName = loaded.state.character.identity.fullName
                                                 identityBirthplace = loaded.state.character.identity.birthplace
+                                                identityNationality = loaded.state.character.identity.nationality
+                                                identityCitizenship = loaded.state.character.identity.citizenship
+                                                identitySex = loaded.state.character.identity.sex
+                                                identityFamilyOrigins = loaded.state.character.identity.familyOrigins
+                                                identityCulturalBackground = loaded.state.character.identity.culturalBackground
                                                 saveStatus = "Load: completed"
                                             }
                                         }
@@ -361,11 +381,41 @@ fun LrpApp(
                                 onValueChange = { identityBirthplace = it },
                                 label = { Text("Birthplace") },
                             )
+                            TextField(
+                                value = identityNationality,
+                                onValueChange = { identityNationality = it },
+                                label = { Text("Nationality") },
+                            )
+                            TextField(
+                                value = identityCitizenship,
+                                onValueChange = { identityCitizenship = it },
+                                label = { Text("Citizenship") },
+                            )
+                            TextField(
+                                value = identitySex,
+                                onValueChange = { identitySex = it },
+                                label = { Text("Sex") },
+                            )
+                            TextField(
+                                value = identityFamilyOrigins,
+                                onValueChange = { identityFamilyOrigins = it },
+                                label = { Text("Family Origins") },
+                            )
+                            TextField(
+                                value = identityCulturalBackground,
+                                onValueChange = { identityCulturalBackground = it },
+                                label = { Text("Cultural Background") },
+                            )
                             Button(onClick = {
                                 session = service.updateIdentity(
                                     currentSession,
                                     identityName,
                                     identityBirthplace,
+                                    identityNationality,
+                                    identityCitizenship,
+                                    identitySex,
+                                    identityFamilyOrigins,
+                                    identityCulturalBackground,
                                 )
                                 saveStatus = "Identity: saved"
                             }) {
