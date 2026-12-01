@@ -37,4 +37,8 @@ class RoomLifeHistoryStore(
                 payload = entity.payload.copyOf(),
             )
         }
+
+    override suspend fun delete(lifeId: LifeId) {
+        dao.deleteByLifeId(lifeId.value)
+    }
 }

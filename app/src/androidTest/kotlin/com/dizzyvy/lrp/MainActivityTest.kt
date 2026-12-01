@@ -41,6 +41,11 @@ class MainActivityTest {
                 composeRule.onNodeWithText("Save: completed").assertIsDisplayed()
             }.isSuccess
         }
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            runCatching {
+                composeRule.onNodeWithText("History entries: 2").assertIsDisplayed()
+            }.isSuccess
+        }
         composeRule.onNodeWithText("Advance One Year").performClick()
         composeRule.onNodeWithText("Revision: 3").assertIsDisplayed()
         composeRule.onNodeWithText("Load Life").performClick()

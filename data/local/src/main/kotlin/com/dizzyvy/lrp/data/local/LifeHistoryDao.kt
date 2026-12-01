@@ -18,4 +18,7 @@ interface LifeHistoryDao {
         """,
     )
     suspend fun loadByLifeId(lifeId: String): List<LifeHistoryEntryEntity>
+
+    @Query("DELETE FROM life_history WHERE life_id = :lifeId")
+    suspend fun deleteByLifeId(lifeId: String)
 }

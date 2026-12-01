@@ -36,6 +36,10 @@ import com.dizzyvy.lrp.domain.time.GregorianCalendarPolicy
 import com.dizzyvy.lrp.domain.time.GregorianDate
 import com.dizzyvy.lrp.data.local.LrpDatabase
 import com.dizzyvy.lrp.data.local.RoomLifeSnapshotStore
+import com.dizzyvy.lrp.data.local.RoomLifeHistoryStore
+import com.dizzyvy.lrp.contracts.history.LifeHistoryEntry
+import com.dizzyvy.lrp.contracts.history.LifeHistoryStore
+import com.dizzyvy.lrp.domain.identity.LifeHistoryId
 import com.dizzyvy.lrp.simulation.life.LifeApplicationService
 import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
@@ -49,6 +53,7 @@ import com.dizzyvy.lrp.game.career.EducationHandler
 import com.dizzyvy.lrp.game.career.EmploymentHandler
 import kotlinx.coroutines.launch
 import java.util.UUID
+import java.nio.charset.StandardCharsets
 
 class MainActivity : ComponentActivity() {
     private val database by lazy {
@@ -59,7 +64,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                LrpApp(RoomLifeSnapshotStore(database.lifeSnapshotDao()))
+                LrpApp(
+                    RoomLifeSnapshotStore(database.lifeSnapshotDao()),
+                    RoomLifeHistoryStore(database.lifeHistoryDao()),
+                )
             }
         }
     }
@@ -76,11 +84,15 @@ private enum class AppSection {
 }
 
 @Composable
-fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
+fun LrpApp(
+    snapshotStore: LifeSnapshotStore? = null,
+    historyStore: LifeHistoryStore? = null,
+) {
     var session by remember { mutableStateOf<LifeApplicationSession?>(null) }
     var currentDate by remember { mutableStateOf(GregorianDate(2025, 1, 1)) }
     var section by remember { mutableStateOf(AppSection.DASHBOARD) }
     var saveStatus by remember { mutableStateOf("") }
+    var historyStatus by remember { mutableStateOf("") }
     var activeLifeId by remember { mutableStateOf(LifeId("life-1")) }
     var savedLifeIds by remember { mutableStateOf<List<LifeId>>(emptyList()) }
     var socioeconomicBackground by remember {
@@ -187,6 +199,8 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                             val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
                                             session = loaded
                                             currentDate = loaded.currentDate
+                                            val historyCount = historyStore?.load(savedLifeId)?.size ?: 0
+                                            historyStatus = "History entries: $historyCount"
                                             saveStatus = "Load: completed"
                                         }
                                     }
@@ -197,6 +211,7 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                     Button(onClick = {
                                         coroutineScope.launch {
                                             snapshotStore.delete(savedLifeId)
+                                            historyStore?.delete(savedLifeId)
                                             savedLifeIds = snapshotStore.lifeIds()
                                             if (activeLifeId == savedLifeId) {
                                                 session = null
@@ -268,6 +283,30 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                                     Button(onClick = {
                                         coroutineScope.launch {
                                             snapshotStore.save(PlayableLifeSnapshotCodec.encode(currentSession))
+                                            if (historyStore != null) {
+                                                val existingPayloads = historyStore.load(activeLifeId)
+                                                    .map { it.payload.toString(StandardCharsets.UTF_8) }
+                                                    .toSet()
+                                                currentSession.timeline.forEachIndexed { index, entry ->
+                                                    if (entry !in existingPayloads) {
+                                                        historyStore.append(
+                                                            LifeHistoryEntry(
+                                                                lifeId = activeLifeId,
+                                                                entryId = LifeHistoryId(
+                                                                    "${activeLifeId.value}-timeline-$index-${UUID.randomUUID()}",
+                                                                ),
+                                                                date = currentSession.currentDate,
+                                                                sequence = index.toLong(),
+                                                                systemKey = "life",
+                                                                factKey = "timeline.entry",
+                                                                payload = entry.toByteArray(StandardCharsets.UTF_8),
+                                                            ),
+                                                        )
+                                                    }
+                                                }
+                                                val historyCount = historyStore.load(activeLifeId).size
+                                                historyStatus = "History entries: $historyCount"
+                                            }
                                             savedLifeIds = snapshotStore.lifeIds()
                                             saveStatus = "Save: completed"
                                         }
@@ -289,6 +328,9 @@ fun LrpApp(snapshotStore: LifeSnapshotStore? = null) {
                             }
                             if (saveStatus.isNotEmpty()) {
                                 Text(saveStatus)
+                            }
+                            if (historyStatus.isNotEmpty()) {
+                                Text(historyStatus)
                             }
                         }
                     }

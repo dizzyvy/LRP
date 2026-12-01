@@ -103,6 +103,7 @@ Latest full validation [46491848079](https://github.com/dizzyvy/LRP/actions/runs
 ### Persistence and saves
 
 - Room life snapshots, life-history entities and command-journal entities: source implemented.
+- Save operations now append timeline entries to Room life-history storage; load reports the retained history count and delete removes history for that life: source implemented.
 - Independent Room snapshot discovery and load/delete operations: source implemented.
 - Active-life snapshot codec with family, relationships, ledger, crime, health, travel, expedition and business state: source implemented, unit and save/load instrumentation verified.
 - Coordinator, RNG, scheduler and life-history persistence integration into the canonical life snapshot: partial.

@@ -47,4 +47,6 @@ interface LifeHistoryStore {
     suspend fun append(entry: LifeHistoryEntry)
 
     suspend fun load(lifeId: LifeId): List<LifeHistoryEntry>
+
+    suspend fun delete(lifeId: LifeId)
 }
