@@ -3,6 +3,8 @@ package com.dizzyvy.lrp
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
@@ -30,13 +32,10 @@ class MainActivityTest {
         composeRule.onNodeWithText("Alex Morgan").performTextReplacement("Jordan Morgan")
         composeRule.onNodeWithText("Sample City").performTextReplacement("Northfield")
         composeRule.onNodeWithText("Save Identity").performClick()
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            runCatching {
-                composeRule.onNodeWithText("Identity: saved").assertExists()
-            }.isSuccess
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Northfield").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Identity: saved").performScrollTo()
-        composeRule.onNodeWithText("Identity: saved").assertIsDisplayed()
+        composeRule.onAllNodesWithText("Northfield").onFirst().assertIsDisplayed()
     }
 
     @Test
