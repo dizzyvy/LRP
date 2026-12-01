@@ -50,4 +50,22 @@ class HouseholdGeneratorTest {
             )
         }
     }
+
+    @Test
+    fun generatesSiblingBirthDatesThatDoNotFollowThePlayableBirthDate() {
+        val graph = HouseholdGenerator.generate(
+            HouseholdGenerationRequest(
+                lifeId = LifeId("life-sibling-age"),
+                birthDate = GregorianDate(2025, 1, 1),
+                parentCount = 2,
+                siblingCount = 2,
+            ),
+        )
+        val playable = graph.members.single { it.memberId.value == "playable" }
+        val siblings = graph.members.filter { it.memberId.value.startsWith("sibling") }
+
+        siblings.forEach { sibling ->
+            assertEquals(true, sibling.identity.dateOfBirth < playable.identity.dateOfBirth)
+        }
+    }
 }

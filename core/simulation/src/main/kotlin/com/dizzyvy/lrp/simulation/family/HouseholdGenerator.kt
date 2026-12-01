@@ -47,10 +47,18 @@ object HouseholdGenerator {
             )
         }
         repeat(request.siblingCount) { index ->
+            val siblingBirthYear = request.birthDate.year - (index + 1)
+            require(siblingBirthYear >= 1) {
+                "Sibling birth year cannot precede the supported calendar range."
+            }
             members += member(
                 id = "sibling-${index + 1}",
                 fullName = "Sibling ${index + 1}",
-                birthDate = request.birthDate.plusDays((index + 1).toLong()),
+                birthDate = GregorianDate(
+                    siblingBirthYear,
+                    request.birthDate.month,
+                    request.birthDate.day,
+                ),
                 location = "Sample City",
             )
         }
