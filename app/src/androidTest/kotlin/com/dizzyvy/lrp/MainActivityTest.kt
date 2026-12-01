@@ -117,6 +117,21 @@ class MainActivityTest {
     }
 
     @Test
+    fun worldSectionCanCompleteTravelAndExpedition() {
+        composeRule.onNodeWithText("Start Life").performClick()
+        composeRule.onNodeWithText("World").performScrollTo()
+        composeRule.onNodeWithText("World").performClick()
+        composeRule.onNodeWithText("Plan Travel").performClick()
+        composeRule.onNodeWithText("Complete Travel").performScrollTo()
+        composeRule.onNodeWithText("Complete Travel").performClick()
+        composeRule.onNodeWithText("Sample destination: COMPLETED").assertIsDisplayed()
+        composeRule.onNodeWithText("Plan Expedition").performClick()
+        composeRule.onNodeWithText("Complete Expedition").performScrollTo()
+        composeRule.onNodeWithText("Complete Expedition").performClick()
+        composeRule.onNodeWithText("Mountain route: RETURNED").assertIsDisplayed()
+    }
+
+    @Test
     fun financesSectionCanStartAndOperateABusiness() {
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("Finances").performScrollTo()

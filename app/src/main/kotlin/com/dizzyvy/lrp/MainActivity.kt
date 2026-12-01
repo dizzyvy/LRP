@@ -56,6 +56,7 @@ import com.dizzyvy.lrp.simulation.life.LifeApplicationSession
 import com.dizzyvy.lrp.domain.crime.CriminalActivityType
 import com.dizzyvy.lrp.domain.crime.CriminalRisk
 import com.dizzyvy.lrp.domain.survival.ExpeditionType
+import com.dizzyvy.lrp.domain.crime.JusticeCaseStatus
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.domain.career.JobId
@@ -698,6 +699,31 @@ fun LrpApp(
                                     }
                                 }
                             }
+                            state.justiceCases.forEach { case ->
+                                Text("Case ${case.caseId.value}: ${case.status}")
+                                if (case.status == JusticeCaseStatus.UNDER_INVESTIGATION) {
+                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Button(onClick = {
+                                            session = service.resolveJusticeCase(
+                                                session!!,
+                                                case.caseId,
+                                                convicted = false,
+                                            )
+                                        }) {
+                                            Text("Resolve Acquitted")
+                                        }
+                                        Button(onClick = {
+                                            session = service.resolveJusticeCase(
+                                                session!!,
+                                                case.caseId,
+                                                convicted = true,
+                                            )
+                                        }) {
+                                            Text("Resolve Convicted")
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -726,6 +752,30 @@ fun LrpApp(
                                 )
                             }) {
                                 Text("Plan Expedition")
+                            }
+                            state.travelPlans.forEach { plan ->
+                                Text("${plan.destination}: ${plan.status}")
+                                if (plan.status.name == "PLANNED") {
+                                    Button(onClick = {
+                                        session = service.completeTravel(session!!, plan.travelId)
+                                    }) {
+                                        Text("Complete Travel")
+                                    }
+                                }
+                            }
+                            state.expeditions.forEach { expedition ->
+                                Text("${expedition.name}: ${expedition.status}")
+                                Text("Supplies: ${expedition.supplies}")
+                                if (expedition.status.name == "PLANNING") {
+                                    Button(onClick = {
+                                        session = service.completeExpedition(
+                                            session!!,
+                                            expedition.expeditionId,
+                                        )
+                                    }) {
+                                        Text("Complete Expedition")
+                                    }
+                                }
                             }
                             Button(onClick = {
                                 val successor = state.family.members.firstOrNull()

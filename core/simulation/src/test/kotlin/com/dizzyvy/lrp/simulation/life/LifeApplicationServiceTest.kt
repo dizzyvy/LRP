@@ -21,6 +21,8 @@ import com.dizzyvy.lrp.domain.survival.ExpeditionType
 import com.dizzyvy.lrp.domain.succession.SuccessionStatus
 import com.dizzyvy.lrp.domain.business.BusinessIndustry
 import com.dizzyvy.lrp.domain.business.BusinessStatus
+import com.dizzyvy.lrp.domain.travel.TravelStatus
+import com.dizzyvy.lrp.domain.survival.ExpeditionStatus
 import com.dizzyvy.lrp.domain.character.SocioeconomicBackground
 import com.dizzyvy.lrp.domain.simulation.SimulationRevision
 import com.dizzyvy.lrp.game.life.AnnualLifeHandler
@@ -375,5 +377,64 @@ class LifeApplicationServiceTest {
         assertEquals(8000, operated.state.ledger.balances.getValue(
             com.dizzyvy.lrp.domain.economy.AccountId("business-cash"),
         ).balanceMinorUnits)
+    }
+
+    @Test
+    fun completesTravelAndExpeditionWithoutLosingLifeState() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-completion"),
+            GregorianDate(2025, 1, 1),
+        )
+        val travelled = service.planTravel(initial, "Northfield")
+        val expedition = service.startExpedition(
+            travelled,
+            "Forest route",
+            ExpeditionType.SHORT_CONTAINED,
+        )
+        val travelCompleted = service.completeTravel(
+            expedition,
+            expedition.state.travelPlans.single().travelId,
+        )
+        val completed = service.completeExpedition(
+            travelCompleted,
+            travelCompleted.state.expeditions.single().expeditionId,
+        )
+
+        assertEquals(TravelStatus.COMPLETED, completed.state.travelPlans.single().status)
+        assertEquals(ExpeditionStatus.RETURNED, completed.state.expeditions.single().status)
+        assertEquals(50, completed.state.expeditions.single().supplies)
+        assertEquals(5, completed.state.revision.value)
+    }
+
+    @Test
+    fun resolvesJusticeCaseAndDisruptsConvictedOperation() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-justice"),
+            GregorianDate(2025, 1, 1),
+        )
+        val started = service.startCriminalOperation(
+            initial,
+            "Major network",
+            CriminalActivityType.ROBBERY,
+            CriminalRisk.SEVERE,
+        )
+        val committed = service.commitCriminalOperation(
+            started,
+            started.state.criminalOperations.single().operationId,
+            10000,
+        )
+        val resolved = service.resolveJusticeCase(
+            committed,
+            committed.state.justiceCases.single().caseId,
+            convicted = true,
+        )
+
+        assertEquals(JusticeCaseStatus.CONVICTED, resolved.state.justiceCases.single().status)
+        assertEquals(
+            CriminalOperationStatus.DISRUPTED,
+            resolved.state.criminalOperations.single().status,
+        )
     }
 }

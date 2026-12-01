@@ -605,6 +605,85 @@ class LifeApplicationService(
         )
     }
 
+    fun completeTravel(
+        session: LifeApplicationSession,
+        travelId: TravelId,
+    ): LifeApplicationSession {
+        val plan = session.state.travelPlans.singleOrNull { it.travelId == travelId }
+            ?: throw IllegalArgumentException("Travel plan not found.")
+        val updated = plan.copy(status = TravelStatus.COMPLETED)
+        val plans = session.state.travelPlans
+            .filterNot { it.travelId == travelId } + updated
+        return session.copy(
+            state = session.state.copy(
+                travelPlans = plans,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline +
+                "Travel: completed the journey to ${plan.destination}.",
+        )
+    }
+
+    fun completeExpedition(
+        session: LifeApplicationSession,
+        expeditionId: ExpeditionId,
+    ): LifeApplicationSession {
+        val expedition = session.state.expeditions.singleOrNull {
+            it.expeditionId == expeditionId
+        } ?: throw IllegalArgumentException("Expedition not found.")
+        val updated = expedition.copy(
+            status = ExpeditionStatus.RETURNED,
+            supplies = expedition.supplies / 2,
+        )
+        val expeditions = session.state.expeditions
+            .filterNot { it.expeditionId == expeditionId } + updated
+        return session.copy(
+            state = session.state.copy(
+                expeditions = expeditions,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline +
+                "Survival: ${expedition.name} returned safely.",
+        )
+    }
+
+    fun resolveJusticeCase(
+        session: LifeApplicationSession,
+        caseId: JusticeCaseId,
+        convicted: Boolean,
+    ): LifeApplicationSession {
+        val case = session.state.justiceCases.singleOrNull { it.caseId == caseId }
+            ?: throw IllegalArgumentException("Justice case not found.")
+        val updated = case.copy(
+            status =
+                if (convicted) JusticeCaseStatus.CONVICTED
+                else JusticeCaseStatus.ACQUITTED,
+        )
+        val cases = session.state.justiceCases
+            .filterNot { it.caseId == caseId } + updated
+        val operations = if (convicted) {
+            val operationId = case.operationId
+            session.state.criminalOperations.map { operation ->
+                if (operation.operationId == operationId) {
+                    operation.copy(status = CriminalOperationStatus.DISRUPTED)
+                } else {
+                    operation
+                }
+            }
+        } else {
+            session.state.criminalOperations
+        }
+        return session.copy(
+            state = session.state.copy(
+                justiceCases = cases,
+                criminalOperations = operations,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline +
+                "Justice: case resolved as ${if (convicted) "convicted" else "acquitted"}.",
+        )
+    }
+
     fun startBusiness(
         session: LifeApplicationSession,
         name: String,

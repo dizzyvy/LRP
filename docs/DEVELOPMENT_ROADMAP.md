@@ -5,6 +5,7 @@ Status: execution baseline aligned with Master Game Design Specification v0.5.0 
 ## Current implementation checkpoint
 
 - Latest implementation source HEAD: `523d8e6b4bceff27d00748cbeef670b9c025ddd3`.
+- Latest NES/persistence source HEAD: `28cd6224c17a22fdebbdb6dff3a530f40ee8a601`.
 - Latest documentation implementation checkpoint: `b97da34e025598c764ba63829a89615a48cc4382`.
 - Current branch: `main`.
 - Latest documentation quick validation: [46518874245](https://github.com/dizzyvy/LRP/actions/runs/46518874245).

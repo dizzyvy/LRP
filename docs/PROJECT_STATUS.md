@@ -8,6 +8,7 @@ Last updated: 2026-11-30
 - Remote: `https://github.com/dizzyvy/LRP`
 - Branch: `main`
 - Latest documentation implementation checkpoint: `b97da34e025598c764ba63829a89615a48cc4382`
+- Latest NES/persistence implementation checkpoint: `28cd6224c17a22fdebbdb6dff3a530f40ee8a601`
 - Earlier documentation implementation commits: `96fcec4b1a1a3393cdb110c4722afe57accb0b15`, `e4e267bee8d30d8a0cd5148b07198c0be8841be6`
 - Earlier documentation metadata commits: `ae82b078feefb22c68f72e3d3d7e500502dcd308`, `b6ad8fcef7e88a37a0585df646bcaa3db9604325`
 - Last implementation HEAD verified by a full API 23/API 36 suite: `523d8e6b4bceff27d00748cbeef670b9c025ddd3`
@@ -116,6 +117,7 @@ Latest full validation [46491848079](https://github.com/dizzyvy/LRP/actions/runs
 ### UI
 
 - Compose dashboard, profile, family, finances, crime, world and timeline sections: source implemented and hosted instrumentation verified.
+- NES-style 8-bit presentation shell with navy, red, blue, yellow and green palette, monospace typography and square bordered cards: source implemented; hosted quick and API 23/API 36 verification passed at checkpoint `28cd622`.
 - Navigation is a monolithic `MainActivity`; no mature modular presentation composition exists.
 
 ## D. Known gaps and blockers
