@@ -108,11 +108,17 @@ class MainActivityTest {
         composeRule.onNodeWithText("Start Life").performClick()
         composeRule.onNodeWithText("World").performScrollTo()
         composeRule.onNodeWithText("World").performClick()
+        composeRule.onNodeWithText("Plan Travel").performScrollTo()
         composeRule.onNodeWithText("Plan Travel").performClick()
+        composeRule.onNodeWithText("Travel plans: 1").performScrollTo()
         composeRule.onNodeWithText("Travel plans: 1").assertIsDisplayed()
+        composeRule.onNodeWithText("Plan Expedition").performScrollTo()
         composeRule.onNodeWithText("Plan Expedition").performClick()
+        composeRule.onNodeWithText("Expeditions: 1").performScrollTo()
         composeRule.onNodeWithText("Expeditions: 1").assertIsDisplayed()
+        composeRule.onNodeWithText("Select Successor").performScrollTo()
         composeRule.onNodeWithText("Select Successor").performClick()
+        composeRule.onNodeWithText("Succession selections: 1").performScrollTo()
         composeRule.onNodeWithText("Succession selections: 1").assertIsDisplayed()
     }
 
