@@ -17,6 +17,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -100,6 +101,8 @@ fun LrpApp(
     }
     var parentCount by remember { mutableStateOf(2) }
     var siblingCount by remember { mutableStateOf(0) }
+    var identityName by remember { mutableStateOf("Alex Morgan") }
+    var identityBirthplace by remember { mutableStateOf("Sample City") }
     val service = remember {
         LifeApplicationService(
             AnnualLifeHandler(),
@@ -125,6 +128,8 @@ fun LrpApp(
             parentCount,
             siblingCount,
         )
+        identityName = "Alex Morgan"
+        identityBirthplace = "Sample City"
         saveStatus = ""
     }
 
@@ -199,6 +204,8 @@ fun LrpApp(
                                             val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
                                             session = loaded
                                             currentDate = loaded.currentDate
+                                            identityName = loaded.state.character.identity.fullName
+                                            identityBirthplace = loaded.state.character.identity.birthplace
                                             val historyCount = historyStore?.load(savedLifeId)?.size ?: 0
                                             historyStatus = "History entries: $historyCount"
                                             saveStatus = "Load: completed"
@@ -320,6 +327,8 @@ fun LrpApp(
                                                 val loaded = PlayableLifeSnapshotCodec.decode(snapshot)
                                                 session = loaded
                                                 currentDate = loaded.currentDate
+                                                identityName = loaded.state.character.identity.fullName
+                                                identityBirthplace = loaded.state.character.identity.birthplace
                                                 saveStatus = "Load: completed"
                                             }
                                         }
@@ -342,6 +351,26 @@ fun LrpApp(
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Text("Character Profile", style = MaterialTheme.typography.titleLarge)
+                            TextField(
+                                value = identityName,
+                                onValueChange = { identityName = it },
+                                label = { Text("Full Name") },
+                            )
+                            TextField(
+                                value = identityBirthplace,
+                                onValueChange = { identityBirthplace = it },
+                                label = { Text("Birthplace") },
+                            )
+                            Button(onClick = {
+                                session = service.updateIdentity(
+                                    currentSession,
+                                    identityName,
+                                    identityBirthplace,
+                                )
+                                saveStatus = "Identity: saved"
+                            }) {
+                                Text("Save Identity")
+                            }
                             Text("Birthplace: ${state.character.identity.birthplace}")
                             Text("Nationality: ${state.character.identity.nationality}")
                             Text("Citizenship: ${state.character.identity.citizenship}")
@@ -352,6 +381,9 @@ fun LrpApp(
                             Text("Attributes", fontWeight = FontWeight.Bold)
                             VisibleAttribute.entries.forEach { attribute ->
                                 Text("$attribute: ${state.character.attributes[attribute].value}")
+                            }
+                            if (saveStatus.isNotEmpty()) {
+                                Text(saveStatus)
                             }
                         }
                     }

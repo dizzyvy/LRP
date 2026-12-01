@@ -298,6 +298,40 @@ class LifeApplicationService(
         )
     }
 
+    fun updateIdentity(
+        session: LifeApplicationSession,
+        fullName: String,
+        birthplace: String,
+    ): LifeApplicationSession {
+        require(fullName.isNotBlank()) { "Character full name cannot be blank." }
+        require(birthplace.isNotBlank()) { "Birthplace cannot be blank." }
+        val identity = session.state.character.identity.copy(
+            fullName = fullName,
+            birthplace = birthplace,
+        )
+        val family = session.state.family.copy(
+            members = session.state.family.members.map { member ->
+                if (member.memberId == FamilyMemberId("playable")) {
+                    member.copy(identity = member.identity.copy(
+                        fullName = fullName,
+                        birthplace = birthplace,
+                    ))
+                } else {
+                    member
+                }
+            },
+        )
+        return session.copy(
+            state = session.state.copy(
+                character = session.state.character.copy(identity = identity),
+                family = family,
+                revision = session.state.revision.next(),
+            ),
+            timeline = session.timeline +
+                "Identity: $fullName was born in $birthplace.",
+        )
+    }
+
     fun updateRelationshipDimension(
         session: LifeApplicationSession,
         actorId: FamilyMemberId,

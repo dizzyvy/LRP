@@ -69,7 +69,7 @@ Decision 050 requires the full listed system scope to be functional and integrat
 | 023 | Real cities with regional and living-cost differences | M2/M6 | Not started |
 | 024 | Birthplace determines initial nationality/citizenship with exceptions | M2/M6 | Not started |
 | 025 | Region-appropriate name generation | M2 | Not started |
-| 026 | Full character identity generation | M1/M2 | Source implemented for fixed fields; procedural generation remains incomplete |
+| 026 | Full character identity generation | M1/M2 | Source implemented for fixed identity fields and player edit of name/birthplace; cultural/procedural generation remains incomplete |
 | 027 | Procedural birth circumstances | M2 | Not started |
 | 028 | Parents primarily support childhood | M2/M4 | Not started |
 | 029 | Complex family structures | M2 | Source implemented for supported edge kinds; realistic procedural structures remain incomplete |

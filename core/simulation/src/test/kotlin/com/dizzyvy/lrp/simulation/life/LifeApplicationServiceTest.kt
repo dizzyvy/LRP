@@ -218,6 +218,29 @@ class LifeApplicationServiceTest {
     }
 
     @Test
+    fun updatesIdentityAndPlayableFamilyMemberTogether() {
+        val service = LifeApplicationService()
+        val initial = service.createSeedLife(
+            LifeId("life-identity"),
+            GregorianDate(2025, 1, 1),
+        )
+        val updated = service.updateIdentity(
+            initial,
+            "Jordan Morgan",
+            "Northfield",
+        )
+        val playable = updated.state.family.members.single {
+            it.memberId == FamilyMemberId("playable")
+        }
+
+        assertEquals("Jordan Morgan", updated.state.character.identity.fullName)
+        assertEquals("Northfield", updated.state.character.identity.birthplace)
+        assertEquals("Jordan Morgan", playable.identity.fullName)
+        assertEquals("Northfield", playable.identity.birthplace)
+        assertEquals(2, updated.state.revision.value)
+    }
+
+    @Test
     fun criminalOperationCreatesIntegratedProceedsAndJusticeCase() {
         val service = LifeApplicationService()
         val initial = service.createSeedLife(
